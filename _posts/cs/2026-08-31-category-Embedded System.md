@@ -1,6 +1,6 @@
 ---
 title: "Embedded System"
-excerpt: "Embedded System"
+excerpt: "Embedded System(임베디드 시스템)"
 
 categories:
   - CS
