@@ -38,11 +38,11 @@ $$
 
 <div style="width: 100%;">
   <img 
-    src="/assets/images/posts_img/deeplearning/활성화함수.jpg" 
+    src="/assets/images/posts_img/deeplearning/활성화함수.jpg"
     style="width: 100%; height: auto; display: block;"
   >
 </div>
-이해하기 쉽도록 위의 그림을 추가를 했다. 
+이해하기 쉽도록 위의 그림을 추가를 했다.
 
 행렬 곱셈의 결합 법칙에 의해 $W_4, W_3, W_2, W_1$  행렬 4개를 곱하면 결국 새로운 모양의 거대한 행렬 1개($W'$)(그림에서는 $Z$)가 나온다.
 
