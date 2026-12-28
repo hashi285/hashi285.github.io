@@ -1,0 +1,31 @@
+---
+title: "방문자 통계"
+permalink: /stats/
+layout: single
+comments: false
+---
+
+<div id="visitor-stats" data-source="https://raw.githubusercontent.com/{{ site.repository }}/analytics-data/analytics.json">
+  <p class="stats-message" role="status">통계를 불러오는 중이에요.</p>
+  <div class="stats-body" hidden>
+    <dl class="stat-tiles">
+      <div><dt>오늘</dt><dd data-stat="today"></dd></div>
+      <div><dt>최근 28일</dt><dd data-stat="recent"></dd></div>
+      <div><dt>전체</dt><dd data-stat="all"></dd></div>
+    </dl>
+
+    <h2>국가별 방문자</h2>
+    <div class="chip-row filter-chips">
+      <button type="button" class="chip" data-period="recent" aria-pressed="true">최근 28일</button>
+      <button type="button" class="chip" data-period="all" aria-pressed="false">전체</button>
+    </div>
+    <table class="country-table">
+      <thead class="sr-only"><tr><th scope="col">국가</th><td></td><th scope="col">방문자 수</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="country-empty" hidden>이 기간에는 방문 기록이 없어요.</p>
+
+    <p class="stats-note">Google Analytics 기준 활성 사용자 수이며 <span data-stat="since"></span>부터 집계했어요.<br>마지막 갱신: <span data-stat="updated"></span></p>
+  </div>
+</div>
+<script src="{{ '/assets/js/visitor-stats.js' | relative_url }}" defer></script>
