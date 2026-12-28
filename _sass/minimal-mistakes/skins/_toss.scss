@@ -1,0 +1,54 @@
+/* ==========================================================================
+   Toss skin : blue/grey palette inspired by toss.tech
+   Layout styles live in _sass/minimal-mistakes/_toss.scss
+   ========================================================================== */
+
+$background-color: #ffffff !default;
+$text-color: #333d4b !default;
+$muted-text-color: #6b7684 !default;
+$primary-color: #3182f6 !default;
+$border-color: #e5e8eb !default;
+
+$code-background-color: #f9fafb !default;
+$code-background-color-dark: #f2f4f6 !default;
+$mark-highlight-color: rgba($primary-color, 0.15) !default;
+$block-quote-background-color: #f9fafb !default;
+$form-background-color: #f2f4f6 !default;
+$footer-background-color: #f9fafb !default;
+
+$link-color: $primary-color !default;
+$link-color-hover: #1b64da !default;
+$link-color-visited: $primary-color !default;
+$masthead-link-color: #4e5968 !default;
+$masthead-link-color-hover: #191f28 !default;
+$navicon-link-color-hover: #f2f4f6 !default;
+$active-color: #e8f3ff !default;
+
+$border-radius: 8px !default;
+
+/* Pretendard is already loaded in assets/css/main.scss */
+$sans-serif: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif !default;
+$menufont: $sans-serif !default;
+
+$yiq-contrasted-dark-default: $text-color !default;
+$yiq-contrasted-light-default: #fff !default;
+$yiq-contrasted-threshold: 175 !default;
+$yiq-debug: false !default;
+
+/* syntax highlighting (base16) */
+$base00: #ffffff !default;
+$base01: #f2f4f6 !default;
+$base02: #e5e8eb !default;
+$base03: #8b95a1 !default;
+$base04: #6b7684 !default;
+$base05: #333d4b !default;
+$base06: #e8f3ff !default;
+$base07: #191f28 !default;
+$base08: #d22030 !default;
+$base09: #c14a00 !default;
+$base0a: #8f6400 !default;
+$base0b: #02794f !default;
+$base0c: #0c7a80 !default;
+$base0d: #1b64da !default;
+$base0e: #8a2fc0 !default;
+$base0f: #a0522d !default;

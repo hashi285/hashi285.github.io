@@ -27,7 +27,12 @@ layout: default
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
           {% if page.title %}<h1 id="page-title" class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
-          {% include page__meta.html %}
+          {% if page.date %}
+            <div class="chip-row">
+              {% for category_name in page.categories %}{% include category-chip.html category=category_name %}{% endfor %}
+            </div>
+            <p class="post-byline"><strong>{{ site.name }}</strong><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time></p>
+          {% endif %}
         </header>
       {% endunless %}
 
@@ -120,7 +125,10 @@ layout: default
     posts.forEach(function(post) {
       if (post.title.trim().length < 2) return;
       
-      var regex = new RegExp("(" + escapeRegExp(post.title) + ")", "gi");
+      // 영문/숫자로 시작하거나 끝나는 제목은 단어 단위로만 매칭 (예: "JavaScript" 안의 "IP" 제외)
+      var before = /^[A-Za-z0-9]/.test(post.title) ? "(^|[^A-Za-z0-9])" : "";
+      var after = /[A-Za-z0-9]$/.test(post.title) ? "(?![A-Za-z0-9])" : "";
+      var regex = new RegExp(before + "(" + escapeRegExp(post.title) + ")" + after, "gi");
 
       var treeWalker = document.createTreeWalker(
         contentContainer,
