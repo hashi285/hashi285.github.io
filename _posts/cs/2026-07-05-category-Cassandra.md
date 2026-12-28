@@ -34,7 +34,7 @@ Cassandra는 대규모의 데이터를 빠르게 처리하기 위해 설계된 �
   >
 </div>
 
-출처: Apache Cassandra | Apache Cassandra Documentation
+출처: Apache Cassandra \| Apache Cassandra Documentation
 
 ### 분업의 원리
 

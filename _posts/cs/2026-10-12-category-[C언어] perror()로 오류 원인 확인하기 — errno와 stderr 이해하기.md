@@ -1,20 +1,23 @@
 ---
-title: "UUID"
-excerpt: "UUID(Universally Unique Identifier)"
+title: "[C언어] perror()로 오류 원인 확인하기 — errno와 stderr 이해하기"
+excerpt: "perror()로 오류 원인 확인하기"
+
+# 본문이 아직 UUID 글의 복사본이므로 비공개. 본문 작성 후 이 줄을 삭제하면 공개된다.
+published: false
 
 categories:
   - CS
 tags:
   - [tag1, tag2]
 
-permalink: /cs/UUID
+permalink: /cs/perror
 
 
 toc: true
 toc_sticky: true
 
-date: 2026-09-01
-last_modified_at: 2026-09-01
+date: 2026-10-12
+last_modified_at: 2026-10-12
 ---
 
 ## 개념
