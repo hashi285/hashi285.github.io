@@ -1,7 +1,7 @@
 name: Update visitor stats
 
 # 구글 애널리틱스 통계를 가져와 analytics-data 브랜치의 analytics.json 으로 저장한다.
-# 필요한 Secrets: GA_PROPERTY_ID (숫자로 된 속성 ID), GA_SERVICE_ACCOUNT_KEY (서비스 계정 JSON 전체)
+# 필요한 Secret: GA_PROPERTY_ID (숫자로 된 속성 ID). 구글 로그인은 키 없이 Workload Identity Federation 을 쓴다.
 on:
   schedule:
     - cron: "17 */3 * * *"
@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 concurrency:
   group: analytics-data
@@ -24,7 +25,8 @@ jobs:
       - name: Fetch stats
         env:
           GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
-          GA_SERVICE_ACCOUNT_KEY: ${{ secrets.GA_SERVICE_ACCOUNT_KEY }}
+          GCP_IDENTITY_PROVIDER: projects/760673767632/locations/global/workloadIdentityPools/github-actions/providers/github
+          GCP_SERVICE_ACCOUNT: blog-stats-reader@hashi285-blog-stats.iam.gserviceaccount.com
         run: node .github/scripts/fetch-analytics.mjs "$RUNNER_TEMP/stats/analytics.json"
       # 이 전용 브랜치는 항상 최신 파일 하나만 유지하므로 강제 푸시한다. main 은 건드리지 않는다.
       - name: Publish to analytics-data branch
