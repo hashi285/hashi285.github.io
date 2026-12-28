@@ -4,182 +4,114 @@ layout: archive
 
 {{ content }}
 
+{% assign latest = site.posts | first %}
+{% if latest %}
+<section class="hero-post">
+  <div class="hero-post__body">
+    <div class="chip-row">
+      {% for category in latest.categories %}{% include category-chip.html category=category %}{% endfor %}
+      <span class="chip">{{ latest.date | date: "%Y년 %-m월 %-d일" }}</span>
+    </div>
+    <h2 class="hero-post__title"><a href="{{ latest.url | relative_url }}">{{ latest.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</a></h2>
+    {% if latest.excerpt %}<p class="hero-post__excerpt">{{ latest.excerpt | markdownify | strip_html | truncate: 120 }}</p>{% endif %}
+  </div>
+  {% include post-thumb.html post=latest %}
+</section>
+{% endif %}
+
 <!-- GitHub Contributions Grass -->
-<div class="github-grass-container" style="margin-bottom: 3em;">
-  <h3 class="archive__subtitle" style="margin-bottom: 1em;">GitHub Contributions</h3>
-  <a href="https://github.com/hashi285" target="_blank" rel="noopener noreferrer" style="display: block; width: 100%; border-radius: 5px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); padding: 1em; background: #fff; box-sizing: border-box;">
-    <img src="https://ghchart.rshah.org/hashi285" alt="hashi285's GitHub chart" style="width: 100%; display: block;" />
-  </a>
-</div>
-<style>
-  #posts-container {
-    column-count: 2;
-    column-gap: 2em;
-  }
-  .category-section {
-    -webkit-column-break-inside: avoid;
-    page-break-inside: avoid;
-    break-inside: avoid;
-    margin-bottom: 2em;
-    margin-top: 0;
-  }
-  .category-title {
-    margin-top: 0 !important; 
-    margin-bottom: 0.5em;
-    border-bottom: 1px solid #e8e8e8;
-    padding-bottom: 0.5em;
-  }
-  @media (max-width: 768px) {
-    #posts-container {
-      column-count: 1;
-    }
-  }
-</style>
+<a class="github-grass" href="https://github.com/hashi285" target="_blank" rel="noopener noreferrer">
+  <img src="https://ghchart.rshah.org/3182f6/hashi285" alt="hashi285's GitHub chart">
+</a>
 
-<div class="archive-header-controls" style="margin-bottom: 2em;">
-  <!-- Search Bar -->
-  <div class="search-box" style="margin-bottom: 1em;">
-    <input type="text" id="post-search-input" placeholder="검색할 포스트 제목을 입력하세요..." style="width: 100%; padding: 0.5em; border: 1px solid #ccc; border-radius: 4px;">
-  </div>
+<h2 class="section-title">전체 글</h2>
 
-  <!-- Sort Buttons -->
-  <div class="archive-sort-buttons" style="display: flex; gap: 0.5em;">
-    <button id="btn-sort-date" class="btn btn--primary">최신순</button>
-    <button id="btn-sort-modified" class="btn btn--inverse">최근 수정순</button>
-  </div>
-</div>
+<input type="search" id="post-search-input" class="post-search" placeholder="검색할 포스트 제목을 입력하세요" aria-label="포스트 제목 검색">
 
-{% assign entries_layout = page.entries_layout | default: 'list' %}
-
-<!-- Container for Categories and Posts -->
-<div id="posts-container">
-  {% assign categories_max = 0 %}
+<div class="chip-row filter-chips" id="category-filter">
+  <button type="button" class="chip" data-category="" aria-pressed="true">전체</button>
   {% for category in site.categories %}
-    {% if category[1].size > categories_max %}
-      {% assign categories_max = category[1].size %}
-    {% endif %}
-  {% endfor %}
-
-  {% for i in (1..categories_max) reversed %}
-    {% for category in site.categories %}
-      {% if category[1].size == i %}
-        <section class="taxonomy__section category-section" data-category="{{ category[0] | escape }}">
-          <h2 class="archive__subtitle category-title">
-            <a href="/categories/{{ category[0] }}/" style="text-decoration: none; color: inherit;">{{ category[0] }}</a>
-          </h2>
-          <div class="entries-{{ entries_layout }} post-list">
-            {% assign post_count = 0 %}
-            {% for post in category.last %}
-              {% include archive-single.html type=entries_layout %}
-              {% assign post_count = post_count | plus: 1 %}
-              {% if post_count == 5 %}
-                {% break %}
-              {% endif %}
-            {% endfor %}
-          </div>
-          {% if category[1].size > 5 %}
-            <div class="category-more-link" style="text-align: right; margin-top: 0.5em;">
-              <a href="/categories/{{ category[0] }}/" class="btn btn--light-outline btn--small">더보기 ➔</a>
-            </div>
-          {% endif %}
-        </section>
-      {% endif %}
-    {% endfor %}
+  <button type="button" class="chip" data-category="{{ category[0] | escape }}" aria-pressed="false">{{ category[0] | replace: "_", " " }}</button>
   {% endfor %}
 </div>
+
+<div class="archive-sort-buttons">
+  <button type="button" id="btn-sort-date" class="btn btn--primary">최신순</button>
+  <button type="button" id="btn-sort-modified" class="btn btn--inverse">최근 수정순</button>
+</div>
+
+<div class="entries-list" id="post-list">
+  {% for post in site.posts %}
+    {% unless post.hidden %}{% include archive-single.html %}{% endunless %}
+  {% endfor %}
+</div>
+<p class="post-empty" id="post-empty" hidden>검색 결과가 없어요.</p>
+<button type="button" class="post-more" id="post-more" hidden>더보기</button>
 
 <script>
-  function initHomeLayout() {
+  (function() {
+    var PAGE_SIZE = 10;
+    var list = document.getElementById("post-list");
+    var items = Array.prototype.slice.call(list.children);
+    var searchInput = document.getElementById("post-search-input");
+    var chips = Array.prototype.slice.call(document.querySelectorAll("#category-filter button"));
     var btnDate = document.getElementById("btn-sort-date");
     var btnModified = document.getElementById("btn-sort-modified");
-    var searchInput = document.getElementById("post-search-input");
-    var postLists = document.querySelectorAll('.post-list');
-    var categorySections = document.querySelectorAll('.category-section');
-    
-    if (!btnDate || !btnModified || !searchInput) return;
+    var btnMore = document.getElementById("post-more");
+    var emptyMessage = document.getElementById("post-empty");
+    var category = "";
+    var limit = PAGE_SIZE;
 
-    // Helper: sort children of a container by a data attribute
-    function sortContainer(container, attr, descending) {
-      var items = Array.from(container.children);
-      items.sort(function(a, b) {
-        var aVal = parseInt(a.getAttribute(attr)) || 0;
-        var bVal = parseInt(b.getAttribute(attr)) || 0;
-        return descending ? (bVal - aVal) : (aVal - bVal);
-      });
-      items.forEach(function(item) {
-        container.appendChild(item);
-      });
-    }
-
-    // Apply sorting to all category lists
-    function applySorting(sortType) {
-      var attr = sortType === 'modified' ? 'data-modified' : 'data-date';
-      postLists.forEach(function(list) {
-        sortContainer(list, attr, true);
-      });
-
-      if (sortType === 'modified') {
-        btnDate.className = "btn btn--inverse";
-        btnModified.className = "btn btn--primary";
-        try { sessionStorage.setItem('homeSort', 'modified'); } catch(e) {}
-      } else {
-        btnDate.className = "btn btn--primary";
-        btnModified.className = "btn btn--inverse";
-        try { sessionStorage.setItem('homeSort', 'date'); } catch(e) {}
-      }
-    }
-
-    // Filter posts based on search input
-    function applySearch() {
+    function render() {
       var query = searchInput.value.toLowerCase().trim();
-      
-      categorySections.forEach(function(section) {
-        var list = section.querySelector('.post-list');
-        var items = list.children;
-        var visibleCount = 0;
-        
-        for (var i = 0; i < items.length; i++) {
-          var item = items[i];
-          var title = item.getAttribute('data-title') || "";
-          if (query === "" || title.toLowerCase().indexOf(query) !== -1) {
-            item.style.display = ""; // show
-            visibleCount++;
-          } else {
-            item.style.display = "none"; // hide
-          }
-        }
-        
-        // Hide the whole category section if no posts match
-        if (visibleCount === 0) {
-          section.style.display = "none";
-        } else {
-          section.style.display = ""; // 기본 block/CSS 속성으로 복구
-        }
+      var matched = 0;
+      items.forEach(function(item) {
+        var title = (item.getAttribute("data-title") || "").toLowerCase();
+        var categories = (item.getAttribute("data-categories") || "").split("|");
+        var match = title.indexOf(query) !== -1 && (!category || categories.indexOf(category) !== -1);
+        if (match) matched++;
+        item.style.display = match && matched <= limit ? "" : "none";
       });
+      btnMore.hidden = matched <= limit;
+      emptyMessage.hidden = matched > 0;
     }
 
-    // Event listeners
-    btnDate.onclick = function() { applySorting('date'); };
-    btnModified.onclick = function() { applySorting('modified'); };
-    searchInput.addEventListener('input', applySearch);
+    function sortBy(type) {
+      var attr = type === "modified" ? "data-modified" : "data-date";
+      items.sort(function(a, b) {
+        return (parseInt(b.getAttribute(attr), 10) || 0) - (parseInt(a.getAttribute(attr), 10) || 0);
+      });
+      items.forEach(function(item) { list.appendChild(item); });
+      btnDate.className = "btn " + (type === "modified" ? "btn--inverse" : "btn--primary");
+      btnModified.className = "btn " + (type === "modified" ? "btn--primary" : "btn--inverse");
+      try { sessionStorage.setItem("homeSort", type); } catch (e) {}
+      render();
+    }
 
-    // Initial state setup
-    var savedSort = 'date';
-    try {
-      if (sessionStorage.getItem('homeSort') === 'modified') {
-        savedSort = 'modified';
-      }
-    } catch(e) {}
+    function resetAndRender() {
+      limit = PAGE_SIZE;
+      render();
+    }
 
-    applySorting(savedSort);
-    applySearch();
-  }
+    chips.forEach(function(chip) {
+      chip.addEventListener("click", function() {
+        category = chip.getAttribute("data-category");
+        chips.forEach(function(c) { c.setAttribute("aria-pressed", String(c === chip)); });
+        resetAndRender();
+      });
+    });
+    searchInput.addEventListener("input", resetAndRender);
+    btnDate.addEventListener("click", function() { sortBy("date"); });
+    btnModified.addEventListener("click", function() { sortBy("modified"); });
+    btnMore.addEventListener("click", function() {
+      limit += PAGE_SIZE;
+      render();
+    });
+    // 뒤로가기로 돌아왔을 때 브라우저가 복원한 검색어 반영
+    window.addEventListener("pageshow", render);
 
-  document.addEventListener("DOMContentLoaded", initHomeLayout);
-  window.addEventListener("pageshow", function(e) {
-    if (e.persisted) initHomeLayout();
-  });
-  if (document.readyState === "interactive" || document.readyState === "complete") {
-    initHomeLayout();
-  }
+    var saved = "date";
+    try { if (sessionStorage.getItem("homeSort") === "modified") saved = "modified"; } catch (e) {}
+    sortBy(saved);
+  })();
 </script>

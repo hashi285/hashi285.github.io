@@ -1,0 +1,9 @@
+{%- comment -%} category : 글 front matter의 카테고리 이름. 실제 카테고리 페이지 주소로 연결한다. {%- endcomment -%}
+{%- assign chip_page = site.pages | where: "layout", "category" | where: "taxonomy", include.category | first -%}
+{%- if chip_page -%}
+  {%- assign chip_url = chip_page.url | relative_url -%}
+{%- else -%}
+  {%- assign chip_slug = include.category | slugify -%}
+  {%- assign chip_url = "/categories/#" | append: chip_slug | relative_url -%}
+{%- endif -%}
+<a class="chip chip--blue" href="{{ chip_url }}">{{ include.category | replace: "_", " " }}</a>

@@ -1,0 +1,31 @@
+{%- comment -%} 글 썸네일. 우선순위: header.teaser, image, 본문 첫 이미지, 카테고리 기본 그림 {%- endcomment -%}
+{%- assign thumb_post = include.post -%}
+{%- assign thumb_src = thumb_post.header.teaser | default: thumb_post.image -%}
+{%- unless thumb_src -%}
+  {%- assign thumb_parts = thumb_post.content | split: "<img " -%}
+  {%- if thumb_parts.size > 1 -%}
+    {%- assign thumb_tag = thumb_parts[1] | split: ">" | first -%}
+    {%- if thumb_tag contains 'src="' -%}
+      {%- assign thumb_attr = thumb_tag | split: 'src="' | last -%}
+      {%- assign thumb_src = thumb_attr | split: '"' | first -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endunless -%}
+{%- if thumb_src -%}
+<div class="post-thumb"><img src="{{ thumb_src | relative_url }}" alt="" loading="lazy"></div>
+{%- else -%}
+  {%- assign thumb_category = thumb_post.categories | first -%}
+  {%- case thumb_category -%}
+    {%- when "CS" -%}{%- assign thumb_icon = "fa-microchip" -%}{%- assign thumb_color = "blue" -%}
+    {%- when "Deep_Learning" -%}{%- assign thumb_icon = "fa-brain" -%}{%- assign thumb_color = "purple" -%}
+    {%- when "Algorithm" -%}{%- assign thumb_icon = "fa-code" -%}{%- assign thumb_color = "teal" -%}
+    {%- when "AI Security" -%}{%- assign thumb_icon = "fa-shield-alt" -%}{%- assign thumb_color = "navy" -%}
+    {%- when "LLM Security" -%}{%- assign thumb_icon = "fa-lock" -%}{%- assign thumb_color = "navy" -%}
+    {%- when "논문리뷰" -%}{%- assign thumb_icon = "fa-file-alt" -%}{%- assign thumb_color = "orange" -%}
+    {%- when "미적분" -%}{%- assign thumb_icon = "fa-chart-line" -%}{%- assign thumb_color = "green" -%}
+    {%- when "확률과 통계" -%}{%- assign thumb_icon = "fa-chart-pie" -%}{%- assign thumb_color = "yellow" -%}
+    {%- when "선형대수학" -%}{%- assign thumb_icon = "fa-th" -%}{%- assign thumb_color = "teal" -%}
+    {%- else -%}{%- assign thumb_icon = "fa-book-open" -%}{%- assign thumb_color = "blue" -%}
+  {%- endcase -%}
+<div class="post-thumb post-thumb--{{ thumb_color }}" aria-hidden="true"><i class="fas {{ thumb_icon }}"></i></div>
+{%- endif -%}
