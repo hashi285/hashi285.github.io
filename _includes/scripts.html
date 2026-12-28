@@ -18,6 +18,32 @@
   {%- endcase -%}
 {% endif %}
 
+<script>
+  (function() {
+    var root = document.documentElement;
+    var button = document.querySelector('.theme-toggle');
+    if (!button) return;
+
+    function update() {
+      button.setAttribute('aria-pressed', String(root.getAttribute('data-theme') === 'dark'));
+    }
+
+    button.addEventListener('click', function() {
+      var theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', theme);
+      try { localStorage.setItem('theme', theme); } catch (e) {}
+      update();
+
+      // 이미 열린 댓글 창의 테마도 함께 변경
+      var comments = document.querySelector('.utterances-frame');
+      if (comments && comments.contentWindow) {
+        comments.contentWindow.postMessage({ type: 'set-theme', theme: 'github-' + theme }, 'https://utteranc.es');
+      }
+    });
+    update();
+  })();
+</script>
+
 {% include analytics.html %}
 {% include /comments-providers/scripts.html %}
 

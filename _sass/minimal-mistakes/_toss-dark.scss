@@ -1,0 +1,409 @@
+/* ==========================================================================
+   DARK MODE : applied when <html data-theme="dark"> (import after toss)
+   ========================================================================== */
+
+/* Theme switch button */
+
+.masthead__menu {
+  display: flex;
+  align-items: center;
+
+  .greedy-nav {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.theme-toggle {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-left: 8px;
+  padding: 0;
+  color: #4e5968;
+  font-size: 16px;
+  background-color: #f2f4f6;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #e5e8eb;
+  }
+
+  .fa-sun {
+    display: none;
+  }
+}
+
+$dark-bg: #17171c;
+$dark-card: #202027;
+$dark-raised: #2c2c35;
+$dark-border: #3c3c47;
+$dark-title: #f2f4f6;
+$dark-text: #d5d9de;
+$dark-muted: #9ea6b1;
+$dark-blue: #64a8ff;
+$dark-blue-bg: #1f3352;
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  background-color: $dark-bg;
+
+  body {
+    color: $dark-text;
+    background-color: $dark-bg;
+  }
+
+  .theme-toggle {
+    color: $dark-title;
+    background-color: $dark-raised;
+
+    &:hover {
+      background-color: $dark-border;
+    }
+
+    .fa-moon {
+      display: none;
+    }
+
+    .fa-sun {
+      display: inline-block;
+    }
+  }
+
+  /* Masthead */
+
+  .masthead {
+    background-color: rgba($dark-bg, 0.92);
+  }
+
+  .site-logo img {
+    background-color: #fff;
+    border-radius: 6px;
+  }
+
+  .greedy-nav {
+    a,
+    a:visited {
+      color: $dark-muted;
+    }
+
+    a.site-title,
+    a.site-title:visited,
+    a:hover {
+      color: $dark-title;
+    }
+
+    .visible-links a:hover,
+    .hidden-links a:hover {
+      background-color: $dark-raised;
+    }
+
+    .hidden-links {
+      background-color: $dark-card;
+      border-color: $dark-border;
+
+      li {
+        border-color: $dark-border;
+      }
+
+      &::before,
+      &::after {
+        border-color: $dark-card transparent;
+      }
+    }
+  }
+
+  .navicon,
+  .navicon::before,
+  .navicon::after {
+    background-color: $dark-text;
+  }
+
+  .greedy-nav__toggle.close .navicon {
+    background-color: transparent;
+  }
+
+  /* Headings and muted text */
+
+  .page__title,
+  .section-title,
+  .archive__item-title,
+  .hero-post__title a,
+  .hero-post__title a:visited,
+  .taxonomy__section .archive__subtitle,
+  .page__related-title,
+  .page__comments-title,
+  .page__content h1,
+  .page__content h2,
+  .page__content h3,
+  .page__content h4,
+  .page__content h5,
+  .page__content h6,
+  .post-byline strong {
+    color: $dark-title;
+  }
+
+  .archive__item-excerpt,
+  .hero-post__excerpt,
+  .post-byline,
+  .post-empty,
+  .page__meta,
+  .taxonomy__count,
+  .back-to-top,
+  figcaption {
+    color: $dark-muted;
+  }
+
+  .archive__item:hover .archive__item-title a {
+    color: $dark-blue;
+  }
+
+  /* Chips, inputs, buttons */
+
+  .chip {
+    color: $dark-muted;
+    background-color: $dark-raised;
+  }
+
+  .chip--blue,
+  .chip--blue:visited {
+    color: $dark-blue;
+    background-color: $dark-blue-bg;
+  }
+
+  .chip--blue:hover,
+  .filter-chips button[aria-pressed="true"] {
+    color: #fff;
+    background-color: #2272eb;
+  }
+
+  .filter-chips button:not([aria-pressed="true"]):hover {
+    color: $dark-title;
+  }
+
+  .post-search {
+    color: $dark-title;
+    background-color: $dark-raised;
+
+    &::placeholder {
+      color: $dark-muted;
+    }
+  }
+
+  .archive-sort-buttons .btn {
+    color: $dark-muted;
+  }
+
+  .archive-sort-buttons .btn--primary {
+    color: $dark-title;
+  }
+
+  .post-more,
+  .pagination--pager,
+  .pagination--pager:visited {
+    color: $dark-text;
+    background-color: $dark-raised;
+
+    &:hover {
+      color: $dark-title;
+      background-color: $dark-border;
+    }
+  }
+
+  /* Cards */
+
+  .sidebar {
+    color: $dark-text;
+    background-color: $dark-card;
+  }
+
+  .author__urls li,
+  .author__urls a,
+  .author__urls.social-icons .fas,
+  .author__urls.social-icons .fab {
+    color: $dark-muted;
+  }
+
+  .nav__list .nav__items a {
+    color: $dark-text;
+
+    &:hover {
+      color: $dark-blue;
+      background-color: $dark-raised;
+    }
+  }
+
+  .page__related .grid__item {
+    background-color: $dark-card;
+  }
+
+  .page__related,
+  .page__comments-title,
+  .github-grass,
+  .post-thumb img,
+  .page__content + .pagination,
+  .page__meta + .pagination,
+  .taxonomy__index a {
+    border-color: $dark-border;
+  }
+
+  .github-grass img {
+    filter: invert(1) hue-rotate(180deg);
+  }
+
+  .page__taxonomy-item {
+    border-color: $dark-border;
+  }
+
+  .page__footer {
+    color: $dark-muted;
+    background-color: $dark-card;
+
+    .fas,
+    .fab,
+    .far {
+      color: $dark-muted;
+    }
+  }
+
+  /* Table of contents */
+
+  .sidebar__right {
+    .toc {
+      color: $dark-text;
+      background-color: $dark-card;
+
+      @include breakpoint(1240px) {
+        background-color: transparent;
+      }
+    }
+
+    .nav__title {
+      color: $dark-title;
+    }
+
+    .toc__menu a {
+      color: $dark-muted !important;
+    }
+
+    .toc__menu .active > a {
+      color: $dark-blue !important;
+      background-color: $dark-blue-bg;
+    }
+  }
+
+  /* Post body */
+
+  .page__content {
+    a:not(.btn) {
+      color: $dark-blue;
+
+      &:hover {
+        color: lighten($dark-blue, 10%);
+      }
+    }
+
+    /* Diagrams are often transparent with dark lines */
+    img {
+      background-color: #fff;
+    }
+
+    hr,
+    th,
+    td,
+    thead {
+      border-color: $dark-border;
+    }
+
+    thead {
+      background-color: $dark-card;
+    }
+
+    blockquote {
+      background-color: $dark-card;
+      border-color: $dark-border;
+
+      > h1:only-child,
+      > h2:only-child,
+      > h3:only-child {
+        background-color: $dark-bg;
+      }
+    }
+
+    p > code,
+    a > code,
+    li > code,
+    td > code {
+      color: $dark-title;
+      background-color: $dark-raised;
+    }
+
+    mark {
+      color: $dark-title;
+      background-color: rgba($dark-blue, 0.3);
+    }
+  }
+
+  u,
+  ins {
+    border-color: $dark-text;
+  }
+
+  /* Code blocks */
+
+  div.highlighter-rouge,
+  figure.highlight {
+    color: $dark-text;
+    background-color: $dark-card;
+  }
+
+  .highlight {
+    span {
+      color: $dark-text;
+    }
+
+    .c, .c1, .cm, .cp, .cs, .cd {
+      color: #8b95a1;
+    }
+
+    .k, .kc, .kd, .kn, .kp, .kr, .kt, .ow, .nt {
+      color: #c4a5ff;
+    }
+
+    .s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .sx {
+      color: #7ddba3;
+    }
+
+    .m, .mi, .mf, .mh, .mo, .mb, .il, .no {
+      color: #ffb36b;
+    }
+
+    .nf, .nc, .nb, .nn, .na, .nd, .fm {
+      color: #82b7ff;
+    }
+
+    .err, .gd {
+      color: #ff8a94;
+    }
+  }
+
+  /* Thumbnails: keep the hue, darken the background */
+
+  $dark-thumb-colors:
+    (blue, #64a8ff),
+    (purple, #b39bff),
+    (teal, #45c9c9),
+    (navy, #93a9dd),
+    (orange, #ffa35c),
+    (green, #4fd39a),
+    (yellow, #ffd158);
+
+  @each $name, $fg in $dark-thumb-colors {
+    .post-thumb--#{$name} {
+      color: $fg;
+      background-color: mix($fg, $dark-bg, 18%);
+    }
+  }
+}

@@ -37,5 +37,6 @@
 @import "minimal-mistakes/page";
 @import "minimal-mistakes/archive";
 @import "minimal-mistakes/sidebar";
-@import "minimal-mistakes/toss"; // layout overrides, keep last
+@import "minimal-mistakes/toss"; // layout overrides
+@import "minimal-mistakes/toss-dark"; // dark mode, keep after toss
 @import "minimal-mistakes/print";
