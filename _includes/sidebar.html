@@ -18,6 +18,7 @@
   {% unless page.layout == "single" %}
     <a class="saved-link" href="{{ '/saved/' | relative_url }}"><i class="fas fa-bookmark" aria-hidden="true"></i><span>저장한 글</span></a>
     <a class="saved-link" href="{{ '/cards/' | relative_url }}"><i class="fas fa-clone" aria-hidden="true"></i><span>개념 카드</span></a>
+    <a class="saved-link" href="{{ '/map/' | relative_url }}"><i class="fas fa-project-diagram" aria-hidden="true"></i><span>지식 지도</span></a>
     {% include visitor-summary.html %}
   {% endunless %}
   </div>

@@ -118,6 +118,12 @@
     '끝까지 봤어요': ['All done', 'すべて見ました'],
     '다시 볼 카드만 보기': ['Review the rest', 'もう一度見るカードだけ'],
     '처음부터 다시': ['Start over', '最初から'],
+    // 지식 지도
+    '지식 지도': ['Knowledge map', '知識マップ'],
+    '진한 선은 글에서 다른 글의 핵심어를 다룬 경우, 옅은 선은 태그가 같은 경우예요. 점을 누르면 글로 이동해요.': ['Dark lines mean a post mentions the topic of another; light lines mean they share a tag. Press a dot to open the post.', '濃い線は別の記事のキーワードを扱っている場合、薄い線はタグが同じ場合です。点を押すと記事に移動します。'],
+    '지도를 그리고 있어요…': ['Drawing the map…', '地図を描いています…'],
+    '지도를 불러오지 못했어요. 잠시 후 다시 해 주세요.': ['Could not load the map. Please try again later.', '地図を読み込めませんでした。しばらくしてからお試しください。'],
+    '글 모음에서 목록으로 보기': ['See the posts as a list', '記事一覧で見る'],
     // 방문 통계
     '방문자 통계': ['Visitor stats', '訪問者統計'],
     '통계를 불러오는 중이에요.': ['Loading stats…', '統計を読み込んでいます。'],
@@ -147,6 +153,7 @@
     [/^(\d+)편$/, function(m) { return [m[1] === '1' ? '1 post' : m[1] + ' posts', m[1] + '件']; }],
     [/^시리즈: (.+)$/, function(m) { var name = words[m[1]] || [m[1], m[1]]; return ['Series: ' + name[0], 'シリーズ: ' + name[1]]; }],
     [/^알아요 (\d+)개, 다시 볼 카드 (\d+)개$/, function(m) { return ['Known: ' + m[1] + ', to review: ' + m[2], '覚えた ' + m[1] + '枚、もう一度 ' + m[2] + '枚']; }],
+    [/^글 (\d+)개, 연결 (\d+)개$/, function(m) { return ['Posts: ' + m[1] + ', links: ' + m[2], '記事 ' + m[1] + '件、つながり ' + m[2] + '件']; }],
     [/^([\d,]+)명$/, function(m) { return [m[1], m[1] + '人']; }],
     [/^검색 결과 (\d+)개$/, function(m) { return ['Results: ' + m[1], '検索結果 ' + m[1] + '件']; }],
     [/^본문을 불러오지 못해 제목에서만 찾았어요\. (\d+)개$/, function(m) { return ['Could not load post text, so only titles were searched. Results: ' + m[1], '本文を読み込めず、タイトルのみ検索しました。' + m[1] + '件']; }],
@@ -155,7 +162,7 @@
   ];
 
   // 원문으로 두는 곳과, 그 안에서도 바꾸는 곳
-  var original = 'script, style, .page__content, .archive__item-title, .archive__item-excerpt, #popular-posts li, .search-dialog__results, .link-preview, .study-card__answer, .tag-index .chip, .page__taxonomy-item[href*="/tags/"], .lang-menu button';
+  var original = 'script, style, .page__content, .archive__item-title, .archive__item-excerpt, #popular-posts li, .search-dialog__results, .link-preview, .study-card__answer, .map-node, .tag-index .chip, .page__taxonomy-item[href*="/tags/"], .lang-menu button';
   var interfaceInside = '[data-ui], #visitor-stats, .toc .nav__title, .code-copy, .code-run, .audio-speed, .audio-error, .header-link, .search-dialog__status';
   var attributes = ['aria-label', 'placeholder', 'title'];
 

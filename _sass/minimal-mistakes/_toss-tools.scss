@@ -809,6 +809,98 @@ div.study-card__face {
   }
 }
 
+/* Knowledge map */
+
+.layout--map .archive {
+  float: none;
+  width: 100%;
+  padding: 0;
+}
+
+.map-box {
+  overflow: auto;
+  border: 1px solid $border-color;
+  border-radius: 20px;
+
+  svg {
+    display: block;
+    width: 100%;
+    min-width: 860px;
+    height: auto;
+  }
+
+  html[data-theme="dark"] & {
+    border-color: $dark-border;
+  }
+}
+
+.map-link {
+  stroke: #8b95a1;
+  stroke-width: 1.4;
+  transition: opacity 0.15s;
+
+  &--tag {
+    opacity: 0.35;
+  }
+
+  &.is-dim {
+    opacity: 0.06;
+  }
+}
+
+.map-node {
+  text-decoration: none;
+  transition: opacity 0.15s;
+
+  &.is-dim {
+    opacity: 0.15;
+  }
+
+  text {
+    fill: $grey-900;
+    stroke: #fff;
+    stroke-width: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    paint-order: stroke;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus circle,
+  &:hover circle {
+    stroke: $primary-color;
+    stroke-width: 3px;
+  }
+
+  html[data-theme="dark"] & text {
+    fill: $dark-title;
+    stroke: $dark-bg;
+  }
+}
+
+.map-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+
+$map-colors: #3182f6, #8b5cf6, #109595, #d6336c, #f2801b, #0ca866, #c99400, #6b7684, #b5651d, #5c7cfa;
+
+@for $n from 1 through length($map-colors) {
+  .map-node.map-color-#{$n - 1} circle {
+    fill: nth($map-colors, $n);
+  }
+
+  .map-legend .map-color-#{$n - 1} {
+    background-color: nth($map-colors, $n);
+  }
+}
+
 @media print {
   .to-top,
   .post-actions,
