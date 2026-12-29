@@ -129,6 +129,77 @@
   }
 }
 
+/* Click an image in a post to enlarge it */
+
+.page__content img.is-zoomable {
+  cursor: zoom-in;
+
+  &:focus-visible {
+    outline: 3px solid $primary-color;
+    outline-offset: 2px;
+  }
+}
+
+.image-zoom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 72px 20px 24px;
+  overflow: hidden;
+  background-color: transparent;
+  border: 0;
+  cursor: zoom-out;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &::backdrop {
+    background-color: rgba(0, 0, 0, 0.85);
+  }
+
+  img {
+    flex: 0 1 auto;
+    min-height: 0;
+    max-width: 100%;
+    object-fit: contain;
+    background-color: #fff;
+    border-radius: 8px;
+  }
+
+  p {
+    flex: none;
+    margin: 12px 0 0;
+    color: #fff;
+    font-size: 15px;
+    text-align: center;
+  }
+}
+
+.image-zoom__close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #fff;
+  font-size: 18px;
+  background-color: rgba(0, 0, 0, 0.5);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
 @media print {
   .to-top,
   .post-actions,

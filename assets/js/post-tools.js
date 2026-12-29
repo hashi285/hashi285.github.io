@@ -37,6 +37,43 @@
     wrap.appendChild(button);
   });
 
+  // 그림을 누르면 화면에 크게 보여 준다. 링크가 걸린 그림과 아주 작은 그림은 그대로 둔다
+  var dialog;
+  function openImage(image) {
+    if (!dialog) {
+      dialog = document.createElement('dialog');
+      dialog.className = 'image-zoom';
+      dialog.innerHTML = '<button type="button" class="image-zoom__close" aria-label="닫기" title="닫기"><i class="fas fa-times" aria-hidden="true"></i></button><img alt=""><p></p>';
+      dialog.addEventListener('click', function() { dialog.close(); });
+      document.body.appendChild(dialog);
+    }
+    var large = dialog.querySelector('img');
+    large.src = image.currentSrc || image.src;
+    large.alt = image.alt;
+    dialog.querySelector('p').textContent = image.alt;
+    dialog.showModal();
+  }
+  if (window.HTMLDialogElement) {
+    Array.prototype.forEach.call(content.querySelectorAll('img'), function(image) {
+      if (image.closest('a, button')) return;
+      function prepare() {
+        if (image.naturalWidth < 120) return;
+        image.classList.add('is-zoomable');
+        image.tabIndex = 0;
+        image.setAttribute('role', 'button');
+      }
+      if (image.complete) prepare(); else image.addEventListener('load', prepare);
+      image.addEventListener('click', function() {
+        if (image.classList.contains('is-zoomable')) openImage(image);
+      });
+      image.addEventListener('keydown', function(event) {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        openImage(image);
+      });
+    });
+  }
+
   var bar = document.createElement('div');
   bar.className = 'reading-progress';
   bar.setAttribute('aria-hidden', 'true');
