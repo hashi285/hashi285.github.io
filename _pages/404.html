@@ -1,0 +1,22 @@
+---
+title: "페이지를 찾을 수 없어요"
+permalink: /404.html
+layout: single
+comments: false
+sitemap: false
+---
+
+<p>주소가 바뀌었거나 삭제된 글이에요. 찾는 내용을 검색해 보세요.</p>
+
+<form class="not-found-search" action="{{ '/' | relative_url }}" method="get" role="search">
+  <input type="search" name="q" class="post-search" placeholder="제목, 본문, 태그로 검색하세요" aria-label="글 검색" required>
+  <button type="submit" class="post-more">검색</button>
+</form>
+
+<h2>최근 글</h2>
+<ul>
+  {% for post in site.posts limit:5 %}
+  <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+  {% endfor %}
+</ul>
+<p><a href="{{ '/' | relative_url }}">홈으로 가기</a></p>

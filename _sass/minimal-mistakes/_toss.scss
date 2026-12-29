@@ -396,6 +396,27 @@ body {
   }
 }
 
+.not-found-search {
+  display: flex;
+  align-items: stretch;
+  margin: 0 0 40px;
+  padding: 0;
+  background-color: transparent;
+
+  .post-search {
+    flex: 1;
+    min-width: 0;
+    margin: 0 8px 0 0;
+  }
+
+  .post-more {
+    flex: none;
+    width: auto;
+    margin: 0;
+    padding: 12px 20px;
+  }
+}
+
 .post-search-status {
   margin: 0 0 12px;
   color: $grey-600;

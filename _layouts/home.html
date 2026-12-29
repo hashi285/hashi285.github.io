@@ -219,6 +219,12 @@ layout: archive
     // 뒤로가기로 돌아왔을 때 브라우저가 복원한 검색어 반영
     window.addEventListener("pageshow", render);
 
+    // 다른 페이지(404)에서 넘어온 검색어: /?q=검색어
+    if (!searchInput.value) {
+      try { searchInput.value = new URLSearchParams(window.location.search).get("q") || ""; } catch (e) {}
+      if (searchInput.value) searchInput.scrollIntoView({ block: "center" });
+    }
+
     var saved = "date";
     try { if (sessionStorage.getItem("homeSort") === "modified") saved = "modified"; } catch (e) {}
     sortBy(saved);
