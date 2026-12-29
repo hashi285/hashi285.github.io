@@ -17,26 +17,26 @@ date: 2026-08-13
 last_modified_at: 2026-08-13
 ---
 
-Authors: Yi Su, Jisheng Bai, Qisheng Xu, Kele Xu, Yong Dou [cite: 1.1.4]
-Conference / Journal: arXiv (2025) [cite: 1.1.6]
-Link: https://arxiv.org/abs/2501.15177 [cite: 1.1.1]
+Authors: Yi Su, Jisheng Bai, Qisheng Xu, Kele Xu, Yong Dou
+Conference / Journal: arXiv (2025)
+Link: https://arxiv.org/abs/2501.15177
 
 ---
 
 >## Introduction
 
-이 논문은 오디오-텍스트 데이터로 학습되어 음성, 음악, 일반 소리 등 오디오 중심의 멀티모달 콘텐츠를 처리하고 이해하는 '오디오-언어 모델(Audio-Language Models, ALMs)'에 대한 종합적인 서베이(Survey) 논문이다. ALM 기술의 발전 동향, 아키텍처, 그리고 학습 방법론론을 체계적으로 분류하고 분석하여 연구자들에게 명확한 기술적 로드맵을 제시한다 [cite: 1.1.4].
+이 논문은 오디오-텍스트 데이터로 학습되어 음성, 음악, 일반 소리 등 오디오 중심의 멀티모달 콘텐츠를 처리하고 이해하는 '오디오-언어 모델(Audio-Language Models, ALMs)'에 대한 종합적인 서베이(Survey) 논문이다. ALM 기술의 발전 동향, 아키텍처, 그리고 학습 방법론론을 체계적으로 분류하고 분석하여 연구자들에게 명확한 기술적 로드맵을 제시한다.
 
 ---
 
 >## 연구 배경 및 문제 제기
 
 **기존 연구의 한계:**
-전통적인 지도 학습(Supervised learning) 방식은 미리 정의된 라벨(Predefined labels)에만 의존하여, 여러 소리가 겹치거나 복잡하게 얽혀 있는 실제 환경의 오디오 시나리오를 처리하는 데 한계가 있었다 [cite: 1.1.4]. 최근 자연어 지도 학습(Natural language supervision)을 활용한 ALM이 등장하여 강력한 제로샷(Zero-shot) 능력을 보여주고 있으나, 분야가 너무 빠르게 발전하여 이를 종합적으로 분석하고 정리한 체계적인 서베이 문헌이 매우 부족한 상황이었다 [cite: 1.1.4].
+전통적인 지도 학습(Supervised learning) 방식은 미리 정의된 라벨(Predefined labels)에만 의존하여, 여러 소리가 겹치거나 복잡하게 얽혀 있는 실제 환경의 오디오 시나리오를 처리하는 데 한계가 있었다. 최근 자연어 지도 학습(Natural language supervision)을 활용한 ALM이 등장하여 강력한 제로샷(Zero-shot) 능력을 보여주고 있으나, 분야가 너무 빠르게 발전하여 이를 종합적으로 분석하고 정리한 체계적인 서베이 문헌이 매우 부족한 상황이었다.
 
 **저자들의 접근 방식:**
-본 논문에서는 특정 소리 영역에 국한되지 않고, 일반적인 오디오 관점에서 음성(Speech), 음악(Music), 환경음(Sound)을 포괄하는 ALM 연구들을 체계적으로 리뷰했다 [cite: 1.1.1].
-◦ 이를 위해 모델 아키텍처와 학습 목표(Training objectives) 등을 포함하는 통합된 분류 체계(Unified Taxonomy)를 구축했다 [cite: 1.1.1].
+본 논문에서는 특정 소리 영역에 국한되지 않고, 일반적인 오디오 관점에서 음성(Speech), 음악(Music), 환경음(Sound)을 포괄하는 ALM 연구들을 체계적으로 리뷰했다.
+◦ 이를 위해 모델 아키텍처와 학습 목표(Training objectives) 등을 포함하는 통합된 분류 체계(Unified Taxonomy)를 구축했다.
 
 ---
 
