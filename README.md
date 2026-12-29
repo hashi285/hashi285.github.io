@@ -14,6 +14,7 @@ bundle exec jekyll serve
 
 1. `_templates/post.md` 를 `_posts/<폴더>/YYYY-MM-DD-category-<글 이름>.md` 로 복사한다.
 2. `[[ ]]` 부분을 모두 바꿔 쓴다.
+3. `node .github/scripts/check-posts.mjs` 로 실수를 확인한다. 푸시할 때도 자동으로 돈다.
 
 ---
 

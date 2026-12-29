@@ -1,0 +1,22 @@
+name: Check posts
+
+# 푸시할 때마다 글에서 자주 나는 실수(깨진 내부 링크, 빠진 설명, 딸려 온 "코드 복사" 글자 등)를 찾는다.
+# 블로그 배포와는 따로 돌아서, 여기서 오류가 나도 배포를 막지는 않는다.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: node .github/scripts/check-posts.mjs
