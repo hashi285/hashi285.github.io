@@ -17,6 +17,9 @@ tags:
 # 글 주소: 다른 글과 겹치면 안 되고, 올린 뒤에는 바꾸지 않는다. 예) /cs/UUID
 permalink: /[[폴더]]/[[글 주소]]
 
+# 파이썬 코드에 실행 버튼을 달려면 아래 줄의 # 을 지운다. 그대로 실행되는 코드일 때만 쓴다.
+# python_run: true
+
 toc: true
 toc_sticky: true
 

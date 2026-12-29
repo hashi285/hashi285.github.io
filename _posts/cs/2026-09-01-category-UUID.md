@@ -11,6 +11,7 @@ tags:
 permalink: /cs/UUID
 
 
+python_run: true
 toc: true
 toc_sticky: true
 

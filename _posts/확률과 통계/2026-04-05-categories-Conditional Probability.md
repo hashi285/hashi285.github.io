@@ -10,6 +10,7 @@ tags:
 
 permalink: /확률과 통계/Conditional Probability
 
+python_run: true
 toc: true
 toc_sticky: true
 

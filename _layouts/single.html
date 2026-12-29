@@ -75,6 +75,7 @@ layout: default
 </div>
 
 <script src="{{ '/assets/js/post-tools.js' | relative_url }}" defer></script>
+{% if page.python_run %}<script src="{{ '/assets/js/python-run.js' | relative_url }}" defer></script>{% endif %}
 <script src="{{ '/assets/js/post-actions.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/link-preview.js' | relative_url }}" defer></script>
 <script>

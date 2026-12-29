@@ -69,6 +69,16 @@
     '공유하기': ['Share', '共有'],
     '댓글 남기기': ['Leave a comment', 'コメントする'],
     '복사': ['Copy', 'コピー'],
+    '실행': ['Run', '実行'],
+    '중지': ['Stop', '停止'],
+    '고칠 수 있는 파이썬 코드': ['Editable Python code', '編集できるPythonコード'],
+    '코드를 고쳐서 실행할 수 있어요.': ['You can edit the code and run it.', 'コードを編集して実行できます。'],
+    '파이썬을 준비하고 있어요. 처음에는 조금 걸려요…': ['Getting Python ready. The first run takes a moment…', 'Pythonを準備しています。初回は少し時間がかかります…'],
+    '실행하고 있어요…': ['Running…', '実行しています…'],
+    '실행이 끝났어요.': ['Finished.', '実行が終わりました。'],
+    '중지했어요.': ['Stopped.', '停止しました。'],
+    '오류가 났어요.': ['There was an error.', 'エラーが発生しました。'],
+    '파이썬을 불러오지 못했어요.': ['Could not load Python.', 'Pythonを読み込めませんでした。'],
     '복사됨': ['Copied', 'コピーしました'],
     '복사 실패': ['Copy failed', 'コピー失敗'],
     '맨 위로': ['Back to top', 'トップへ'],
@@ -132,7 +142,7 @@
 
   // 원문으로 두는 곳과, 그 안에서도 바꾸는 곳
   var original = 'script, style, .page__content, .archive__item-title, .archive__item-excerpt, #popular-posts li, .search-dialog__results, .link-preview, .tag-index .chip, .page__taxonomy-item[href*="/tags/"], .lang-menu button';
-  var interfaceInside = '[data-ui], #visitor-stats, .toc .nav__title, .code-copy, .header-link, .search-dialog__status';
+  var interfaceInside = '[data-ui], #visitor-stats, .toc .nav__title, .code-copy, .code-run, .header-link, .search-dialog__status';
   var attributes = ['aria-label', 'placeholder', 'title'];
 
   var root = document.documentElement;

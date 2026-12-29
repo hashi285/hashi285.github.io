@@ -536,10 +536,69 @@
   }
 }
 
+/* Run Python code in the browser */
+
+.code-run {
+  display: flex;
+  align-items: center;
+  margin: -4px 0 16px;
+
+  button {
+    flex: none;
+    margin: 0 12px 0 0;
+    padding: 7px 16px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    background-color: #2272eb;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $blue-600;
+    }
+  }
+
+  span {
+    color: $grey-600;
+    font-size: 14px;
+  }
+
+  html[data-theme="dark"] & span {
+    color: $dark-muted;
+  }
+}
+
+.page__content .code-run__output {
+  max-height: 320px;
+  margin: 0 0 24px;
+  padding: 16px 20px;
+  overflow: auto;
+  color: $text-color;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  background-color: transparent;
+  border: 1px solid $border-color;
+  border-radius: 12px;
+
+  &[hidden] {
+    display: none;
+  }
+
+  html[data-theme="dark"] & {
+    color: $dark-text;
+    border-color: $dark-border;
+  }
+}
+
 @media print {
   .to-top,
   .post-actions,
   .link-preview,
+  .code-run,
   .toast {
     display: none;
   }
