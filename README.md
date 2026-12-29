@@ -10,6 +10,13 @@ bundle exec jekyll serve
 
 ---
 
+### ▪ 새 글 쓰기
+
+1. `_templates/post.md` 를 `_posts/<폴더>/YYYY-MM-DD-category-<글 이름>.md` 로 복사한다.
+2. `[[ ]]` 부분을 모두 바꿔 쓴다.
+
+---
+
 ### ▪ 블로그 기본 정보 세팅
 
 [_config.yml]
