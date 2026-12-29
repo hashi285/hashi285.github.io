@@ -131,7 +131,7 @@
   ];
 
   // 원문으로 두는 곳과, 그 안에서도 바꾸는 곳
-  var original = 'script, style, .page__content, .archive__item-title, .archive__item-excerpt, #popular-posts li, .search-dialog__results, .tag-index .chip, .page__taxonomy-item[href*="/tags/"], .lang-menu button';
+  var original = 'script, style, .page__content, .archive__item-title, .archive__item-excerpt, #popular-posts li, .search-dialog__results, .link-preview, .tag-index .chip, .page__taxonomy-item[href*="/tags/"], .lang-menu button';
   var interfaceInside = '[data-ui], #visitor-stats, .toc .nav__title, .code-copy, .header-link, .search-dialog__status';
   var attributes = ['aria-label', 'placeholder', 'title'];
 
