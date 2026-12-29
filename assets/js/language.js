@@ -87,6 +87,10 @@
     '저장': ['Save', '保存'],
     '저장한 글': ['Saved posts', '保存した記事'],
     '최근 본 글': ['Recently viewed', '最近見た記事'],
+    '내 메모': ['My notes', '自分用メモ'],
+    '이 글에서 기억할 내용을 적어 보세요.': ['Write down what you want to remember from this post.', 'この記事で覚えておきたいことを書いてみましょう。'],
+    '이 브라우저에만 저장되고, 다른 사람에게는 보이지 않아요.': ['Kept only in this browser. Nobody else can see it.', 'このブラウザにのみ保存され、他の人には見えません。'],
+    '저장했어요.': ['Saved.', '保存しました。'],
     '읽은 글': ['Your reading', '読んだ記事の数'],
     '읽은 기록 지우기': ['Clear reading history', '読書記録を消去'],
     '최근 본 글 지우기': ['Clear recently viewed', '最近見た記事を消去'],
@@ -170,7 +174,7 @@
   ];
 
   // 원문으로 두는 곳과, 그 안에서도 바꾸는 곳
-  var original = 'script, style, .page__content, .archive__item-title, .archive__item-excerpt, #popular-posts li, .search-dialog__results, .link-preview, .study-card__answer, .map-node, .tag-index .chip, .page__taxonomy-item[href*="/tags/"], .lang-menu button';
+  var original = 'script, style, .page__content, .archive__item-title, .archive__item-excerpt, .saved-note-item p, #popular-posts li, .search-dialog__results, .link-preview, .study-card__answer, .map-node, .tag-index .chip, .page__taxonomy-item[href*="/tags/"], .lang-menu button';
   var interfaceInside = '[data-ui], #visitor-stats, .toc .nav__title, .code-copy, .code-run, .audio-speed, .audio-error, .header-link, .search-dialog__status';
   var attributes = ['aria-label', 'placeholder', 'title'];
 

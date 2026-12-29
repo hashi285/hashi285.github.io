@@ -231,6 +231,38 @@
     }, { passive: true });
   }
 
+  // 내 메모: 글마다 하나씩 이 브라우저에 저장하고, /saved/ 에서 모아 본다
+  var note = document.getElementById('post-note');
+  if (note) {
+    var noteInput = note.querySelector('textarea');
+    var noteStatus = note.querySelector('.post-note__status');
+    var noteTimer;
+    var findNote = function() {
+      return readList('postNotes').filter(function(item) { return item && item.url === post.url; })[0];
+    };
+    var saveNote = function() {
+      clearTimeout(noteTimer);
+      noteTimer = null;
+      var text = noteInput.value.trim();
+      var list = without(readList('postNotes'));
+      if (text) list.unshift({ url: post.url, title: post.title, text: text });
+      noteStatus.textContent = writeList('postNotes', list) ? '저장했어요.' : '이 브라우저에는 저장할 수 없어요.';
+    };
+    var oldNote = findNote();
+    if (oldNote && typeof oldNote.text === 'string') {
+      noteInput.value = oldNote.text;
+      note.open = true;
+    }
+    note.hidden = false;
+    noteInput.addEventListener('input', function() {
+      noteStatus.textContent = '';
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(saveNote, 600);
+    });
+    // 쓰자마자 페이지를 떠나도 남도록 한다
+    window.addEventListener('pagehide', function() { if (noteTimer) saveNote(); });
+  }
+
   // 다 읽은 글: 본문 끝까지 내려가면 적어 두고, 글 모음과 시리즈 목차에 표시한다 (read-marks.js)
   function finished() {
     if (content.getBoundingClientRect().bottom > window.innerHeight * 1.1) return;

@@ -326,6 +326,83 @@
   }
 }
 
+/* Private note on a post */
+
+.post-note {
+  clear: both; /* the post body floats */
+  margin: 24px 0 0;
+  padding: 16px 20px;
+  background-color: $code-background-color;
+  border-radius: 16px;
+
+  &[hidden] {
+    display: none;
+  }
+
+  summary {
+    color: $text-color;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  textarea {
+    display: block;
+    width: 100%;
+    margin: 12px 0 8px;
+    padding: 12px 14px;
+    color: $text-color;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: #fff;
+    border: 1px solid $border-color;
+    border-radius: 10px;
+    box-shadow: none;
+    resize: vertical;
+  }
+
+  p {
+    margin: 0;
+    color: $grey-600;
+    font-size: 13px;
+  }
+
+  html[data-theme="dark"] & {
+    background-color: $dark-card;
+
+    summary {
+      color: $dark-text;
+    }
+
+    textarea {
+      color: $dark-text;
+      background-color: transparent;
+      border-color: $dark-border;
+    }
+
+    p {
+      color: $dark-muted;
+    }
+  }
+}
+
+.timeline .saved-note-item {
+  display: block;
+
+  p {
+    margin: 4px 0 0;
+    color: $grey-700;
+    font-size: 15px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-theme="dark"] & p {
+    color: $dark-muted;
+  }
+}
+
 /* Finished posts per category */
 
 .read-progress {
@@ -985,7 +1062,7 @@ $map-colors: #3182f6, #8b5cf6, #109595, #d6336c, #f2801b, #0ca866, #c99400, #6b7
 .post-end-links {
   display: flex;
   flex-wrap: wrap;
-  margin: 16px 0 0;
+  margin: 16px 0 12px;
 
   a,
   a:visited,
@@ -1090,6 +1167,7 @@ $map-colors: #3182f6, #8b5cf6, #109595, #d6336c, #f2801b, #0ca866, #c99400, #6b7
   .to-top,
   .post-actions,
   .post-end-links,
+  .post-note,
   .link-preview,
   .code-run,
   .resume-reading,

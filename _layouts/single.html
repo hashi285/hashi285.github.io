@@ -73,6 +73,14 @@ layout: default
         {% endif %}
       </footer>
 
+      {% if page.id %}
+      <details class="post-note" id="post-note" hidden>
+        <summary>내 메모</summary>
+        <textarea rows="5" maxlength="5000" placeholder="이 글에서 기억할 내용을 적어 보세요." aria-label="내 메모"></textarea>
+        <p><span class="post-note__status" role="status"></span> <span>이 브라우저에만 저장되고, 다른 사람에게는 보이지 않아요.</span></p>
+      </details>
+      {% endif %}
+
       {% if page.share %}{% include social-share.html %}{% endif %}
 
       {% include post_pagination.html %}

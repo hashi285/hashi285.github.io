@@ -45,6 +45,24 @@
     saved.querySelector('.saved-empty').hidden = posts.length > 0;
   }
 
+  // 글마다 적은 메모. 고치거나 지우는 일은 글에서 한다
+  var notes = document.getElementById('post-notes');
+  function renderNotes() {
+    var items = read('postNotes').filter(function(item) { return typeof item.text === 'string' && item.text; });
+    var list = notes.querySelector('ol');
+    list.textContent = '';
+    items.forEach(function(item) {
+      var li = row(item);
+      var text = document.createElement('p');
+      li.className = 'saved-note-item';
+      li.querySelector('a').href = item.url + '#post-note';
+      text.textContent = item.text;
+      li.appendChild(text);
+      list.appendChild(li);
+    });
+    notes.hidden = !items.length;
+  }
+
   var recent = document.getElementById('recent-posts');
   function renderRecent() {
     var posts = read('recentPosts');
@@ -88,7 +106,7 @@
   });
 
   // 다른 탭에서 저장하거나 뒤로가기로 돌아와도 최신 목록을 보여 준다
-  function render() { renderSaved(); renderRecent(); renderProgress(); }
+  function render() { renderSaved(); renderNotes(); renderRecent(); renderProgress(); }
   window.addEventListener('storage', render);
   window.addEventListener('pageshow', render);
   render();
