@@ -1,0 +1,46 @@
+/* ==========================================================================
+   TOOLS : small features added on top of the theme (light and dark together)
+   ========================================================================== */
+
+/* Back to top button */
+
+.to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 15;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: $grey-700;
+  font-size: 16px;
+  background-color: #fff;
+  border: 1px solid $border-color;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:hover {
+    color: $primary-color;
+  }
+
+  html[data-theme="dark"] & {
+    color: $dark-text;
+    background-color: $dark-raised;
+    border-color: $dark-border;
+
+    &:hover {
+      color: $dark-blue;
+    }
+  }
+}
+
+@media print {
+  .to-top {
+    display: none;
+  }
+}
