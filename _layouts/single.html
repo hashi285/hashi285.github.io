@@ -58,6 +58,19 @@ layout: default
         {% endif %}
         {% include page__taxonomy.html %}
         {% include page__date.html %}
+        {% if page.id %}
+          {% capture issue_title %}[오류] {{ page.keyword | default: page.title | markdownify | strip_html | strip }}{% endcapture %}
+          {% capture issue_body %}글: {{ page.url | absolute_url }}
+
+틀린 부분:
+
+맞는 내용:
+{% endcapture %}
+          <p class="post-end-links">
+            <button type="button" id="print-post"><i class="fas fa-print" aria-hidden="true"></i><span>인쇄, PDF로 저장</span></button>
+            <a href="https://github.com/{{ site.repository }}/issues/new?title={{ issue_title | url_encode }}&amp;body={{ issue_body | url_encode }}" target="_blank" rel="noopener noreferrer nofollow"><i class="fas fa-flag" aria-hidden="true"></i><span>틀린 내용 알리기</span></a>
+          </p>
+        {% endif %}
       </footer>
 
       {% if page.share %}{% include social-share.html %}{% endif %}

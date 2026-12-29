@@ -124,6 +124,8 @@
     '지도를 그리고 있어요…': ['Drawing the map…', '地図を描いています…'],
     '지도를 불러오지 못했어요. 잠시 후 다시 해 주세요.': ['Could not load the map. Please try again later.', '地図を読み込めませんでした。しばらくしてからお試しください。'],
     '글 모음에서 목록으로 보기': ['See the posts as a list', '記事一覧で見る'],
+    '인쇄, PDF로 저장': ['Print or save as PDF', '印刷・PDFで保存'],
+    '틀린 내용 알리기': ['Report a mistake', '間違いを知らせる'],
     // 방문 통계
     '방문자 통계': ['Visitor stats', '訪問者統計'],
     '통계를 불러오는 중이에요.': ['Loading stats…', '統計を読み込んでいます。'],

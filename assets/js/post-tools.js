@@ -119,4 +119,25 @@
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
   update();
+
+  // 인쇄: 종이에는 늘 밝은 색으로 찍고, 늦게 불러오는 그림도 미리 받아 둔다
+  var printButton = document.getElementById('print-post');
+  if (printButton) {
+    printButton.addEventListener('click', function() {
+      var images = Array.prototype.slice.call(content.querySelectorAll('img[loading="lazy"]'));
+      var ready = images.map(function(image) {
+        image.loading = 'eager';
+        return image.decode ? image.decode().catch(function() {}) : null;
+      });
+      Promise.all(ready).then(function() { window.print(); });
+    });
+  }
+  var themeBeforePrint = null;
+  window.addEventListener('beforeprint', function() {
+    themeBeforePrint = document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme', 'light');
+  });
+  window.addEventListener('afterprint', function() {
+    if (themeBeforePrint) document.documentElement.setAttribute('data-theme', themeBeforePrint);
+  });
 })();
