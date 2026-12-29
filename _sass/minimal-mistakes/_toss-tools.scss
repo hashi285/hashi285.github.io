@@ -485,6 +485,17 @@
   }
 }
 
+/* Text size chosen by the reader */
+
+.page__content[data-text-size="large"] {
+  font-size: 19px;
+}
+
+.page__content[data-text-size="larger"] {
+  font-size: 22px;
+  line-height: 1.8;
+}
+
 @media print {
   .to-top,
   .post-actions,

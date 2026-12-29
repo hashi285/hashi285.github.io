@@ -148,6 +148,22 @@
     synth.speak(speech);
   }
 
+  // 글자 크기: 보통, 크게, 아주 크게를 돌아가며 바꾸고 다음 글에서도 유지한다
+  var sizes = ['', 'large', 'larger'];
+  var sizeNames = ['보통', '크게', '아주 크게'];
+  var size = 0;
+  try { size = Math.max(0, sizes.indexOf(localStorage.getItem('textSize') || '')); } catch (e) {}
+  function applySize() {
+    if (sizes[size]) content.setAttribute('data-text-size', sizes[size]); else content.removeAttribute('data-text-size');
+  }
+  addAction('fas fa-text-height', '글자 크기', function() {
+    size = (size + 1) % sizes.length;
+    applySize();
+    try { localStorage.setItem('textSize', sizes[size]); } catch (e) {}
+    showToast('글자 크기: ' + sizeNames[size]);
+  });
+  applySize();
+
   // 링크 복사, 공유
   function copyLink(url) {
     var copied = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(url) : Promise.reject();
