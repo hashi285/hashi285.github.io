@@ -1,0 +1,50 @@
+{%- comment -%}
+  관련 글 추천. 점수: 서로의 본문에 글 제목이 나오면 30, 같은 카테고리 20, 같은 태그 10.
+  점수가 같으면 비슷한 시기에 쓴 글이 먼저 나온다. 예시 태그(tag1, tag2)는 무시한다.
+  백준 문제 이름("고양이" 등)은 흔한 낱말이라 제목 언급으로 세지 않는다.
+{%- endcomment -%}
+{%- assign rel_name = page.title | split: "(" | first | strip -%}
+{%- assign rel_name = rel_name | prepend: " " -%}
+{%- assign rel_current = 0 -%}
+{%- for rel_post in site.posts -%}
+  {%- if rel_post.url == page.url -%}{%- assign rel_current = forloop.index0 -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{%- capture rel_keys -%}
+{%- for rel_post in site.posts -%}
+  {%- if rel_post.url == page.url or rel_post.hidden -%}{%- continue -%}{%- endif -%}
+  {%- assign rel_score = 0 -%}
+  {%- for rel_category in page.categories -%}
+    {%- if rel_post.categories contains rel_category -%}{%- assign rel_score = rel_score | plus: 20 -%}{%- endif -%}
+  {%- endfor -%}
+  {%- for rel_tag in page.tags -%}
+    {%- if rel_tag == "tag1" or rel_tag == "tag2" -%}{%- continue -%}{%- endif -%}
+    {%- if rel_post.tags contains rel_tag -%}{%- assign rel_score = rel_score | plus: 10 -%}{%- endif -%}
+  {%- endfor -%}
+  {%- assign rel_other = rel_post.title | split: "(" | first | strip -%}
+  {%- unless rel_other.size < 2 or rel_post.title contains "백준" -%}
+    {%- assign rel_other = rel_other | prepend: " " -%}
+    {%- if content contains rel_other -%}{%- assign rel_score = rel_score | plus: 30 -%}{%- endif -%}
+  {%- endunless -%}
+  {%- unless rel_name.size < 3 or page.title contains "백준" -%}
+    {%- if rel_post.content contains rel_name -%}{%- assign rel_score = rel_score | plus: 30 -%}{%- endif -%}
+  {%- endunless -%}
+  {%- if rel_score > 0 -%}
+    {%- assign rel_distance = forloop.index0 | minus: rel_current | abs -%}
+    {%- assign rel_key = rel_score | times: 10000 | plus: 10009999 | minus: rel_distance -%}
+    {{ rel_key }}:{{ forloop.index0 }},
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- assign rel_sorted = rel_keys | strip | split: "," | sort | reverse -%}
+{%- if rel_sorted.size > 0 -%}
+<div class="page__related">
+  <h2 class="page__related-title">관련 글</h2>
+  <div class="grid__wrapper">
+    {%- for rel_item in rel_sorted limit:4 -%}
+      {%- assign rel_index = rel_item | split: ":" | last | plus: 0 -%}
+      {%- assign post = site.posts[rel_index] -%}
+      {% include archive-single.html type="grid" %}
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}
