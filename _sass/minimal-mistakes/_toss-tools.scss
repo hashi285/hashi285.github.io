@@ -200,6 +200,132 @@
   cursor: pointer;
 }
 
+/* All posts: series and years */
+
+.series-cards {
+  margin-bottom: 48px;
+
+  .series-box {
+    margin: 0 0 12px;
+  }
+}
+
+.timeline {
+  margin-bottom: 40px;
+
+  ol {
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: baseline;
+    margin: 0;
+    padding: 9px 0;
+    list-style: none;
+  }
+
+  time {
+    flex: none;
+    width: 60px;
+    color: $grey-600;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  a.archive__item-title,
+  a.archive__item-title:visited {
+    margin: 0;
+    font-size: 16px;
+    text-decoration: none;
+  }
+
+  a.archive__item-title:hover {
+    color: $primary-color;
+  }
+
+  html[data-theme="dark"] & {
+    time,
+    .timeline__count {
+      color: $dark-muted;
+    }
+
+    a.archive__item-title:hover {
+      color: $dark-blue;
+    }
+  }
+}
+
+.timeline__count {
+  margin-left: 4px;
+  color: $grey-600;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Saved posts page */
+
+.saved-note,
+.saved-empty {
+  color: $grey-600;
+  font-size: 15px;
+
+  html[data-theme="dark"] & {
+    color: $dark-muted;
+  }
+}
+
+.saved-remove {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin: -8px 0 -8px auto;
+  padding: 0;
+  color: $grey-600;
+  background-color: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $grey-100;
+  }
+
+  html[data-theme="dark"] & {
+    color: $dark-muted;
+
+    &:hover {
+      background-color: $dark-raised;
+    }
+  }
+}
+
+.sidebar .saved-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: $grey-700;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    color: $blue-600;
+  }
+
+  i {
+    margin-right: 6px;
+  }
+
+  html[data-theme="dark"] & {
+    color: $dark-text;
+
+    &:hover {
+      color: $dark-blue;
+    }
+  }
+}
+
 @media print {
   .to-top,
   .post-actions,

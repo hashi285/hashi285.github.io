@@ -122,7 +122,9 @@ body {
 .layout--home,
 .layout--category,
 .layout--categories,
-.layout--tags {
+.layout--tags,
+.layout--timeline,
+.layout--saved {
   #main {
     display: flex;
     flex-direction: column;
