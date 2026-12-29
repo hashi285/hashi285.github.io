@@ -105,6 +105,67 @@
     renderProgress();
   });
 
+  // 기록 옮기기: 파일로 내보내고, 불러올 때는 지금 기록에 합친다 (같은 글의 메모는 둘 다 남긴다)
+  var picker = document.querySelector('#record-move input');
+  var moveStatus = document.getElementById('record-status');
+  function readUrls() {
+    try {
+      return JSON.parse(localStorage.getItem('readPosts')).filter(function(url) { return typeof url === 'string'; });
+    } catch (e) { return []; }
+  }
+  document.getElementById('record-export').addEventListener('click', function() {
+    var data = { blog: 'hashi285', version: 1, savedPosts: read('savedPosts'), postNotes: read('postNotes'), readPosts: readUrls() };
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    link.download = 'blog-records.json';
+    link.click();
+    setTimeout(function() { URL.revokeObjectURL(link.href); }, 1000);
+    moveStatus.textContent = '파일로 내보냈어요.';
+  });
+  document.getElementById('record-import').addEventListener('click', function() { picker.click(); });
+
+  function validPosts(list) {
+    return (Array.isArray(list) ? list : []).filter(function(item) {
+      return item && typeof item.title === 'string' && typeof item.url === 'string' && /^\/(?!\/)/.test(item.url);
+    });
+  }
+  function byUrl(list, url) {
+    return list.filter(function(item) { return item.url === url; })[0];
+  }
+  function merge(data) {
+    var saved = read('savedPosts');
+    validPosts(data.savedPosts).forEach(function(item) {
+      if (!byUrl(saved, item.url)) saved.push({ url: item.url, title: item.title });
+    });
+    var notes = read('postNotes');
+    validPosts(data.postNotes).forEach(function(item) {
+      if (typeof item.text !== 'string' || !item.text) return;
+      var mine = byUrl(notes, item.url);
+      if (!mine) notes.push({ url: item.url, title: item.title, text: item.text });
+      else if (mine.text.indexOf(item.text) === -1) mine.text = item.text.indexOf(mine.text) === -1 ? mine.text + '\n\n' + item.text : item.text;
+    });
+    var done = readUrls();
+    (Array.isArray(data.readPosts) ? data.readPosts : []).forEach(function(url) {
+      if (typeof url === 'string' && /^\/(?!\/)/.test(url) && done.indexOf(url) === -1) done.push(url);
+    });
+    localStorage.setItem('savedPosts', JSON.stringify(saved));
+    localStorage.setItem('postNotes', JSON.stringify(notes));
+    localStorage.setItem('readPosts', JSON.stringify(done.slice(-1000)));
+  }
+  picker.addEventListener('change', function() {
+    var file = picker.files[0];
+    if (!file) return;
+    file.text().then(function(text) {
+      var data = JSON.parse(text);
+      if (!data || data.blog !== 'hashi285') throw new Error('other file');
+      merge(data);
+      render();
+      moveStatus.textContent = '기록을 불러왔어요.';
+    }).catch(function() {
+      moveStatus.textContent = '불러올 수 없는 파일이에요. 이 페이지에서 내보낸 파일을 골라 주세요.';
+    }).then(function() { picker.value = ''; });
+  });
+
   // 다른 탭에서 저장하거나 뒤로가기로 돌아와도 최신 목록을 보여 준다
   function render() { renderSaved(); renderNotes(); renderRecent(); renderProgress(); }
   window.addEventListener('storage', render);
