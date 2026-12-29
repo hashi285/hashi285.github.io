@@ -9,6 +9,17 @@
     margin: 1.5em 0 !important;
     text-align: center;
     width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  /* 글줄 속 수식은 화면보다 넓을 때만 밀어 보게 한다. 늘 적용하면 글자와 높이가 어긋난다 */
+  mjx-container[jax="SVG"].is-wide {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: middle;
   }
 </style>
 
@@ -34,6 +45,22 @@
     },
     svg: {
       fontCache: 'global'
+    },
+    startup: {
+      pageReady: function() {
+        return MathJax.startup.defaultPageReady().then(function() {
+          function markWide() {
+            Array.prototype.forEach.call(document.querySelectorAll('mjx-container:not([display="true"])'), function(formula) {
+              var picture = formula.querySelector('svg');
+              var block = formula.closest('p, li, td, th, h2, h3, h4, blockquote, div');
+              if (!picture || !block || formula.closest('table')) return;
+              formula.classList.toggle('is-wide', picture.getBoundingClientRect().width > block.clientWidth);
+            });
+          }
+          markWide();
+          window.addEventListener('resize', markWide);
+        });
+      }
     }
   };
 </script>
