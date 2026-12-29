@@ -63,7 +63,7 @@ p-value가 낮을수록*"이건 우연이라고 보기엔 너무 희귀한 결�
 
 
 <div style="width: 100%;">
-  <img loading="lazy" width="2000" height="845" 
+  <img alt="p-value의 뜻과 주사위 예시를 정리한 손글씨 노트" loading="lazy" width="2000" height="845" 
     src="/assets/images/posts_img/확률과 통계/p-value.jpg"
     style="width: 100%; height: auto; display: block;"
   >

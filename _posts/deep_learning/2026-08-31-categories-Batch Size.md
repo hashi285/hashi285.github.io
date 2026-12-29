@@ -23,7 +23,7 @@ last_modified_at: 2026-08-31
 
 !batch size_1.webp
 <div style="width: 100%;">
-  <img loading="lazy" width="850" height="278" 
+  <img alt="학습 데이터를 배치로 나눈 Batch Size, Iteration, Epoch의 관계" loading="lazy" width="850" height="278" 
     src="/assets/images/posts_img/deeplearning/batch size_1.webp" 
     style="width: 100%; height: auto; display: block;"
   >

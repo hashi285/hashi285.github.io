@@ -66,7 +66,7 @@ Random Forest는 일반적인 Bagging에 Feature의 무작위성이라는조건�
 
 
 <div style="width: 100%;">
-  <img loading="lazy" width="703" height="384" 
+  <img alt="랜덤 포레스트에서 트리 3개의 예측을 다수결로 모아 클래스 A로 정하는 과정" loading="lazy" width="703" height="384" 
     src="/assets/images/posts_img/deeplearning/randomforest.png" 
     style="width: 100%; height: auto; display: block;"
   >

@@ -38,7 +38,7 @@ Evasion Attack(회피 공격)이란 학습을 마친 AI모델에게 미세하게
 - 계산된 미세한 노이즈이기 때문에 이미지가 압축되면 효과가 사라지는 단점이 있다.
 
 <div style="width: 100%;">
-  <img loading="lazy" width="557" height="215" 
+  <img alt="판다 사진에 미세한 노이즈를 더하자 AI가 99.3% 확률로 긴팔원숭이(gibbon)라고 잘못 판단하는 예시" loading="lazy" width="557" height="215" 
     src="/assets/images/posts_img/ai_security/회피 공격.png" 
     style="width: 100%; height: auto; display: block;"
   >

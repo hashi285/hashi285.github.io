@@ -86,7 +86,7 @@ last_modified_at: 2026-07-09
 | **자기지도 학습** | 데이터 (No Label) | 본질적 표현(Representation) 학습 | 데이터 스스로 정답을 만들어 사전 학습 | 대조 학습(Contrastive Learning) |
 
 <div style="display: flex; justify-content: center; gap: 10px;">
-  <img loading="lazy" width="2000" height="2667" src="/assets/images/posts_img/deeplearning/KakaoTalk_20260309_000644449.png" style="width: 32%;">
-  <img loading="lazy" width="2000" height="2667" src="/assets/images/posts_img/deeplearning/KakaoTalk_20260309_000644449_01.png" style="width: 32%;">
-  <img loading="lazy" width="2000" height="2667" src="/assets/images/posts_img/deeplearning/KakaoTalk_20260309_000644449_02.png" style="width: 32%;">
+  <img alt="인공지능과 머신러닝, 딥러닝의 개념과 포함 관계를 정리한 손글씨 노트" loading="lazy" width="2000" height="2667" src="/assets/images/posts_img/deeplearning/KakaoTalk_20260309_000644449.png" style="width: 32%;">
+  <img alt="지도학습, 비지도학습, 강화학습과 비지도학습의 장점을 정리한 손글씨 노트" loading="lazy" width="2000" height="2667" src="/assets/images/posts_img/deeplearning/KakaoTalk_20260309_000644449_01.png" style="width: 32%;">
+  <img alt="강화학습의 장점을 정리한 손글씨 노트" loading="lazy" width="2000" height="2667" src="/assets/images/posts_img/deeplearning/KakaoTalk_20260309_000644449_02.png" style="width: 32%;">
 </div>

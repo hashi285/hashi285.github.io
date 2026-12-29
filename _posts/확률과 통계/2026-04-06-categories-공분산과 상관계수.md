@@ -25,7 +25,7 @@ last_modified_at: 2026-07-07
 즉, 두 변수 사이의 **방향성**과 **관계의 강도**를 파악하는 데 사용된다.
 
 <div style="width: 100%;">
-  <img loading="lazy" width="2000" height="1000" 
+  <img alt="양의 상관관계, 음의 상관관계, 상관관계가 없는 경우의 산점도 비교" loading="lazy" width="2000" height="1000" 
     src="/assets/images/posts_img/확률과 통계/1d2df05a-39a7-46fb-80ca-d9c78fd2cc6a.jpg" 
     style="width: 100%; height: auto; display: block;"
   >
@@ -114,7 +114,7 @@ $\rho = \frac{Cov(X, Y)}{\sigma_X \sigma_Y}$
 공분산은 방향을 나타내고, 상관계수는 방향과 강도를 함께 나타낸다.
 
 <div style="width: 100%;">
-  <img loading="lazy" width="4000" height="1922" 
+  <img alt="공분산과 상관계수의 수식과 예제를 정리한 손글씨 노트" loading="lazy" width="4000" height="1922" 
     src="/assets/images/posts_img/확률과 통계/공분산과 상관계수.png" 
     style="width: 100%; height: auto; display: block;"
   >

@@ -30,7 +30,7 @@ last_modified_at: 2026-07-29
 
 
 <div style="width: 100%;">
-  <img loading="lazy" width="2000" height="1321" 
+  <img alt="산술 코딩으로 A, C, B를 압축하며 구간을 좁혀 가는 3단계를 그린 손글씨 노트" loading="lazy" width="2000" height="1321" 
     src="/assets/images/posts_img/확률과 통계/산술 코딩.jpg" 
     style="width: 100%; height: auto; display: block;"
   >
@@ -133,7 +133,7 @@ $$
 
 
 <div style="width: 100%;">
-  <img loading="lazy" width="4000" height="1746" 
+  <img alt="산술 코딩의 압축과 복원 과정을 단계별로 계산한 손글씨 노트" loading="lazy" width="4000" height="1746" 
     src="/assets/images/posts_img/확률과 통계/산술코딩.png" 
     style="width: 100%; height: auto; display: block;"
   >

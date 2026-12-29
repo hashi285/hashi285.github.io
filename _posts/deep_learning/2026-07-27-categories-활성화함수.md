@@ -38,7 +38,7 @@ f(f(f(x))) = W_3(W_2(W_1x)) = (W_3W_2W_1)x = W'x
 $$
 
 <div style="width: 100%;">
-  <img loading="lazy" width="2000" height="947" 
+  <img alt="활성화 함수가 없으면 층을 쌓아도 선형 식이 되는 것을 계산한 손글씨 노트" loading="lazy" width="2000" height="947" 
     src="/assets/images/posts_img/deeplearning/활성화함수.jpg"
     style="width: 100%; height: auto; display: block;"
   >
@@ -52,7 +52,7 @@ $$
 아래의 그림은 선형경계와 비선형 경계를 비교한 그림이다.
 
 <div style="width: 100%;">
-  <img loading="lazy" width="1923" height="1000" 
+  <img alt="직선으로 나뉘는 선형 분류 경계와 원형으로 나뉘는 비선형 분류 경계 비교" loading="lazy" width="1923" height="1000" 
     src="/assets/images/posts_img/deeplearning/선형 비선형 비교.png" 
     style="width: 100%; height: auto; display: block;"
   >
@@ -87,7 +87,7 @@ $$
 - **장단점:** 계산이 매우 단순하여 학습 속도가 빠르고, 딥러닝의 고질적인 문제인 **기울기 소실(Vanishing Gradient)** 문제를 크게 완화시켜 준다. 다만, 음수 입력 시 미분값이 0이 되어 해당 뉴런의 가중치 업데이트가 영구적으로 멈춰버리는 **'죽은 렐루(Dying ReLU)'** 현상이 발생할 수 있다.
 
 <div style="width: 100%;">
-  <img loading="lazy" width="678" height="452" 
+  <img alt="Sigmoid, Tanh, ReLU 그래프와 출력 범위, 특징 비교" loading="lazy" width="678" height="452" 
     src="/assets/images/posts_img/deeplearning/활성화함수 비교.png" 
     style="width: 100%; height: auto; display: block;"
   >

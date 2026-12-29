@@ -24,7 +24,7 @@ last_modified_at: 2026-03-01
 - 각 계층은 독립적인 역할을 부여 받아 동작하며, 문제 발생 시 현상에 따라 원인 파악이 용이함
 - 국제표준화기구인 ISO가 제안한 모델이며, 실제 프로토콜 구현의 기준 아키텍처로 사용됨
 
-![](https://cdn.promleeblog.com/posts/250514-142046.webp)
+![OSI 7계층 구조를 나타낸 그림](https://cdn.promleeblog.com/posts/250514-142046.webp)
 
 ---
 

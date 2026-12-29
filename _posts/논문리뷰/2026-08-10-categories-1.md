@@ -64,7 +64,7 @@ Link: https://arxiv.org/abs/2601.23255
 ### 텍스트 기반 공격의 한계
 
 <div style="width: 100%;">
-  <img loading="lazy" width="951" height="503" 
+  <img alt="텍스트로는 거부된 탈옥 시도가 오디오로 변환하면 성공하는 과정 비교" loading="lazy" width="951" height="503" 
     src="/assets/images/posts_img/논문리뷰/1_1.png" 
     style="width: 100%; height: auto; display: block;"
   >
@@ -85,7 +85,7 @@ Link: https://arxiv.org/abs/2601.23255
 ### 음성 기반 탈옥 성능 비교
 
 <div style="width: 100%;">
-  <img loading="lazy" width="734" height="314" 
+  <img alt="GPT-4o Realtime, Gemini 2.0 Flash, Qwen2.5-Omni의 기본 방식과 제안 방식 공격 성공률 표" loading="lazy" width="734" height="314" 
     src="/assets/images/posts_img/논문리뷰/1_2.png" 
     style="width: 100%; height: auto; display: block;"
   >
@@ -99,7 +99,7 @@ Link: https://arxiv.org/abs/2601.23255
 ### 음성 전달 스타일에 따른 공격 성공률 분석
 
 <div style="width: 100%;">
-  <img loading="lazy" width="1290" height="405" 
+  <img alt="심리적 음성 스타일 5가지에 따른 모델별 공격 성공률 표" loading="lazy" width="1290" height="405" 
     src="/assets/images/posts_img/논문리뷰/1_3.png" 
     style="width: 100%; height: auto; display: block;"
   >

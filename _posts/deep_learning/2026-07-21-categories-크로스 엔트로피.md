@@ -38,7 +38,7 @@ $$
 정답이 아닌 클래스는  $y_i = 0$이므로 곱해지면서 전부 사라진다. 결국 정답 클래스에 대해 모델이 예측한 확률값($\hat{y}$)에 자연로그($-\ln$)를 씌운 값이 최종 Loss가 된다.
 
 <div style="width: 100%;">
-  <img loading="lazy" width="800" height="800" 
+  <img alt="y = e^x와 y = ln(x) 그래프에서 x가 0과 1 사이인 구간을 표시한 그림" loading="lazy" width="800" height="800" 
     src="/assets/images/posts_img/deeplearning/크로스 엔트로피.png" 
     style="width: 100%; height: auto; display: block;"
   >
