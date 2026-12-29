@@ -1,5 +1,5 @@
 ---
-title: "AI Security"
+title: "AI 보안"
 layout: category
 permalink: /categories/ai_security/
 author_profile: true

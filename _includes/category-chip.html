@@ -6,4 +6,4 @@
   {%- assign chip_slug = include.category | slugify -%}
   {%- assign chip_url = "/categories/#" | append: chip_slug | relative_url -%}
 {%- endif -%}
-<a class="chip chip--blue" href="{{ chip_url }}">{{ include.category | replace: "_", " " }}</a>
+<a class="chip chip--blue" href="{{ chip_url }}">{% include category-name.html category=include.category %}</a>

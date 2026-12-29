@@ -1,5 +1,5 @@
 ---
-title: "Deep Learning"
+title: "딥러닝"
 layout: category
 permalink: /categories/deep_learning/
 author_profile: true

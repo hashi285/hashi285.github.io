@@ -1,5 +1,5 @@
 ---
-title: "논문리뷰"
+title: "논문 리뷰"
 layout: category
 permalink: /categories/논문리뷰/
 author_profile: true

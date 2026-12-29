@@ -38,7 +38,8 @@ layout: archive
 <div class="chip-row filter-chips" id="category-filter">
   <button type="button" class="chip" data-category="" aria-pressed="true">전체</button>
   {% for category in site.categories %}
-  <button type="button" class="chip" data-category="{{ category[0] | escape }}" aria-pressed="false">{{ category[0] | replace: "_", " " }}</button>
+  {% assign category_key = category[0] %}
+  <button type="button" class="chip" data-category="{{ category[0] | escape }}" aria-pressed="false">{% include category-name.html category=category_key %}</button>
   {% endfor %}
 </div>
 
@@ -105,7 +106,7 @@ layout: archive
 
     // 0: 제목이나 카테고리에 모두 있음, 1: 본문까지 봐야 있음, -1: 없음
     function rank(item, words) {
-      var title = clean(item.getAttribute("data-title") + " " + item.getAttribute("data-categories").replace(/[|_]/g, " ")).toLowerCase();
+      var title = clean(item.getAttribute("data-title") + " " + item.getAttribute("data-categories").replace(/[|_]/g, " ") + " " + item.getAttribute("data-category-names")).toLowerCase();
       var entry = searchIndex && searchIndex[item.getAttribute("data-url")];
       var result = 0;
       for (var i = 0; i < words.length; i++) {

@@ -12,7 +12,7 @@
   {% assign title = post.title %}
 {% endif %}
 
-<div class="{{ include.type | default: 'list' }}__item" data-url="{{ post.url | relative_url }}" data-title="{{ post.title | escape }}" data-categories="{{ post.categories | join: '|' | escape }}" data-date="{{ post.date | date: '%s' }}" data-modified="{{ post.last_modified_at | default: post.date | date: '%s' }}">
+<div class="{{ include.type | default: 'list' }}__item" data-url="{{ post.url | relative_url }}" data-title="{{ post.title | escape }}" data-categories="{{ post.categories | join: '|' | escape }}" data-category-names="{% for category_name in post.categories %}{% include category-name.html category=category_name %} {% endfor %}" data-date="{{ post.date | date: '%s' }}" data-modified="{{ post.last_modified_at | default: post.date | date: '%s' }}">
   <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
     {% if include.type == "grid" and teaser %}
       <div class="archive__item-teaser">

@@ -1,5 +1,5 @@
 ---
-title: "LLM Security"
+title: "LLM 보안"
 layout: category
 permalink: /categories/llm_security/
 author_profile: true

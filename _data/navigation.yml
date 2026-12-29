@@ -33,16 +33,16 @@ categories:
   - title: "확률과 통계"
     url: /categories/확률과 통계/
 
-  - title: "Deep Learning"
+  - title: "딥러닝"
     url: /categories/deep_learning/
     
-  - title: "논문리뷰"
+  - title: "논문 리뷰"
     url: /categories/논문리뷰/
 
-  - title: "cs 지식"
+  - title: "컴퓨터 지식"
     url: /categories/cs/
 
-  - title: "Algorithm Test"
+  - title: "알고리즘"
     url: /categories/algorithm/
 
   - title: "미적분"
@@ -51,8 +51,8 @@ categories:
   - title: "cs231n"
     url: /categories/cs231n/
 
-  - title: "AI Security"
+  - title: "AI 보안"
     url: /categories/ai_security/
 
-  - title: "LLM Security"
+  - title: "LLM 보안"
     url: /categories/llm_security/

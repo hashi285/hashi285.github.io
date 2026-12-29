@@ -1,0 +1,3 @@
+{%- comment -%} category: front matter category. Prints the title of its category page. {%- endcomment -%}
+{%- assign name_page = site.pages | where: "layout", "category" | where: "taxonomy", include.category | first -%}
+{%- if name_page.title -%}{{ name_page.title }}{%- else -%}{{ include.category | replace: "_", " " }}{%- endif -%}
