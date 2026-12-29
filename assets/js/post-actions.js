@@ -231,6 +231,15 @@
     }, { passive: true });
   }
 
+  // 다 읽은 글: 본문 끝까지 내려가면 적어 두고, 글 모음과 시리즈 목차에 표시한다 (read-marks.js)
+  function finished() {
+    if (content.getBoundingClientRect().bottom > window.innerHeight * 1.1) return;
+    var list = readList('readPosts');
+    if (list.indexOf(post.url) === -1) writeList('readPosts', list.concat(post.url).slice(-1000));
+    window.removeEventListener('scroll', finished);
+  }
+  window.addEventListener('scroll', finished, { passive: true });
+
   var rememberTimer;
   window.addEventListener('scroll', function() {
     clearTimeout(rememberTimer);
