@@ -24,6 +24,16 @@
     if (element) element.textContent = value;
   }
 
+  // 사이드바에 넣을 짧은 갱신 시각. 예: 12월 29일 12:44 기준
+  function shortUpdated(value) {
+    var date = new Date(value);
+    if (isNaN(date)) return '';
+    var time = ('0' + date.getHours()).slice(-2) + ':' + ('0' + date.getMinutes()).slice(-2);
+    var day = date.toLocaleDateString(locale, { month: locale === 'en-US' ? 'short' : 'long', day: 'numeric' });
+    if (locale === 'en-US') return 'As of ' + day + ', ' + time;
+    return day + ' ' + time + (locale === 'ja-JP' ? ' 時点' : ' 기준');
+  }
+
   function fillTotals(root, stats) {
     setText(root, 'today', format(stats.today));
     setText(root, 'recent', format(stats.recent.users));
@@ -88,6 +98,7 @@
   }).then(function(stats) {
     if (summary) {
       fillTotals(summary, stats);
+      setText(summary, 'updated', shortUpdated(stats.updatedAt));
       summary.hidden = false;
     }
     if (popular) renderPopular(stats.pages || []);
