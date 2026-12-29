@@ -62,6 +62,92 @@
   window.addEventListener('pageshow', updateSave);
   updateSave();
 
+  // "$A$" 같은 짧은 기호는 그대로 읽고, 긴 수식은 "수식"이라고만 읽는다
+  var formula = /\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$]+\$/g;
+  function readFormula(source) {
+    var inner = source.replace(/^(\$\$?|\\[[(])|(\$\$?|\\[\])])$/g, '').trim();
+    return /^[A-Za-z0-9]{1,4}$/.test(inner) ? inner : ' 수식 ';
+  }
+
+  // 글 듣기: 브라우저에 있는 음성으로 읽는다. 코드, 표, 수식은 건너뛴다
+  var synth = window.speechSynthesis;
+  if (synth && window.SpeechSynthesisUtterance) {
+    var playing = 0; // 듣기를 새로 시작할 때마다 늘려, 멈춘 뒤 늦게 온 신호를 무시한다
+    var reading = null;
+    var parts = collectParts(); // 수식이 그림으로 바뀌기 전에 글자를 모아 둔다
+    var listenButton = parts.length && addAction('fas fa-volume-up', '듣기', function() {
+      if (listenButton.getAttribute('aria-pressed') === 'true') { stopReading(); return; }
+      synth.cancel();
+      setListening(true);
+      readPart(parts, 0, ++playing);
+    });
+    if (listenButton) listenButton.setAttribute('aria-pressed', 'false');
+    // 페이지를 떠나면 소리도 멈춘다
+    window.addEventListener('pagehide', stopReading);
+  }
+
+  function setListening(on) {
+    listenButton.setAttribute('aria-pressed', String(on));
+    listenButton.querySelector('i').className = on ? 'fas fa-stop' : 'fas fa-volume-up';
+    listenButton.lastChild.textContent = on ? '그만 듣기' : '듣기';
+    if (!on) mark(null);
+  }
+
+  function stopReading() {
+    if (!listenButton || listenButton.getAttribute('aria-pressed') !== 'true') return;
+    playing++;
+    synth.cancel();
+    setListening(false);
+  }
+
+  function mark(element) {
+    if (reading === element) return;
+    if (reading) reading.classList.remove('is-reading');
+    reading = element;
+    if (!element) return;
+    element.classList.add('is-reading');
+    var box = element.getBoundingClientRect();
+    if (box.top < 80 || box.bottom > window.innerHeight) element.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+
+  // 문장마다 나눈다. 길게 한 번에 읽으면 중간에 끊기는 브라우저가 있다
+  function collectParts() {
+    var parts = [];
+    Array.prototype.forEach.call(content.querySelectorAll('h1, h2, h3, h4, h5, h6, p, li'), function(element) {
+      if (element.closest('pre, table, .toc, .MathJax, mjx-container')) return;
+      var copy = element.cloneNode(true);
+      Array.prototype.forEach.call(copy.querySelectorAll('ul, ol, p, pre, table, script, .header-link, mjx-container'), function(child) { child.remove(); });
+      var text = copy.textContent.replace(formula, readFormula).replace(/\s+/g, ' ').trim();
+      if (!/[0-9A-Za-z\u3131-\uD79D]/.test(text)) return;
+      (text.match(/[^.!?]+(?:[.!?]+(?=\s|$)|[.!?]+|$)/g) || [text]).reduce(function(list, piece) {
+        // "3.14" 처럼 문장 끝이 아닌 점에서는 나누지 않는다
+        var last = list[list.length - 1];
+        if (last && !/^\s/.test(piece)) list[list.length - 1] = last + piece; else list.push(piece);
+        return list;
+      }, []).forEach(function(sentence) {
+        if (sentence.trim()) parts.push({ element: element, text: sentence.trim() });
+      });
+    });
+    return parts;
+  }
+
+  function readPart(parts, index, turn) {
+    if (turn !== playing) return;
+    if (index >= parts.length) { setListening(false); return; }
+    var speech = new SpeechSynthesisUtterance(parts[index].text);
+    speech.lang = 'ko-KR';
+    var voice = synth.getVoices().filter(function(item) { return /^ko/i.test(item.lang); })[0];
+    if (voice) speech.voice = voice;
+    speech.onend = function() { readPart(parts, index + 1, turn); };
+    speech.onerror = function() {
+      if (turn !== playing) return;
+      stopReading();
+      showToast('이 브라우저에서는 읽어 줄 수 없어요.');
+    };
+    mark(parts[index].element);
+    synth.speak(speech);
+  }
+
   // 링크 복사, 공유
   function copyLink(url) {
     var copied = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(url) : Promise.reject();

@@ -326,6 +326,19 @@
   }
 }
 
+/* Paragraph being read aloud */
+
+.page__content .is-reading {
+  background-color: $blue-50;
+  border-radius: 6px;
+  box-shadow: 0 0 0 6px $blue-50;
+
+  html[data-theme="dark"] & {
+    background-color: $dark-blue-bg;
+    box-shadow: 0 0 0 6px $dark-blue-bg;
+  }
+}
+
 @media print {
   .to-top,
   .post-actions,
