@@ -1,0 +1,38 @@
+---
+layout: archive
+---
+
+{{ content }}
+
+<p class="saved-note">핵심어를 보고 내용을 떠올린 뒤 카드를 눌러 확인해 보세요.</p>
+
+<div class="chip-row filter-chips" id="card-filter">
+  <button type="button" class="chip" data-category="" aria-pressed="true">전체</button>
+  {% for category in site.categories %}
+  {% assign category_key = category[0] %}
+  {% if category_key == "Algorithm" or category_key == "논문리뷰" %}{% continue %}{% endif %}
+  <button type="button" class="chip" data-category="{{ category_key | escape }}" aria-pressed="false">{% include category-name.html category=category_key %}</button>
+  {% endfor %}
+</div>
+
+<p class="cards-progress" id="card-progress" role="status"></p>
+<div class="study-card" id="study-card"></div>
+<div class="cards-buttons" id="card-buttons">
+  <button type="button" class="post-more" data-answer="again">다시 볼래요</button>
+  <button type="button" class="post-more" data-answer="known">알아요</button>
+</div>
+
+{%- comment -%} 문제 풀이와 논문 리뷰는 핵심어 하나로 묻기 어려워 뺀다 {%- endcomment -%}
+<script type="application/json" id="card-data">
+[
+{%- assign first_card = true -%}
+{%- for post in site.posts -%}
+  {%- if post.hidden or post.categories contains "Algorithm" or post.categories contains "논문리뷰" -%}{%- continue -%}{%- endif -%}
+  {%- unless post.keyword and post.excerpt -%}{%- continue -%}{%- endunless -%}
+  {%- if post.title contains "[논문 리뷰]" or post.keyword contains "$" -%}{%- continue -%}{%- endif -%}
+  {%- unless first_card -%},{%- endunless -%}{%- assign first_card = false -%}
+  {"keyword":{{ post.keyword | markdownify | strip_html | strip | jsonify }},"title":{{ post.title | markdownify | strip_html | strip | jsonify }},"answer":{{ post.excerpt | markdownify | strip_html | strip | jsonify }},"category":{{ post.categories | first | jsonify }},"url":{{ post.url | relative_url | jsonify }}}
+{%- endfor -%}
+]
+</script>
+<script src="{{ '/assets/js/study-cards.js' | relative_url }}" defer></script>

@@ -108,6 +108,16 @@
     '링크를 복사하지 못했어요.': ['Could not copy the link.', 'リンクをコピーできませんでした。'],
     '이 위치의 링크 복사': ['Copy link to this section', 'この位置のリンクをコピー'],
     '닫기': ['Close', '閉じる'],
+    // 개념 카드
+    '개념 카드': ['Concept cards', '概念カード'],
+    '핵심어를 보고 내용을 떠올린 뒤 카드를 눌러 확인해 보세요.': ['Recall what you know about the keyword, then press the card to check.', 'キーワードの内容を思い出してから、カードを押して確認しましょう。'],
+    '눌러서 설명 보기': ['Press to see the description', '押して説明を見る'],
+    '글 읽기': ['Read the post', '記事を読む'],
+    '다시 볼래요': ['Show again', 'もう一度'],
+    '알아요': ['I know it', '覚えた'],
+    '끝까지 봤어요': ['All done', 'すべて見ました'],
+    '다시 볼 카드만 보기': ['Review the rest', 'もう一度見るカードだけ'],
+    '처음부터 다시': ['Start over', '最初から'],
     // 방문 통계
     '방문자 통계': ['Visitor stats', '訪問者統計'],
     '통계를 불러오는 중이에요.': ['Loading stats…', '統計を読み込んでいます。'],
@@ -136,6 +146,7 @@
     [/^(\d+)년$/, function(m) { return [m[1], m[1] + '年']; }],
     [/^(\d+)편$/, function(m) { return [m[1] === '1' ? '1 post' : m[1] + ' posts', m[1] + '件']; }],
     [/^시리즈: (.+)$/, function(m) { var name = words[m[1]] || [m[1], m[1]]; return ['Series: ' + name[0], 'シリーズ: ' + name[1]]; }],
+    [/^알아요 (\d+)개, 다시 볼 카드 (\d+)개$/, function(m) { return ['Known: ' + m[1] + ', to review: ' + m[2], '覚えた ' + m[1] + '枚、もう一度 ' + m[2] + '枚']; }],
     [/^([\d,]+)명$/, function(m) { return [m[1], m[1] + '人']; }],
     [/^검색 결과 (\d+)개$/, function(m) { return ['Results: ' + m[1], '検索結果 ' + m[1] + '件']; }],
     [/^본문을 불러오지 못해 제목에서만 찾았어요\. (\d+)개$/, function(m) { return ['Could not load post text, so only titles were searched. Results: ' + m[1], '本文を読み込めず、タイトルのみ検索しました。' + m[1] + '件']; }],
@@ -144,7 +155,7 @@
   ];
 
   // 원문으로 두는 곳과, 그 안에서도 바꾸는 곳
-  var original = 'script, style, .page__content, .archive__item-title, .archive__item-excerpt, #popular-posts li, .search-dialog__results, .link-preview, .tag-index .chip, .page__taxonomy-item[href*="/tags/"], .lang-menu button';
+  var original = 'script, style, .page__content, .archive__item-title, .archive__item-excerpt, #popular-posts li, .search-dialog__results, .link-preview, .study-card__answer, .tag-index .chip, .page__taxonomy-item[href*="/tags/"], .lang-menu button';
   var interfaceInside = '[data-ui], #visitor-stats, .toc .nav__title, .code-copy, .code-run, .audio-speed, .audio-error, .header-link, .search-dialog__status';
   var attributes = ['aria-label', 'placeholder', 'title'];
 

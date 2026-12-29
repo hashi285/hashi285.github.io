@@ -688,6 +688,127 @@
   }
 }
 
+/* Concept cards */
+
+.sidebar .saved-link {
+  display: block;
+
+  + .saved-link {
+    margin-top: 8px;
+  }
+
+  i {
+    width: 16px;
+    text-align: center;
+  }
+}
+
+.cards-progress {
+  min-height: 24px;
+  margin: 8px 0 12px;
+  color: $grey-600;
+  font-size: 15px;
+  text-align: center;
+
+  html[data-theme="dark"] & {
+    color: $dark-muted;
+  }
+}
+
+.study-card {
+  position: relative;
+}
+
+.study-card__face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 280px;
+  padding: 32px 24px 56px;
+  color: $grey-600;
+  font-family: inherit;
+  font-size: 15px;
+  text-align: center;
+  word-break: keep-all;
+  background-color: $code-background-color;
+  border: 1px solid $border-color;
+  border-radius: 24px;
+
+  &:not(:disabled) {
+    cursor: pointer;
+  }
+
+  strong {
+    margin-bottom: 16px;
+    color: $grey-900;
+    font-size: 26px;
+    line-height: 1.4;
+  }
+
+  .study-card__answer {
+    max-width: 480px;
+    color: $text-color;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  html[data-theme="dark"] & {
+    color: $dark-muted;
+    background-color: $dark-card;
+    border-color: $dark-border;
+
+    strong {
+      color: $dark-title;
+    }
+
+    .study-card__answer {
+      color: $dark-text;
+    }
+  }
+}
+
+div.study-card__face {
+  box-sizing: border-box;
+  cursor: default;
+}
+
+.study-card__link {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  font-size: 15px;
+  font-weight: 600;
+  transform: translateX(-50%);
+
+  html[data-theme="dark"] & {
+    color: $dark-blue;
+  }
+}
+
+.cards-buttons {
+  display: flex;
+
+  &[hidden] {
+    display: none;
+  }
+
+  .post-more {
+    margin-top: 12px;
+
+    + .post-more {
+      margin-left: 12px;
+      color: #fff;
+      background-color: #2272eb;
+
+      &:hover {
+        background-color: $blue-600;
+      }
+    }
+  }
+}
+
 @media print {
   .to-top,
   .post-actions,
