@@ -1,6 +1,7 @@
 ---
-title: "Conditional Probability"
-excerpt: "Conditional Probability(조건부 확률)"
+title: "조건부 확률이란? 공식과 표본 공간의 축소"
+keyword: "Conditional Probability"
+excerpt: "조건부 확률 공식과 각 항의 의미를 표본 공간의 축소라는 개념으로 설명합니다."
 
 categories:
   - 확률과 통계

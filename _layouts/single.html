@@ -80,7 +80,7 @@ layout: default
       {% for p in site.posts %}
         {
           id: {{ p.id | jsonify }},
-          title: {{ p.title | jsonify }},
+          title: {{ p.keyword | default: p.title | jsonify }}, // 본문에서 찾을 짧은 이름
           url: {{ p.url | relative_url | jsonify }}
         },
       {% endfor %}

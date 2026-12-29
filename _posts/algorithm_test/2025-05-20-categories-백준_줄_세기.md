@@ -1,6 +1,7 @@
 ---
-title: "줄 세기(백준 4806번)"
-excerpt: "알고리즘 테스트"
+title: "백준 4806번 줄 세기 자바 풀이와 NullPointerException 해결"
+keyword: "줄 세기(백준 4806번)"
+excerpt: "입력이 끝날 때까지(EOF) 줄 수를 세는 자바 풀이와 NullPointerException 처리 방법을 정리했습니다."
 
 categories:
   - Algorithm

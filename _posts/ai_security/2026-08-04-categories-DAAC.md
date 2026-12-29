@@ -1,6 +1,7 @@
 ---
-title: "[논문 리뷰] 이미지 위변조 탐지를 위한 DAAC(Disagreement-Aware Adaptive Consensus) 기법 연구"
-excerpt: "다중 에이전트 간의 판정 불일치를 학습 신호로 활용하는 DAAC 모델 리뷰"
+title: "[논문 리뷰] DAAC: 다중 에이전트 이미지 위변조 탐지"
+keyword: "[논문 리뷰] 이미지 위변조 탐지를 위한 DAAC(Disagreement-Aware Adaptive Consensus) 기법 연구"
+excerpt: "여러 탐지 모델의 판정 불일치를 학습 신호로 쓰는 DAAC의 특징과 실험 결과를 리뷰합니다."
 
 categories:
   - AI Security

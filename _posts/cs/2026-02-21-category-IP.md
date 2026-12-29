@@ -1,6 +1,7 @@
 ---
-title: "IP"
-excerpt: "IP"
+title: "IP 주소란? IPv4와 IPv6, 공인 IP와 사설 IP 차이"
+keyword: "IP"
+excerpt: "IP 주소의 구조와 IPv4, IPv6의 차이, 공인 IP와 사설 IP의 차이를 정리했습니다."
 
 categories:
   - CS

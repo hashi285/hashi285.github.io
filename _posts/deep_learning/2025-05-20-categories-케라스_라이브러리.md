@@ -1,6 +1,7 @@
 ---
-title: "케라스 라이브러리"
-excerpt: "케라스 라이브러리에 대해 알아보자"
+title: "배치, 확률적, 미니 배치 경사 하강법 차이와 예제 코드"
+keyword: "케라스 라이브러리"
+excerpt: "세 가지 경사 하강법의 장단점을 비교하고 PyTorch 예제 코드로 설명합니다."
 
 categories:
   - Deep_Learning

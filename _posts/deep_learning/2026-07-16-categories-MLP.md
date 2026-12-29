@@ -1,6 +1,7 @@
 ---
-title: "MLP"
-excerpt: "MLP(다층 퍼셉트론)란?"
+title: "MLP(다층 퍼셉트론)란? DNN, ANN과의 차이와 한계"
+keyword: "MLP"
+excerpt: "순방향, 완전연결 구조인 MLP의 개념과 DNN, ANN과의 차이, 한계와 해결책을 정리했습니다."
 
 categories:
   - Deep_Learning

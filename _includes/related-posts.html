@@ -1,9 +1,9 @@
 {%- comment -%}
-  관련 글 추천. 점수: 서로의 본문에 글 제목이 나오면 30, 같은 카테고리 20, 같은 태그 10.
+  관련 글 추천. 점수: 서로의 본문에 글의 keyword(없으면 제목)가 나오면 30, 같은 카테고리 20, 같은 태그 10.
   점수가 같으면 비슷한 시기에 쓴 글이 먼저 나온다. 예시 태그(tag1, tag2)는 무시한다.
   백준 문제 이름("고양이" 등)은 흔한 낱말이라 제목 언급으로 세지 않는다.
 {%- endcomment -%}
-{%- assign rel_name = page.title | split: "(" | first | strip -%}
+{%- assign rel_name = page.keyword | default: page.title | split: "(" | first | strip -%}
 {%- assign rel_name = rel_name | prepend: " " -%}
 {%- assign rel_current = 0 -%}
 {%- for rel_post in site.posts -%}
@@ -20,7 +20,7 @@
     {%- if rel_tag == "tag1" or rel_tag == "tag2" -%}{%- continue -%}{%- endif -%}
     {%- if rel_post.tags contains rel_tag -%}{%- assign rel_score = rel_score | plus: 10 -%}{%- endif -%}
   {%- endfor -%}
-  {%- assign rel_other = rel_post.title | split: "(" | first | strip -%}
+  {%- assign rel_other = rel_post.keyword | default: rel_post.title | split: "(" | first | strip -%}
   {%- unless rel_other.size < 2 or rel_post.title contains "백준" -%}
     {%- assign rel_other = rel_other | prepend: " " -%}
     {%- if content contains rel_other -%}{%- assign rel_score = rel_score | plus: 30 -%}{%- endif -%}

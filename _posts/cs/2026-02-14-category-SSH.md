@@ -1,6 +1,7 @@
 ---
-title: "SSH"
-excerpt: "SSH"
+title: "SSH란? 원리와 인증 과정 쉽게 정리"
+keyword: "SSH"
+excerpt: "원격 컴퓨터에 안전하게 접속하는 SSH의 개념, 동작 원리, 인증 과정을 정리했습니다."
 
 categories:
   - CS

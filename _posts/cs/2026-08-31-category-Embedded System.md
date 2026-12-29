@@ -1,6 +1,7 @@
 ---
-title: "Embedded System"
-excerpt: "Embedded System(임베디드 시스템)"
+title: "임베디드 시스템이란? 구성 요소, 특징, 응용 분야"
+keyword: "Embedded System"
+excerpt: "가전, 자동차, 의료 기기에 쓰이는 임베디드 시스템의 구성 요소와 특징을 정리했습니다."
 
 categories:
   - CS

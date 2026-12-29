@@ -1,6 +1,7 @@
 ---
-title: "[논문 리뷰] 극심한 음향 잡음 환경에 강건한 경량 음원 분리 기반 음성 위변조 탐지 기법 (S-CAD)"
-excerpt: "S-CAD: Lightweight Source Separation-Based Audio Deepfake Detection for Noisy Environments 논문 리뷰"
+title: "[논문 리뷰] S-CAD: 잡음에 강한 음성 딥페이크 탐지"
+keyword: "[논문 리뷰] 극심한 음향 잡음 환경에 강건한 경량 음원 분리 기반 음성 위변조 탐지 기법 (S-CAD)"
+excerpt: "소음이 심한 환경에서도 음성 위변조를 탐지하는 경량 음원 분리 기반 S-CAD의 동작 방식과 실험 결과를 리뷰합니다."
 
 categories:
   - AI Security

@@ -1,6 +1,7 @@
 ---
-title: "Arithmetic Coding"
-excerpt: "Arithmetic Coding(산술 코딩)"
+title: "산술 코딩(Arithmetic Coding)이란? 압축과 복원 예제"
+keyword: "Arithmetic Coding"
+excerpt: "허프만 코딩의 한계를 보완하는 산술 코딩의 원리를 \"ACB\" 압축과 복원 예제로 설명합니다."
 
 categories:
   - 확률과 통계

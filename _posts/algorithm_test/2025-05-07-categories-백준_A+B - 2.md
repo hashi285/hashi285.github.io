@@ -1,6 +1,7 @@
 ---
-title: "백준 A+B-2(백준 2558번)"
-excerpt: "알고리즘 테스트"
+title: "백준 2558번 A+B - 2 자바(Java) 풀이"
+keyword: "백준 A+B-2(백준 2558번)"
+excerpt: "두 줄로 입력된 두 정수의 합을 BufferedReader와 BufferedWriter로 구하는 자바 풀이입니다."
 
 categories:
   - Algorithm

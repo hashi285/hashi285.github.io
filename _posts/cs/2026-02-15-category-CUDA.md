@@ -1,6 +1,7 @@
 ---
-title: "CUDA"
-excerpt: "CUDA"
+title: "CUDA란? NVIDIA GPU 병렬 컴퓨팅 개념과 특징"
+keyword: "CUDA"
+excerpt: "NVIDIA의 병렬 컴퓨팅 플랫폼 CUDA의 개념과 하드웨어, 소프트웨어, 라이브러리 특징을 정리했습니다."
 
 categories:
   - CS

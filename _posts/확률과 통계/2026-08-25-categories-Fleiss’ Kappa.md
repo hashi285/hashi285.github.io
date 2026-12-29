@@ -1,6 +1,7 @@
 ---
-title: "Fleiss’ Kappa"
-excerpt: "Fleiss’ Kappa(플라이스 카파, Fleiss’ κ)"
+title: "Fleiss’ Kappa(플라이스 카파)란? 공식, 해석, Cohen's Kappa와 차이"
+keyword: "Fleiss’ Kappa"
+excerpt: "여러 평가자의 일치도를 재는 Fleiss’ Kappa의 공식과 값 해석, Cohen's Kappa와의 차이를 설명합니다."
 
 categories:
   - 확률과 통계

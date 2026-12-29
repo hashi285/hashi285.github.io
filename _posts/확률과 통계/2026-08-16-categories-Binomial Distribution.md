@@ -1,6 +1,7 @@
 ---
-title: "Binomial Distribution"
-excerpt: "Binomial Distribution(이항분포)"
+title: "이항분포란? 성립 조건 4가지와 수식"
+keyword: "Binomial Distribution"
+excerpt: "성공과 실패만 있는 시행을 반복할 때 쓰는 이항분포의 개념, 성립 조건, 수식을 정리했습니다."
 
 categories:
   - 확률과 통계

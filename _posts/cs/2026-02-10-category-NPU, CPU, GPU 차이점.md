@@ -1,6 +1,7 @@
 ---
-title: "NPU, CPU, GPU 차이점"
-excerpt: "NPU, CPU, GPU 차이점"
+title: "CPU, GPU, NPU 차이점 한눈에 비교"
+keyword: "NPU, CPU, GPU 차이점"
+excerpt: "순차 작업의 CPU, 병렬 작업의 GPU, 행렬 연산의 NPU가 어떻게 다르고 어디에 쓰이는지 표로 비교합니다."
 
 categories:
   - CS

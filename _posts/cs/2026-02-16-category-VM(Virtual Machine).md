@@ -1,6 +1,7 @@
 ---
-title: "VM(Virtual Machine)"
-excerpt: "VM(Virtual Machine)"
+title: "가상머신(VM)이란? 구조와 Docker와의 차이점"
+keyword: "VM(Virtual Machine)"
+excerpt: "호스트, 게스트, 하이퍼바이저로 이루어진 가상머신의 구조와 Docker와의 차이를 설명합니다."
 
 categories:
   - CS

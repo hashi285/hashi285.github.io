@@ -1,6 +1,7 @@
 ---
-title: "Site Score(백준 20254번)"
-excerpt: "알고리즘 테스트"
+title: "백준 20254번 Site Score 자바(Java) 풀이"
+keyword: "Site Score(백준 20254번)"
+excerpt: "네 숫자에 56, 24, 14, 6을 곱해 더하는 Site Score 문제의 자바 풀이입니다."
 
 categories:
   - Algorithm

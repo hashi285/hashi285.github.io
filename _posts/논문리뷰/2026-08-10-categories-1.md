@@ -1,6 +1,7 @@
 ---
-title: "[논문 리뷰] Now You Hear Me: Audio Narrative Attacks Against Large Audio–Language Models"
-excerpt: "오디오-언어 모델 대상의 새로운 오디오 탈옥(Jailbreak) 공격 논문 리뷰"
+title: "[논문 리뷰] Now You Hear Me: 오디오 내러티브 탈옥 공격"
+keyword: "[논문 리뷰] Now You Hear Me: Audio Narrative Attacks Against Large Audio–Language Models"
+excerpt: "말하는 스타일에 따라 오디오-언어 모델의 탈옥 성공률이 어떻게 달라지는지 분석한 EACL 2026 논문 리뷰입니다."
 
 categories:
   - 논문리뷰

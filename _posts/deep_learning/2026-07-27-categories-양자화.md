@@ -1,6 +1,7 @@
 ---
-title: "Quantization"
-excerpt: "Quantization(양자화)"
+title: "양자화(Quantization)란? 원리와 계산 예제"
+keyword: "Quantization"
+excerpt: "실수를 정해진 단계 값으로 바꾸는 양자화의 원리와 간격, 오차 계산, 딥러닝 추론 가속을 설명합니다."
 
 categories:
   - Deep_Learning

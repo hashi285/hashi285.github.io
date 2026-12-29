@@ -1,6 +1,7 @@
 ---
-title: "osi 7계층(물리, 데이터 링크)"
-excerpt: "osi 7계층(물리, 데이터 링크)"
+title: "OSI 7계층 정리: 물리 계층과 데이터 링크 계층"
+keyword: "osi 7계층(물리, 데이터 링크)"
+excerpt: "OSI 7계층의 개념과 1계층(물리), 2계층(데이터 링크)의 역할을 정리했습니다."
 
 categories:
   - CS

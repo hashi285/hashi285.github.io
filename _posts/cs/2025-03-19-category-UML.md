@@ -1,6 +1,7 @@
 ---
-title: "UML"
-excerpt: "UML(Unified Modeling Language)"
+title: "UML이란? 특징과 다이어그램 종류 정리"
+keyword: "UML"
+excerpt: "소프트웨어를 그림으로 표현하는 UML의 개념과 특징, 주요 다이어그램, 클래스 다이어그램을 정리했습니다."
 
 categories:
   - CS

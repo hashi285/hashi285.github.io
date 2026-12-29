@@ -1,6 +1,7 @@
 ---
-title: "UUID"
-excerpt: "UUID(Universally Unique Identifier)"
+title: "UUID란? 버전별 차이와 파이썬 생성 방법"
+keyword: "UUID"
+excerpt: "36자 고유 식별자 UUID의 개념, 버전, 활용처, 장점과 파이썬으로 만드는 방법을 정리했습니다."
 
 categories:
   - CS

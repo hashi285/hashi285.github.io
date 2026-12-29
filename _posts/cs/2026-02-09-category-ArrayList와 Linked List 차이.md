@@ -1,6 +1,7 @@
 ---
-title: "ArrayList와 LinkedList차이점"
-excerpt: "ArrayList와 LinkedList 차이"
+title: "ArrayList와 LinkedList 차이: 메모리 구조와 속도 비교"
+keyword: "ArrayList와 LinkedList차이점"
+excerpt: "메모리 구조, 접근 속도, 삽입과 삭제, 메모리 사용량을 기준으로 두 자료구조를 비교합니다."
 
 categories:
   - CS

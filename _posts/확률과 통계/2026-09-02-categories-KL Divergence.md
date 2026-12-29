@@ -1,6 +1,7 @@
 ---
-title: "KL Divergence"
-excerpt: "KL Divergence(KL 발산)"
+title: "KL 발산(KL Divergence)이란? 동전 예시로 계산하기"
+keyword: "KL Divergence"
+excerpt: "두 확률분포의 차이를 재는 KL 발산의 수식을 동전 던지기 예시로 계산하고 해석합니다."
 
 categories:
   - 확률과 통계

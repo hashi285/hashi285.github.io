@@ -1,6 +1,7 @@
 ---
-title: "Ai Agent"
-excerpt: "AI 에이전트"
+title: "AI 에이전트란? 구성 요소와 작동 순서"
+keyword: "Ai Agent"
+excerpt: "LLM, 계획, 기억, 도구로 이루어진 AI 에이전트의 구성과 작동 순서, MCP의 역할을 설명합니다."
 
 categories:
   - CS

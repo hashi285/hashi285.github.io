@@ -1,6 +1,7 @@
 ---
-title: "Caching"
-excerpt: "Caching"
+title: "캐싱(Caching)이란? 작동 원리와 쿠키, 세션과의 차이"
+keyword: "Caching"
+excerpt: "캐시 히트와 미스, TTL, 캐시 무효화, 장단점, 쿠키와 세션과의 차이를 정리했습니다."
 
 categories:
   - CS

@@ -1,6 +1,7 @@
 ---
-title: "[논문 리뷰] 판정 결합 및 수정을 이용한 경량 이미지 위변조 탐지에 관한 연구 (PAR)"
-excerpt: "생성형 AI 기반 이미지 위변조 탐지를 위한 PAR (Prediction Aggregation and Revision) 기법 논문 리뷰"
+title: "[논문 리뷰] PAR: 판정 결합과 수정으로 경량 이미지 위변조 탐지"
+keyword: "[논문 리뷰] 판정 결합 및 수정을 이용한 경량 이미지 위변조 탐지에 관한 연구 (PAR)"
+excerpt: "역신뢰도 가중 융합과 선택적 판정 되돌림, 2단계로 이루어진 PAR의 구조와 실험 결과를 리뷰합니다."
 
 categories:
   - AI Security

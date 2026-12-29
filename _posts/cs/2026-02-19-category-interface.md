@@ -1,6 +1,7 @@
 ---
-title: "interface"
-excerpt: "interface"
+title: "자바 인터페이스(interface)란? 사용 이유와 예제"
+keyword: "interface"
+excerpt: "자바 인터페이스를 쓰는 이유를 사용 전과 후의 코드로 비교하며 다형성과 함께 설명합니다."
 
 categories:
   - CS

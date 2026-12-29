@@ -1,6 +1,7 @@
 ---
-title: "Poisson Distribution"
-excerpt: "Poisson Distribution(푸아송 분포)"
+title: "푸아송 분포란? 공식과 계산 예시"
+keyword: "Poisson Distribution"
+excerpt: "드물게 일어나는 사건의 횟수를 예측하는 푸아송 분포의 공식과 특징을 에러 발생 예시로 계산해 봅니다."
 
 categories:
   - 확률과 통계

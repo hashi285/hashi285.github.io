@@ -1,6 +1,7 @@
 ---
-title: "p-value"
-excerpt: "p-value"
+title: "p-value(유의확률)란? 0.05 기준과 해석 방법"
+keyword: "p-value"
+excerpt: "p-value의 정의와 귀무가설, 대립가설, 0.05 기준으로 결과를 해석하는 방법을 정리했습니다."
 
 categories:
   - 확률과 통계

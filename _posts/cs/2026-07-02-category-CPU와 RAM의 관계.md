@@ -1,6 +1,7 @@
 ---
-title: "RAM 과 CPU 관계"
-excerpt: "RAM 과 CPU 관계"
+title: "CPU와 RAM의 관계: 요리사와 조리대로 이해하기"
+keyword: "RAM 과 CPU 관계"
+excerpt: "CPU를 요리사, RAM을 조리대에 비유해 둘의 관계와 속도 차이, AI에서 RAM의 역할을 설명합니다."
 
 categories:
   - CS

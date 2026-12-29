@@ -1,6 +1,7 @@
 ---
-title: "MAC"
-excerpt: "MAC"
+title: "MAC 주소란? IP 주소가 있는데도 필요한 이유"
+keyword: "MAC"
+excerpt: "48비트 고유 번호인 MAC 주소의 개념과 IP 주소와 역할이 어떻게 나뉘는지 설명합니다."
 
 categories:
   - CS

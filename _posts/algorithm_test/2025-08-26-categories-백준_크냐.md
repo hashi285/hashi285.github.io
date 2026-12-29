@@ -1,6 +1,7 @@
 ---
-title: "크냐?(백준 4101번)"
-excerpt: "알고리즘 테스트"
+title: "백준 4101번 크냐? 자바(Java) 풀이"
+keyword: "크냐?(백준 4101번)"
+excerpt: "0 0이 나올 때까지 두 수를 비교해 Yes 또는 No를 출력하는 자바 풀이입니다."
 
 categories:
   - Algorithm

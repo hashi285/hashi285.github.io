@@ -1,6 +1,7 @@
 ---
-title: "DRAM"
-excerpt: "DRAM"
+title: "DRAM이란? 특징과 AI 학습에서의 역할"
+keyword: "DRAM"
+excerpt: "휘발성 메모리 DRAM의 특징, SSD와 HDD보다 빠른 이유, 스마트폰과 AI 학습에서의 쓰임을 설명합니다."
 
 categories:
   - CS

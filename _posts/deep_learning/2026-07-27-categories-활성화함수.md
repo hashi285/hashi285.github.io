@@ -1,6 +1,7 @@
 ---
-title: "Activation function"
-excerpt: "Activation function(활성화함수)"
+title: "활성화 함수란? Sigmoid, Tanh, ReLU 비교"
+keyword: "Activation function"
+excerpt: "신경망에 활성화 함수가 필요한 이유와 Sigmoid, Tanh, ReLU의 특징을 정리했습니다."
 
 categories:
   - Deep_Learning

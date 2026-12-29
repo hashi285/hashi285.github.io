@@ -1,6 +1,7 @@
 ---
-title: "[논문 리뷰] Audio-Language Models for Audio-Centric Tasks: A Systematic Survey"
-excerpt: "ALM 관련 Survey 논문 리뷰"
+title: "[논문 리뷰] 오디오 언어 모델(ALM) 서베이: 구조, 학습, 한계"
+keyword: "[논문 리뷰] Audio-Language Models for Audio-Centric Tasks: A Systematic Survey"
+excerpt: "ALM의 발전 과정, 4가지 구조, 학습 단계와 보안, 환각, 개인정보 문제를 정리한 서베이 논문 리뷰입니다."
 
 categories:
   - 논문리뷰

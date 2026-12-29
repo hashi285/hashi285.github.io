@@ -1,6 +1,7 @@
 ---
-title: "Jailbreaking"
-excerpt: "Jailbreaking(탈옥)"
+title: "AI 탈옥(Jailbreaking)이란? 공격 방식과 방어 방법"
+keyword: "Jailbreaking"
+excerpt: "역할극, 시나리오, 난독화, 접미사로 AI 안전장치를 우회하는 탈옥 공격과 가드레일 방어 방법을 정리했습니다."
 
 categories:
   - AI Security

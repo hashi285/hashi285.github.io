@@ -1,6 +1,7 @@
 ---
-title: "DNN"
-excerpt: "DNN"
+title: "DNN(심층 신경망)이란? ANN과의 차이점"
+keyword: "DNN"
+excerpt: "은닉층이 여러 개인 DNN의 구조와 학습 과정, ANN과의 차이를 정리했습니다."
 
 categories:
   - Deep_Learning

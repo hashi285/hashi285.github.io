@@ -1,6 +1,7 @@
 ---
-title: "Cross-Entropy"
-excerpt: "Cross-Entropy에 대해 알아보자"
+title: "크로스 엔트로피(Cross-Entropy)란? 계산 예시로 이해하기"
+keyword: "Cross-Entropy"
+excerpt: "고양이 사진 분류 예시로 크로스 엔트로피 손실이 학습 중에 어떻게 변하는지 계산해 봅니다."
 
 categories:
   - Deep_Learning

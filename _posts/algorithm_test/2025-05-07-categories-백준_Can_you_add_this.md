@@ -1,6 +1,7 @@
 ---
-title: "Can you add this?(백준 7891)"
-excerpt: "알고리즘 테스트"
+title: "백준 7891번 Can you add this? 자바(Java) 풀이"
+keyword: "Can you add this?(백준 7891)"
+excerpt: "테스트 케이스마다 두 정수의 합을 출력하는 문제를 StringTokenizer로 푼 자바 코드입니다."
 
 categories:
   - Algorithm

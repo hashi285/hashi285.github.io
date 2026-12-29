@@ -1,6 +1,7 @@
 ---
-title: "ANN"
-excerpt: "ANN"
+title: "인공신경망(ANN)이란? 구조와 뉴런의 작동 원리"
+keyword: "ANN"
+excerpt: "입력층, 은닉층, 출력층 구조와 뉴런 하나의 선형 결합, 활성화 함수 계산 과정을 설명합니다."
 
 categories:
   - Deep_Learning

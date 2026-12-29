@@ -1,6 +1,7 @@
 ---
-title: "Softmax"
-excerpt: "Softmax에 대해 알아보자"
+title: "소프트맥스(Softmax) 함수란? 수식과 e를 쓰는 이유"
+keyword: "Softmax"
+excerpt: "소프트맥스의 수식과 예시, 자연상수 e를 쓰는 이유, 은닉층에 쓰지 않는 이유를 설명합니다."
 
 categories:
   - Deep_Learning

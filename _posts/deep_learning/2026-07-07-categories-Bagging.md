@@ -1,6 +1,7 @@
 ---
-title: "Bagging"
-excerpt: "Bagging"
+title: "배깅(Bagging)이란? 랜덤 포레스트와 장단점"
+keyword: "Bagging"
+excerpt: "과적합을 줄이는 앙상블 기법 배깅의 원리와 대표 모델 랜덤 포레스트, 장단점을 설명합니다."
 
 categories:
   - Deep_Learning

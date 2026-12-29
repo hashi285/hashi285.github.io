@@ -1,6 +1,6 @@
 {%- comment -%} _data/series.yml 에 등록된 글이면 시리즈 목차와 이전/다음 편을 보여 준다. {%- endcomment -%}
 {%- for series in site.data.series -%}
-  {%- unless series.posts contains page.title -%}{%- continue -%}{%- endunless -%}
+  {%- unless series.posts contains page.title or series.posts contains page.keyword -%}{%- continue -%}{%- endunless -%}
   {%- assign series_total = 0 -%}
   {%- assign series_number = 0 -%}
   {%- assign series_prev = nil -%}
@@ -8,10 +8,11 @@
   {%- assign series_last = nil -%}
   {%- capture series_list -%}
     {%- for series_title in series.posts -%}
-      {%- assign series_post = site.posts | where: "title", series_title | first -%}
+      {%- assign series_post = site.posts | where: "keyword", series_title | first -%}
+      {%- unless series_post -%}{%- assign series_post = site.posts | where: "title", series_title | first -%}{%- endunless -%}
       {%- unless series_post -%}{%- continue -%}{%- endunless -%}
       {%- assign series_total = series_total | plus: 1 -%}
-      {%- assign series_label = series_post.title | markdownify | remove: "<p>" | remove: "</p>" | strip -%}
+      {%- assign series_label = series_post.keyword | default: series_post.title | markdownify | remove: "<p>" | remove: "</p>" | strip -%}
       {%- if series_post.url == page.url -%}
         {%- assign series_number = series_total -%}
         {%- assign series_prev = series_last -%}
@@ -30,8 +31,8 @@
       <ol>{{ series_list }}</ol>
     </details>
     <div class="series-box__pager">
-      {%- if series_prev -%}<a href="{{ series_prev.url | relative_url }}" rel="prev"><span>이전 편</span>{{ series_prev.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</a>{%- endif -%}
-      {%- if series_next -%}<a class="series-box__next" href="{{ series_next.url | relative_url }}" rel="next"><span>다음 편</span>{{ series_next.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</a>{%- endif -%}
+      {%- if series_prev -%}<a href="{{ series_prev.url | relative_url }}" rel="prev"><span>이전 편</span>{{ series_prev.keyword | default: series_prev.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</a>{%- endif -%}
+      {%- if series_next -%}<a class="series-box__next" href="{{ series_next.url | relative_url }}" rel="next"><span>다음 편</span>{{ series_next.keyword | default: series_next.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</a>{%- endif -%}
     </div>
   </nav>
   {%- endif -%}

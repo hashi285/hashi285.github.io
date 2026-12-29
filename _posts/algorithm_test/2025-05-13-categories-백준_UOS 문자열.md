@@ -1,6 +1,7 @@
 ---
-title: "UOS 문자열(백준 32929번)"
-excerpt: "알고리즘 테스트"
+title: "백준 32929번 UOS 문자열 자바(Java) 풀이"
+keyword: "UOS 문자열(백준 32929번)"
+excerpt: "UOS가 무한히 반복될 때 x번째 문자를 구하는 방법과 자바 코드를 설명합니다."
 
 categories:
   - Algorithm

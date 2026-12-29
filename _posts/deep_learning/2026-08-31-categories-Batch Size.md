@@ -1,6 +1,7 @@
 ---
-title: "Batch Size"
-excerpt: "Batch Size(배치사이즈)"
+title: "배치 사이즈(Batch Size)란? Epoch, Iteration과의 관계"
+keyword: "Batch Size"
+excerpt: "배치 사이즈의 뜻과 크기에 따른 장단점, Epoch, Iteration과의 관계를 정리했습니다."
 
 categories:
   - Deep_Learning

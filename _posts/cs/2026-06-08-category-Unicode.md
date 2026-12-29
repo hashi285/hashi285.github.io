@@ -1,6 +1,7 @@
 ---
-title: "Unicode"
-excerpt: "유니코드(Unicode)"
+title: "유니코드(Unicode)란? UTF-8과 코드 포인트 정리"
+keyword: "Unicode"
+excerpt: "글자가 깨지는 문제를 해결한 유니코드의 개념과 코드 포인트, UTF-8, 평면 구조, ZWJ를 설명합니다."
 
 categories:
   - CS

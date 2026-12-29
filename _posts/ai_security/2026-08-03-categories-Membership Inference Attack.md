@@ -1,6 +1,7 @@
 ---
-title: "Membership Inference Attack"
-excerpt: "Membership Inference Attack(학습데이터 추론 공격)"
+title: "멤버십 추론 공격(MIA)이란? 학습 데이터 추론 원리"
+keyword: "Membership Inference Attack"
+excerpt: "특정 데이터가 AI 학습에 쓰였는지 알아내는 멤버십 추론 공격의 원리와 방어 기법을 설명합니다."
 
 categories:
   - AI Security

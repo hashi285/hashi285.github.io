@@ -1,6 +1,7 @@
 ---
-title: "Covariance, Correlation Coefficient"
-excerpt: "Covariance, Correlation Coefficient(공분산, 상관계수)"
+title: "공분산과 상관계수 차이: 수식과 의미 정리"
+keyword: "Covariance, Correlation Coefficient"
+excerpt: "두 변수의 관계를 나타내는 공분산과 상관계수의 수식, 의미, 공분산의 한계를 비교합니다."
 
 categories:
   - 확률과 통계

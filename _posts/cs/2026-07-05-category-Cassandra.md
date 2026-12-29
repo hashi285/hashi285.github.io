@@ -1,6 +1,7 @@
 ---
-title: "Cassandra"
-excerpt: "Cassandra"
+title: "카산드라(Cassandra)란? 분산 NoSQL 구조와 원리"
+keyword: "Cassandra"
+excerpt: "대규모 데이터를 여러 서버에 나누어 처리하는 카산드라의 작동 구조와 분업 원리를 설명합니다."
 
 categories:
   - CS

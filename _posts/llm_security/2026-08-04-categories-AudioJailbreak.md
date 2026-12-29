@@ -1,6 +1,7 @@
 ---
-title: "[논문 리뷰] AudioJailbreak: Jailbreak Attacks against End-to-End Large Audio-Language Models"
-excerpt: "최근 발표된 대형 오디오-언어 모델(LALM) 대상의 새로운 오디오 탈옥(Jailbreak) 공격인 'AUDIOJAILBREAK' 논문 리뷰"
+title: "[논문 리뷰] AudioJailbreak: 오디오 언어 모델 탈옥 공격"
+keyword: "[논문 리뷰] AudioJailbreak: Jailbreak Attacks against End-to-End Large Audio-Language Models"
+excerpt: "대형 오디오-언어 모델을 노리는 AudioJailbreak의 비동기성, 보편성, 은밀성, 강건성과 실험 결과를 리뷰합니다."
 
 categories:
   - LLM Security

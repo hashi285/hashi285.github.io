@@ -1,6 +1,7 @@
 ---
-title: "Chain Rule"
-excerpt: "Chain Rule"
+title: "연쇄 법칙(Chain Rule)이란? 톱니바퀴로 쉽게 이해하기"
+keyword: "Chain Rule"
+excerpt: "맞물린 톱니바퀴 예시로 연쇄 법칙의 뜻과 수학적 정의를 쉽게 설명합니다."
 
 categories:
   - Deep_Learning

@@ -1,6 +1,7 @@
 ---
-title: "CAPS(백준 15000번)"
-excerpt: "알고리즘 테스트"
+title: "백준 15000번 CAPS 자바(Java) 풀이"
+keyword: "CAPS(백준 15000번)"
+excerpt: "입력 문자열을 toUpperCase(Locale.ROOT)로 대문자로 바꾸는 자바 풀이입니다."
 
 categories:
   - Algorithm

@@ -1,6 +1,7 @@
 ---
-title: "Residual Connection"
-excerpt: "Residual Connection(잔차연결)"
+title: "잔차 연결(Residual Connection)이란? 기울기 소실 해결 원리"
+keyword: "Residual Connection"
+excerpt: "y = F(x) + x 수식으로 잔차 연결이 기울기 소실을 줄이는 원리와 이름의 뜻을 설명합니다."
 
 categories:
   - Deep_Learning

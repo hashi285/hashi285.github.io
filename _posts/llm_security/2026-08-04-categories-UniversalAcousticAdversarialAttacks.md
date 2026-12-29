@@ -1,6 +1,7 @@
 ---
-title: "[논문 리뷰] Universal Acoustic Adversarial Attacks for Flexible Control of Speech-LLMs"
-excerpt: "Speech-LLM 모델에 대한 선택적, 보편적 음향 적대적 공격(Acoustic Adversarial Attacks)의 취약성을 다룬 논문 리뷰"
+title: "[논문 리뷰] Speech-LLM 대상 보편적 음향 적대적 공격"
+keyword: "[논문 리뷰] Universal Acoustic Adversarial Attacks for Flexible Control of Speech-LLMs"
+excerpt: "Universal Acoustic Adversarial Attacks 논문의 공격 방식, 선택적 활성화 기법, 실험 결과를 정리했습니다."
 
 categories:
   - LLM Security

@@ -1,6 +1,7 @@
 ---
-title: "Evasion Attack"
-excerpt: "Evasion Attack(회피공격)"
+title: "회피 공격(Evasion Attack)이란? 노이즈와 적대적 패치"
+keyword: "Evasion Attack"
+excerpt: "미세한 노이즈나 스티커로 AI의 오판을 유도하는 회피 공격의 방식과 방어 방법을 정리했습니다."
 
 categories:
   - AI Security

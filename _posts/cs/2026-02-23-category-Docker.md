@@ -1,6 +1,7 @@
 ---
-title: "Docker"
-excerpt: "Docker"
+title: "도커(Docker)란? 이미지와 컨테이너 차이"
+keyword: "Docker"
+excerpt: "어디서나 같은 환경으로 앱을 실행하는 도커의 개념과 이미지, 컨테이너의 차이를 설명합니다."
 
 categories:
   - CS

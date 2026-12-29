@@ -1,6 +1,7 @@
 ---
-title: "Entropy"
-excerpt: "Entropy"
+title: "정보 엔트로피(Entropy)란? 불확실성의 의미와 수식"
+keyword: "Entropy"
+excerpt: "섀넌이 제안한 정보 엔트로피의 뜻과 수식, 0일 때와 최대일 때의 의미를 설명합니다."
 
 categories:
   - 확률과 통계

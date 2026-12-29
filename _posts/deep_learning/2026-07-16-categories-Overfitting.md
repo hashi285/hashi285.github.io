@@ -1,6 +1,7 @@
 ---
-title: "Overfitting"
-excerpt: "Overfitting(과적합)이란?"
+title: "과적합(Overfitting)이란? 원인과 해결 방법 4가지"
+keyword: "Overfitting"
+excerpt: "과적합의 원인과 조기 종료, 드롭아웃, 데이터 증강, 가중치 감소로 해결하는 방법을 설명합니다."
 
 categories:
   - Deep_Learning

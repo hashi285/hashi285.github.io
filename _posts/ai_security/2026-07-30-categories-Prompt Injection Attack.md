@@ -1,6 +1,7 @@
 ---
-title: "Prompt Injection Attack"
-excerpt: "Prompt Injection Attack(프롬포트 주입 공격)"
+title: "프롬프트 인젝션이란? 원리, 예시, 대응 방법"
+keyword: "Prompt Injection Attack"
+excerpt: "프롬프트 유출과 간접 주입 예시, 대응 방법, 탈옥(Jailbreak)과의 차이를 설명합니다."
 
 categories:
   - AI Security

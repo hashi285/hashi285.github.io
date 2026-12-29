@@ -1,6 +1,7 @@
 ---
-title: "Model Extraction Attack"
-excerpt: "Model Extraction Attack(모델추출공격)"
+title: "모델 추출 공격(Model Extraction)이란? 원리와 방어 방법"
+keyword: "Model Extraction Attack"
+excerpt: "질문과 답변을 모아 AI를 복제하는 모델 추출 공격의 과정, 위험성, 방어 방법과 실제 사례를 다룹니다."
 
 categories:
   - AI Security
