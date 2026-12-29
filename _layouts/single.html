@@ -87,7 +87,9 @@ layout: default
     ];
 
     var currentId = {{ page.id | jsonify }};
-    posts = posts.filter(function(p) { return p.id !== currentId && p.title; });
+    // 글의 no_auto_link 에 적은 keyword 는 그 글에서 자동으로 링크하지 않는다.
+    var noAutoLink = {{ page.no_auto_link | default: "" | jsonify }};
+    posts = posts.filter(function(p) { return p.id !== currentId && p.title && noAutoLink.indexOf(p.title) < 0; });
 
     posts.sort(function(a, b) {
       return b.title.length - a.title.length;
