@@ -642,7 +642,7 @@
   }
 
   audio {
-    flex: 1;
+    flex: 1 1 180px; /* a real basis, so it never collapses next to the caption */
     min-width: 0;
     height: 44px;
   }
