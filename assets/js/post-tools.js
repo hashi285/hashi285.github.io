@@ -74,6 +74,34 @@
     });
   }
 
+  // 음성: 배속 버튼을 달고, 하나를 틀면 다른 것은 멈춘다
+  var speeds = [1, 1.25, 1.5, 2, 0.75];
+  var players = Array.prototype.slice.call(content.querySelectorAll('audio'));
+  players.forEach(function(audio) {
+    var button = document.createElement('button');
+    var at = 0;
+    button.type = 'button';
+    button.className = 'audio-speed';
+    button.title = '재생 속도';
+    button.setAttribute('aria-label', '재생 속도');
+    button.textContent = '1x';
+    button.addEventListener('click', function() {
+      at = (at + 1) % speeds.length;
+      audio.playbackRate = speeds[at];
+      button.textContent = speeds[at] + 'x';
+    });
+    audio.parentNode.insertBefore(button, audio.nextSibling);
+    audio.addEventListener('play', function() {
+      players.forEach(function(other) { if (other !== audio) other.pause(); });
+    });
+    audio.addEventListener('error', function() {
+      var message = document.createElement('p');
+      message.className = 'audio-error';
+      message.textContent = '음성 파일을 불러오지 못했어요.';
+      audio.parentNode.insertBefore(message, button.nextSibling);
+    }, { once: true });
+  });
+
   var bar = document.createElement('div');
   bar.className = 'reading-progress';
   bar.setAttribute('aria-hidden', 'true');

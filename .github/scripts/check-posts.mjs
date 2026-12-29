@@ -50,6 +50,11 @@ const normalize = (url) => {
   return u.normalize('NFC').replace(/\.html$/, '').replace(/\/$/, '') || '/';
 };
 
+const normalizeFile = (url) => {
+  const file = url.split(/[?#]/)[0];
+  try { return decodeURIComponent(file); } catch { return file; }
+};
+
 const posts = walk('_posts').filter((f) => /\.(md|markdown)$/.test(f)).map(parse);
 const pages = walk('_pages').filter((f) => /\.(md|html)$/.test(f)).map(parse);
 const categories = new Map(pages.filter((p) => p.meta.taxonomy).map((p) => [p.meta.taxonomy.value, p]));
@@ -126,6 +131,10 @@ function checkBody({ file, lines, end }) {
       const url = m[3].replace(/\s+["'][^"']*["']\s*$/, '');
       if (m[1] && !m[2].trim()) report('error', file, line, '그림 설명이 비어 있습니다. ![설명](주소) 로 적으세요.');
       checkTarget(file, line, url, Boolean(m[1]));
+    }
+    for (const m of plain.matchAll(/\{%-?\s*include\s+audio\.html\b[^%]*%\}|<(?:audio|source)\b[^>]*>/gi)) {
+      const src = m[0].match(/\ssrc=["']([^"']+)/i);
+      if (src && src[1].startsWith('/') && !fs.existsSync(path.join(root, normalizeFile(src[1])))) report('error', file, line, `음성 파일이 없습니다: ${src[1]}`);
     }
     for (const m of plain.matchAll(/<(img|a)\b[^>]*>/gi)) {
       const isImage = m[1].toLowerCase() === 'img';

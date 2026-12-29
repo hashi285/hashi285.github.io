@@ -16,6 +16,12 @@ bundle exec jekyll serve
 2. `[[ ]]` 부분을 모두 바꿔 쓴다.
 3. `node .github/scripts/check-posts.mjs` 로 실수를 확인한다. 푸시할 때도 자동으로 돈다.
 
+#### 글에 넣을 수 있는 것
+
+- 음성 파일: MP3 를 `assets/audio/` 에 넣고 글에 `{% include audio.html src="/assets/audio/파일.mp3" title="제목" %}` 를 쓴다. 파일 하나는 100MB 보다 작아야 한다.
+- 파이썬 실행 버튼: 글 맨 위 설정에 `python_run: true` 를 적는다. 그대로 실행되는 코드일 때만 쓴다.
+- 자동 링크 빼기: 글 맨 위 설정에 `no_auto_link: [단어]` 를 적는다.
+
 ---
 
 ### ▪ 블로그 기본 정보 세팅

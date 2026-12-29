@@ -622,6 +622,72 @@
   }
 }
 
+/* Audio player */
+
+.page__content .audio-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 1.5em 0;
+  padding: 16px 20px;
+  background-color: $code-background-color;
+  border-radius: 16px;
+
+  figcaption {
+    flex: 1 0 100%;
+    margin: 0 0 12px;
+    color: $grey-900;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  audio {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+  }
+
+  html[data-theme="dark"] & {
+    background-color: $dark-card;
+
+    figcaption {
+      color: $dark-title;
+    }
+  }
+}
+
+.audio-speed {
+  flex: none;
+  width: 56px;
+  margin-left: 10px;
+  padding: 8px 0;
+  color: $grey-700;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  background-color: #fff;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  cursor: pointer;
+
+  html[data-theme="dark"] & {
+    color: $dark-text;
+    background-color: $dark-raised;
+    border-color: $dark-border;
+  }
+}
+
+.audio-error {
+  flex: 1 0 100%;
+  margin: 10px 0 0;
+  color: $grey-600;
+  font-size: 14px;
+
+  html[data-theme="dark"] & {
+    color: $dark-muted;
+  }
+}
+
 @media print {
   .to-top,
   .post-actions,

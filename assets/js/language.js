@@ -79,6 +79,8 @@
     '중지했어요.': ['Stopped.', '停止しました。'],
     '오류가 났어요.': ['There was an error.', 'エラーが発生しました。'],
     '파이썬을 불러오지 못했어요.': ['Could not load Python.', 'Pythonを読み込めませんでした。'],
+    '재생 속도': ['Playback speed', '再生速度'],
+    '음성 파일을 불러오지 못했어요.': ['Could not load the audio file.', '音声ファイルを読み込めませんでした。'],
     '복사됨': ['Copied', 'コピーしました'],
     '복사 실패': ['Copy failed', 'コピー失敗'],
     '맨 위로': ['Back to top', 'トップへ'],
@@ -143,7 +145,7 @@
 
   // 원문으로 두는 곳과, 그 안에서도 바꾸는 곳
   var original = 'script, style, .page__content, .archive__item-title, .archive__item-excerpt, #popular-posts li, .search-dialog__results, .link-preview, .tag-index .chip, .page__taxonomy-item[href*="/tags/"], .lang-menu button';
-  var interfaceInside = '[data-ui], #visitor-stats, .toc .nav__title, .code-copy, .code-run, .header-link, .search-dialog__status';
+  var interfaceInside = '[data-ui], #visitor-stats, .toc .nav__title, .code-copy, .code-run, .audio-speed, .audio-error, .header-link, .search-dialog__status';
   var attributes = ['aria-label', 'placeholder', 'title'];
 
   var root = document.documentElement;

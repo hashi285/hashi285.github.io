@@ -1,0 +1,2 @@
+{%- comment -%} 글에 음성 파일을 넣는다. src: 파일 주소, title: 제목(없어도 됨). 배속 버튼은 post-tools.js 가 단다 {%- endcomment -%}
+<figure class="audio-box">{% if include.title %}<figcaption>{{ include.title | escape }}</figcaption>{% endif %}<audio controls preload="metadata" src="{{ include.src | relative_url }}"{% if include.title %} aria-label="{{ include.title | escape }}"{% endif %}></audio></figure>
