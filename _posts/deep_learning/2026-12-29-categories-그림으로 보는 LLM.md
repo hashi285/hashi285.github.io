@@ -25,7 +25,7 @@ last_modified_at: 2026-12-29
 
 LLM은 글을 넣으면 **다음에 올 단어 하나**를 내려 주는 기계예요. 나온 단어를 다시 넣고 또 내리면 문장이 돼요.
 
-“커피가 존나”를 넣고 “맛있다”가 나올 때까지, 기계 안에서 숫자가 어떻게 바뀌는지 처음부터 끝까지 따라가 볼게요. 그림 속 숫자는 모두 이 화면에서 실제로 계산한 값이에요.
+“커피가 진짜”를 넣고 “맛있다”가 나올 때까지, 기계 안에서 숫자가 어떻게 바뀌는지 처음부터 끝까지 따라가 볼게요. 그림 속 숫자는 모두 이 화면에서 실제로 계산한 값이에요.
 
 <div class="post-figure llm hero"><div id="llm-hero"></div><div class="btns"><button type="button" class="go" id="llm-brew">한 잔 내리기</button></div><p id="llm-hcap" aria-live="polite"></p></div>
 
@@ -81,21 +81,21 @@ LLM의 단어는 **자기와 앞 단어만** 볼 수 있어요. 뒷단어를 보
 
 <div class="post-figure llm"><span class="lab">누가 둘러볼까요?</span><div class="btns top" id="llm-lb"></div><div id="llm-lf"></div></div>
 
-<div class="post-figure llm hand"><p class="title">직접 계산: “존나”는 “커피가”를 왜 76% 볼까</p><div id="llm-h2"></div></div>
+<div class="post-figure llm hand"><p class="title">직접 계산: “진짜”는 “커피가”를 왜 76% 볼까</p><div id="llm-h2"></div></div>
 
 ---
 
 >## 본 비율만큼 내용물을 섞어요
 
-“존나”는 “커피가”를 76%, 자기 자신을 24% 봤어요. 그 비율대로 내용물 V를 **섞고**, 원래 벡터에 더해요.
+“진짜”는 “커피가”를 76%, 자기 자신을 24% 봤어요. 그 비율대로 내용물 V를 **섞고**, 원래 벡터에 더해요.
 
-이제 “존나”의 벡터 안에 커피 정보가 들어왔어요. 그래서 다음 말을 맞힐 때 커피를 고려할 수 있어요.
+이제 “진짜”의 벡터 안에 커피 정보가 들어왔어요. 그래서 다음 말을 맞힐 때 커피를 고려할 수 있어요.
 
 원래 벡터를 버리지 않고 더하는 길을 [잔차 연결](/deep_learning/Residual%20Connection)이라고 해요. 층이 많아도 처음 정보가 덜 사라져요.
 
 <div class="post-figure llm"><div id="llm-xf"></div></div>
 
-<div class="post-figure llm hand"><p class="title">직접 계산: 내용물을 섞어 새 “존나” 만들기</p><div id="llm-h3"></div></div>
+<div class="post-figure llm hand"><p class="title">직접 계산: 내용물을 섞어 새 “진짜” 만들기</p><div id="llm-h3"></div></div>
 
 ---
 
@@ -109,7 +109,7 @@ LLM의 단어는 **자기와 앞 단어만** 볼 수 있어요. 뒷단어를 보
 
 <div class="post-figure llm"><div class="btns top" id="llm-fb"></div><div id="llm-ff"></div></div>
 
-<div class="post-figure llm hand"><p class="title">직접 계산: “존나” 벡터 다듬기</p><div id="llm-h4"></div></div>
+<div class="post-figure llm hand"><p class="title">직접 계산: “진짜” 벡터 다듬기</p><div id="llm-h4"></div></div>
 
 ---
 
@@ -127,7 +127,7 @@ LLM의 단어는 **자기와 앞 단어만** 볼 수 있어요. 뒷단어를 보
 
 >## 마지막 벡터를 모든 단어와 비교해 확률을 내요
 
-마지막 단어 “존나”의 벡터에는 이제 앞 문맥이 담겨 있어요. 이것을 단어장의 모든 후보와 **비교**해 점수를 내고, 다시 소프트맥스로 확률을 만들어요.
+마지막 단어 “진짜”의 벡터에는 이제 앞 문맥이 담겨 있어요. 이것을 단어장의 모든 후보와 **비교**해 점수를 내고, 다시 소프트맥스로 확률을 만들어요.
 
 **온도**는 확률을 얼마나 고르게 펼지 정해요. 낮추면 1등만 거의 뽑히고, 높이면 엉뚱한 단어도 자주 나와요.
 
@@ -162,7 +162,7 @@ LLM의 단어는 **자기와 앞 단어만** 볼 수 있어요. 뒷단어를 보
 
 지도에 그리려고 이 모델만 벡터를 2칸으로 했어요. 3번을 한 번에 빠르게 구하는 방법이 역전파예요. 여기서는 숫자가 적어서 하나씩 살짝 바꿔 보며 구해요.
 
-<div class="post-figure llm"><div class="btns top"><button type="button" class="go" id="llm-t300">300번 학습하기</button><button type="button" id="llm-t1">1번</button><button type="button" id="llm-t0">처음으로</button></div><div class="duo"><div><span class="lab">단어들의 자리 (임베딩)</span><svg id="llm-tm" viewBox="0 0 300 300" role="img" aria-label="학습에 따라 움직이는 단어 벡터의 지도"></svg></div><div><span class="lab" id="llm-tl"></span><svg id="llm-tc" viewBox="0 0 300 150" role="img" aria-label="학습 횟수에 따른 벌점 그래프"></svg><span class="lab" style="margin-top:12px">“커피가 존나 ___”의 예측</span><div id="llm-tp"></div></div></div><p class="note">배우는 문장: 커피가/녹차가 (존나) 맛있다, 음악이 (존나) 시끄럽다. “커피가” 뒤에는 “존나”도 “맛있다”도 정답이라 벌점이 0까지는 안 내려가요.</p></div>
+<div class="post-figure llm"><div class="btns top"><button type="button" class="go" id="llm-t300">300번 학습하기</button><button type="button" id="llm-t1">1번</button><button type="button" id="llm-t0">처음으로</button></div><div class="duo"><div><span class="lab">단어들의 자리 (임베딩)</span><svg id="llm-tm" viewBox="0 0 300 300" role="img" aria-label="학습에 따라 움직이는 단어 벡터의 지도"></svg></div><div><span class="lab" id="llm-tl"></span><svg id="llm-tc" viewBox="0 0 300 150" role="img" aria-label="학습 횟수에 따른 벌점 그래프"></svg><span class="lab" style="margin-top:12px">“커피가 진짜 ___”의 예측</span><div id="llm-tp"></div></div></div><p class="note">배우는 문장: 커피가/녹차가 (진짜) 맛있다, 음악이 (진짜) 시끄럽다. “커피가” 뒤에는 “진짜”도 “맛있다”도 정답이라 벌점이 0까지는 안 내려가요.</p></div>
 
 <div class="post-figure llm hand"><p class="title">직접 계산: 마지막 한 번의 학습에서 “커피가”가 움직인 거리</p><div id="llm-h6"></div></div>
 

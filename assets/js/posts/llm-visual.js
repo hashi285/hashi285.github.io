@@ -1,6 +1,6 @@
 /* '그림으로 보는 LLM' 글의 움직이는 그림. 그림이 들어갈 자리는 글 안의 id="llm-..." 이고, 모양은 assets/css/posts/llm-visual.css 에 있다 */
 (function() {
-const $=i=>document.getElementById('llm-'+i),N=['커피가','존나','맛있다','시끄럽다','비싸다','끝'],ID=[512,513,700,701,702,0];
+const $=i=>document.getElementById('llm-'+i),N=['커피가','진짜','맛있다','시끄럽다','비싸다','끝'],ID=[512,513,700,701,702,0];
 const C=['#7a4326','#c2185b','#c2410c','#1f62a8','#6b4fa0','#55504d'];
 const E=[[2,0,1],[0,3,1],[2,1,3],[1,1,3],[2,0,3]],P=[[0,1,0],[1,0,0],[0,0,1],[1,1,0],[0,1,1]];
 const Q=[[0,1,0],[0,0,1],[0,0,0]],K=[[1,1,1],[1,1,0],[1,0,0]],V=[[1,0,2],[0,1,1],[1,2,0]];
@@ -18,9 +18,9 @@ const R=run([0,1]),R3=run([0,1,2]),L=R[1];
 
 
 // 기계
-const ST=[['번호와 벡터','단어를 번호로 바꾸고, 번호로 숫자 묶음(벡터)을 꺼내요.',`(${E[1].join(', ')})`],['위치 더하기','몇 번째 단어인지 알려 주는 숫자를 더해요.',`(${L.x.join(', ')})`],['어텐션','“존나”가 앞의 “커피가”를 돌아보고 정보를 섞어 와요.',`(${L.y.map(f).join(', ')})`],['피드포워드','섞인 벡터를 혼자서 한 번 더 다듬어요.',`(${L.z.map(f).join(', ')})`],['확률','모든 후보 단어와 비교해 확률을 내요.','맛있다 '+pc(sm(L.sc)[2])]];
+const ST=[['번호와 벡터','단어를 번호로 바꾸고, 번호로 숫자 묶음(벡터)을 꺼내요.',`(${E[1].join(', ')})`],['위치 더하기','몇 번째 단어인지 알려 주는 숫자를 더해요.',`(${L.x.join(', ')})`],['어텐션','“진짜”가 앞의 “커피가”를 돌아보고 정보를 섞어 와요.',`(${L.y.map(f).join(', ')})`],['피드포워드','섞인 벡터를 혼자서 한 번 더 다듬어요.',`(${L.z.map(f).join(', ')})`],['확률','모든 후보 단어와 비교해 확률을 내요.','맛있다 '+pc(sm(L.sc)[2])]];
 const hero=n=>{const chip=(x,y,t,W)=>`<rect x="${x}" y="${y}" width="${W}" height="34" rx="9" fill="${C[t]}" stroke="#fff" stroke-width="1.5"/><text x="${x+W/2}" y="${y+23}" text-anchor="middle" font-size="17" style="fill:#fff">${N[t]}</text>`;
-$('hero').innerHTML=`<svg viewBox="0 0 520 520" role="img" aria-label="커피가 존나를 넣으면 다섯 단계를 거쳐 맛있다가 나오는 에스프레소 기계 그림">
+$('hero').innerHTML=`<svg viewBox="0 0 520 520" role="img" aria-label="커피가 진짜를 넣으면 다섯 단계를 거쳐 맛있다가 나오는 에스프레소 기계 그림">
 <defs><linearGradient id="llm-g" x1="0" x2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset="1" stop-color="#e8471c"/></linearGradient></defs>
 <ellipse cx="260" cy="500" rx="235" ry="14" fill="#180a05"/>
 ${chip(160,8,0,84)}${chip(256,20,1,70)}
@@ -33,7 +33,7 @@ ${n>4?`<rect x="255" y="394" width="10" height="26" fill="${C[2]}"/>`:''}
 <path d="M322 424q34-2 30 20t-40 16" fill="none" stroke="#fff" stroke-width="9"/><path d="M194 412H326L316 456Q312 472 296 472H224Q208 472 204 456Z" fill="#fff"/><path d="M286 412H326L316 456Q312 472 296 472H274Z" fill="#ecd3c4"/>
 ${n>4?`<text x="258" y="450" text-anchor="middle" font-size="25" style="fill:${C[2]}">맛있다</text>`:''}</svg>`;
 $('hcap').innerHTML=n?`<b>${ST[n-1][0]}.</b> ${ST[n-1][1]}`:'';};
-hero(5);$('hcap').textContent='버튼을 누르면 한 단계씩 다시 보여 줘요. 창에 보이는 숫자는 “존나”의 벡터예요.';
+hero(5);$('hcap').textContent='버튼을 누르면 한 단계씩 다시 보여 줘요. 창에 보이는 숫자는 “진짜”의 벡터예요.';
 $('brew').onclick=()=>{$('brew').disabled=true;let n=0;const t=()=>{hero(n);if(n++<5)setTimeout(t,n===1?400:1700);else $('brew').disabled=false};t()};
 
 // 임베딩
@@ -61,9 +61,9 @@ $('lf').innerHTML=`<svg viewBox="0 0 460 170" role="img" aria-label="${N[i]}가 
 
 // 섞기
 {const pa=R[0].v.map(x=>x*L.a[0]),pb=L.v.map(x=>x*L.a[1]),s=26,b=250;
-$('xf').innerHTML=`<svg viewBox="0 0 460 300" role="img" aria-label="세 칸마다 커피가의 내용물, 존나의 내용물, 원래 존나 벡터가 쌓인 막대">${[0,1,2].map(d=>{const x=120+d*118;let y=b;const seg=(v,c,l,o)=>{const h=v*s;y-=h;return`<rect x="${x}" y="${y}" width="82" height="${h}" fill="${c}" ${o?'fill-opacity=".45"':''}/>${h>17?`<text x="${x+41}" y="${y+h/2+5}" text-anchor="middle" font-size="15" style="fill:${o?'var(--ink)':'#fff'}">${f(v)}</text>`:''}`};
+$('xf').innerHTML=`<svg viewBox="0 0 460 300" role="img" aria-label="세 칸마다 커피가의 내용물, 진짜의 내용물, 원래 진짜 벡터가 쌓인 막대">${[0,1,2].map(d=>{const x=120+d*118;let y=b;const seg=(v,c,l,o)=>{const h=v*s;y-=h;return`<rect x="${x}" y="${y}" width="82" height="${h}" fill="${c}" ${o?'fill-opacity=".45"':''}/>${h>17?`<text x="${x+41}" y="${y+h/2+5}" text-anchor="middle" font-size="15" style="fill:${o?'var(--ink)':'#fff'}">${f(v)}</text>`:''}`};
 return seg(L.x[d],C[1],'',1)+seg(pb[d],C[1])+seg(pa[d],C[0])+`<text x="${x+41}" y="${y-9}" text-anchor="middle" font-size="20">${f(L.y[d])}</text><text x="${x+41}" y="${b+24}" text-anchor="middle" font-size="15" style="fill:var(--dim)">${d+1}번째 칸</text>`}).join('')}
-${(()=>{const y0=b-L.x[0]*s/2+5,y1=b-(L.x[0]+pb[0]/2)*s+5,y2=b-(L.x[0]+pb[0]+pa[0]/2)*s+5;return[[y0,'원래 존나'],[y1-2,'존나 24%'],[y2-6,'커피가 76%']].map(a=>`<text x="110" y="${a[0]}" text-anchor="end" font-size="15">${a[1]}</text>`).join('')})()}</svg>
+${(()=>{const y0=b-L.x[0]*s/2+5,y1=b-(L.x[0]+pb[0]/2)*s+5,y2=b-(L.x[0]+pb[0]+pa[0]/2)*s+5;return[[y0,'원래 진짜'],[y1-2,'진짜 24%'],[y2-6,'커피가 76%']].map(a=>`<text x="110" y="${a[0]}" text-anchor="end" font-size="15">${a[1]}</text>`).join('')})()}</svg>
 <div class="calc">첫 칸만 풀어 쓰면<br>${R[0].v[0]}×${L.a[0].toFixed(2)} + ${L.v[0]}×${L.a[1].toFixed(2)} = ${f(L.c[0])}<br>${f(L.c[0])} + 원래 ${L.x[0]} = <strong>${f(L.y[0])}</strong></div>`}
 
 // 피드포워드
@@ -88,25 +88,25 @@ p.onclick=()=>{n--;go()};x.onclick=()=>{n++;go()};a.onclick=()=>{n=SP.length;go(
 const D=[0,1,2],pr=x=>x<0?`(${f(x)})`:f(x),big=x=>`<strong>${f(x)}</strong>`,nth=d=>`${d+1}번째 칸`;
 by('h1',[0,1].flatMap(t=>[{l:w(t),v:E[t],g:1,t},{l:`+ ${t+1}번째 자리`,v:P[t],g:1},{l:'= 합',v:R[t].x}]),[0,1].flatMap(t=>D.map(d=>({o:[t*3+2,d],a:[[t*3,d],[t*3+1,d]],n:`${N[t]}의 ${nth(d)}끼리 더해요.`,c:`${E[t][d]} + ${P[t][d]} = ${big(R[t].x[d])}`}))));
 {const e=L.s.map(x=>Math.exp(x/Math.sqrt(3))),S=e[0]+e[1],LN=[],SP=[];
-[0,1].forEach(t=>{const b=t*4,m=R[t].k.map((k,d)=>k*L.q[d]);LN.push({l:'존나의 질문 Q',v:L.q,g:1,t},{l:`× ${w(t)} 이름표 K`,v:R[t].k,g:1},{l:'= 곱한 값',v:m},{l:'모두 더한 점수',v:[L.s[t]]});
+[0,1].forEach(t=>{const b=t*4,m=R[t].k.map((k,d)=>k*L.q[d]);LN.push({l:'진짜의 질문 Q',v:L.q,g:1,t},{l:`× ${w(t)} 이름표 K`,v:R[t].k,g:1},{l:'= 곱한 값',v:m},{l:'모두 더한 점수',v:[L.s[t]]});
 D.forEach(d=>SP.push({o:[b+2,d],a:[[b,d],[b+1,d]],n:`${nth(d)}끼리 곱해요.`,c:`${L.q[d]}×${R[t].k[d]} = ${big(m[d])}`}));SP.push({o:[b+3,0],a:D.map(d=>[b+2,d]),n:'세 칸을 더하면 점수예요.',c:`${m.join(' + ')} = ${big(L.s[t])}`})});
-LN.push({l:'점수 ÷ √3 <span class="note">(커피가, 존나)</span>',v:L.s.map(x=>x/Math.sqrt(3)),t:1},{l:'e를 그만큼 거듭제곱',v:e.map(x=>String(Math.round(x)))},{l:'합으로 나눈 비율',v:L.a.map(pc)});
+LN.push({l:'점수 ÷ √3 <span class="note">(커피가, 진짜)</span>',v:L.s.map(x=>x/Math.sqrt(3)),t:1},{l:'e를 그만큼 거듭제곱',v:e.map(x=>String(Math.round(x)))},{l:'합으로 나눈 비율',v:L.a.map(pc)});
 [0,1].forEach(t=>SP.push({o:[8,t],a:[[t*4+3,0]],n:'√3은 약 1.73이에요.',c:`${L.s[t]} ÷ 1.73 ≈ ${big(L.s[t]/Math.sqrt(3))}`}));
 [0,1].forEach(t=>SP.push({o:[9,t],a:[[8,t]],n:'e는 약 2.718이에요. 점수 차이가 더 크게 벌어지고, 모두 0보다 큰 수가 돼요.',c:`e<sup>${f(L.s[t]/Math.sqrt(3))}</sup> ≈ <strong>${Math.round(e[t])}</strong>`}));
 [0,1].forEach(t=>SP.push({o:[10,t],a:[[9,0],[9,1]],n:'둘을 합친 것 중 얼마인지 보면 비율이에요.',c:`${Math.round(e[t])} ÷ (${Math.round(e[0])} + ${Math.round(e[1])}) ≈ <strong>${pc(L.a[t])}</strong>`}));by('h2',LN,SP)}
 {const s=[0,1].map(t=>R[t].v.map(x=>x*L.a[t])),A2=L.a.map(x=>x.toFixed(2)),LN=[],SP=[];
 [0,1].forEach(t=>{LN.push({l:`${w(t)} 내용물 V`,v:R[t].v,g:1,t},{l:`× ${A2[t]}`,v:s[t]});D.forEach(d=>SP.push({o:[t*2+1,d],a:[[t*2,d]],n:`${N[t]}를 ${pc(L.a[t])} 봤으니 그만큼만 가져와요.`,c:`${R[t].v[d]}×${A2[t]} = ${big(s[t][d])}`}))});
-LN.push({l:'둘을 더해 섞기',v:L.c,t:1},{l:'+ 원래 존나',v:L.x,g:1},{l:'= 새 존나',v:L.y});
-D.forEach(d=>SP.push({o:[4,d],a:[[1,d],[3,d]],n:`커피가 몫과 존나 몫의 ${nth(d)}을 더해요.`,c:`${f(s[0][d])} + ${f(s[1][d])} = ${big(L.c[d])}`}));
+LN.push({l:'둘을 더해 섞기',v:L.c,t:1},{l:'+ 원래 진짜',v:L.x,g:1},{l:'= 새 진짜',v:L.y});
+D.forEach(d=>SP.push({o:[4,d],a:[[1,d],[3,d]],n:`커피가 몫과 진짜 몫의 ${nth(d)}을 더해요.`,c:`${f(s[0][d])} + ${f(s[1][d])} = ${big(L.c[d])}`}));
 D.forEach(d=>SP.push({o:[6,d],a:[[4,d],[5,d]],n:'원래 벡터를 다시 더해요.',c:`${f(L.c[d])} + ${L.x[d]} = ${big(L.y[d])}`}));by('h3',LN,SP)}
-{const mr=(M,n)=>M.map((v,i)=>({l:i?'':n,v,g:1})),LN=[{l:'들어온 존나',v:L.y,g:1},...mr(A,'× 첫째 행렬'),{l:'= 곱한 결과',v:L.h},{l:'음수를 0으로',v:L.r},...mr(B,'× 둘째 행렬').map((q,i)=>({...q,t:!i})),{l:'= 고칠 양',v:L.o},{l:'들어온 존나',v:L.y,g:1,t:1},{l:'= 다듬은 존나',v:L.z}],SP=[];
+{const mr=(M,n)=>M.map((v,i)=>({l:i?'':n,v,g:1})),LN=[{l:'들어온 진짜',v:L.y,g:1},...mr(A,'× 첫째 행렬'),{l:'= 곱한 결과',v:L.h},{l:'음수를 0으로',v:L.r},...mr(B,'× 둘째 행렬').map((q,i)=>({...q,t:!i})),{l:'= 고칠 양',v:L.o},{l:'들어온 진짜',v:L.y,g:1,t:1},{l:'= 다듬은 진짜',v:L.z}],SP=[];
 const mc=(v,M,d)=>v.map((x,i)=>`${pr(x)}×${pr(M[i][d])}`).join(' + '),col=(k,d)=>D.map(i=>[k+i,d]),rw=k=>D.map(i=>[k,i]);
 D.forEach(d=>SP.push({o:[4,d],a:[...rw(0),...col(1,d)],n:`가로줄과 행렬의 ${d+1}번째 세로줄을 짝지어 곱하고 더해요.`,c:`${mc(L.y,A,d)} = ${big(L.h[d])}`}));
 D.forEach(d=>SP.push({o:[5,d],a:[[4,d]],n:L.h[d]<0?'0보다 작으니 꺼요.':'0보다 크니 그대로 둬요.',c:`${f(L.h[d])} → ${big(L.r[d])}`}));
 D.forEach(d=>SP.push({o:[9,d],a:[...rw(5),...col(6,d)],n:`이번에는 둘째 행렬의 ${d+1}번째 세로줄이에요.`,c:`${mc(L.r,B,d)} = ${big(L.o[d])}`}));
 D.forEach(d=>SP.push({o:[11,d],a:[[9,d],[10,d]],n:'들어온 벡터에 고칠 양을 더해요.',c:`${f(L.y[d])} + ${pr(L.o[d])} = ${big(L.z[d])}`}));by('h4',LN,SP)}
 {const m=L.z.map((x,d)=>x*U[2][d]),e=L.sc.map(Math.exp),S=e.reduce((a,b)=>a+b),p=sm(L.sc),o1=x=>x.toFixed(1).replace('-','−'),six=[0,1,2,3,4,5],SP=[];
-const LN=[{l:'다듬은 존나',v:L.z,g:1},{l:`× 후보 ${w(2)}`,v:U[2],g:1},{l:'= 곱한 값',v:m},{l:'모두 더한 점수',v:[L.sc[2]]},{l:'모든 후보',v:six,h:1,t:1},{l:'점수',v:L.sc},{l:'e를 거듭제곱',v:e.map(o1)},{l:'확률',v:p.map(pc)}];
+const LN=[{l:'다듬은 진짜',v:L.z,g:1},{l:`× 후보 ${w(2)}`,v:U[2],g:1},{l:'= 곱한 값',v:m},{l:'모두 더한 점수',v:[L.sc[2]]},{l:'모든 후보',v:six,h:1,t:1},{l:'점수',v:L.sc},{l:'e를 거듭제곱',v:e.map(o1)},{l:'확률',v:p.map(pc)}];
 D.forEach(d=>SP.push({o:[2,d],a:[[0,d],[1,d]],n:`${nth(d)}끼리 곱해요.`,c:`${f(L.z[d])}×${pr(U[2][d])} = ${big(m[d])}`}));SP.push({o:[3,0],a:D.map(d=>[2,d]),n:'더하면 맛있다의 점수예요.',c:`${m.map(pr).join(' + ')} = ${big(L.sc[2])}`});
 six.forEach(t=>SP.push({o:[5,t],a:D.map(d=>[0,d]),n:`${w(t)} 후보 벡터 (${U[t].map(f).join(', ')})와 곱해서 더해요.`,c:`${L.z.map((x,d)=>`${f(x)}×${pr(U[t][d])}`).join(' + ')} = ${big(L.sc[t])}`}));
 six.forEach(t=>SP.push({o:[6,t],a:[[5,t]],n:'점수를 0보다 큰 수로 바꿔요.',c:`e<sup>${f(L.sc[t])}</sup> ≈ <strong>${o1(e[t])}</strong>`}));
@@ -122,7 +122,7 @@ $('gn').onclick=()=>{const p=sm(run(gq).at(-1).sc);let r=Math.random(),t=0;while
 $('gr').onclick=()=>{gq=[0,1];done=false;drawG()};drawG();
 
 // 학습: 벡터 2칸, 진짜 경사하강
-const TW=['커피가','녹차가','음악이','존나','맛있다','시끄럽다','끝'],TC=[C[0],'#3f7d3a',C[3],C[1],C[2],'#0f6f86',C[5]],TS=[[0,3,4,6],[1,3,4,6],[0,4,6],[1,4,6],[2,3,5,6],[2,5,6]],H=6;
+const TW=['커피가','녹차가','음악이','진짜','맛있다','시끄럽다','끝'],TC=[C[0],'#3f7d3a',C[3],C[1],C[2],'#0f6f86',C[5]],TS=[[0,3,4,6],[1,3,4,6],[0,4,6],[1,4,6],[2,3,5,6],[2,5,6]],H=6;
 let tp,tn,lh,tr,job=0,last=null;
 const init=()=>{let s=88;const r=()=>{s=(s*1664525+1013904223)>>>0;return s/2**32*2-1};tp=Array.from({length:14+6+12+12+6+12+14},()=>r()*.8);for(let i=0;i<14;i++)tp[i]=r()*1.6;tn=0;last=null;lh=[loss(tp)];tr=[[tp[0],tp[1]]]};
 const fw=(p,q)=>{const m=(v,o)=>[v[0]*p[o]+v[1]*p[o+2],v[0]*p[o+1]+v[1]*p[o+3]],x=q.map((t,i)=>[p[2*t]+p[14+2*i],p[2*t+1]+p[15+2*i]]),k=x.map(v=>m(v,24)),v=x.map(z=>m(z,28));
