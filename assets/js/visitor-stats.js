@@ -6,11 +6,12 @@
   var source = (summary || page || document.body).getAttribute('data-source');
   if (!source || !window.fetch) return;
 
+  var locale = { en: 'en-US', ja: 'ja-JP' }[document.documentElement.getAttribute('data-language')] || 'ko-KR';
   var regionNames = null;
-  try { regionNames = new Intl.DisplayNames(['ko'], { type: 'region' }); } catch (e) {}
+  try { regionNames = new Intl.DisplayNames([locale], { type: 'region' }); } catch (e) {}
 
   function format(number) {
-    return Number(number || 0).toLocaleString('ko-KR');
+    return Number(number || 0).toLocaleString(locale);
   }
 
   function countryName(code) {
@@ -92,7 +93,7 @@
     if (popular) renderPopular(stats.pages || []);
     if (page) {
       fillTotals(page, stats);
-      setText(page, 'updated', new Date(stats.updatedAt).toLocaleString('ko-KR', { dateStyle: 'long', timeStyle: 'short' }));
+      setText(page, 'updated', new Date(stats.updatedAt).toLocaleString(locale, { dateStyle: 'long', timeStyle: 'short' }));
       setText(page, 'since', stats.since);
       var buttons = Array.prototype.slice.call(page.querySelectorAll('[data-period]'));
       buttons.forEach(function(button) {

@@ -1,0 +1,195 @@
+/* 화면 문구를 영어/일본어로 바꾼다. 글 제목, 본문, 태그는 원문 그대로 둔다.
+   원문은 한국어이고, 새 문구를 추가하면 아래 표에 "한국어": ["영어", "일본어"]로 적는다. 표에 없으면 한국어로 나온다. */
+(function() {
+  var words = {
+    // 상단 메뉴, 사이드바
+    '홈': ['Home', 'ホーム'],
+    '소개': ['About', '紹介'],
+    '태그': ['Tags', 'タグ'],
+    '방문 통계': ['Stats', '訪問統計'],
+    '메뉴 열기': ['Toggle menu', 'メニューを開く'],
+    '다크 모드': ['Dark mode', 'ダークモード'],
+    '다크/라이트 모드 전환': ['Switch dark/light mode', 'ダーク/ライトモード切り替え'],
+    '언어 선택': ['Choose language', '言語を選択'],
+    '이메일': ['Email', 'メール'],
+    '방문자': ['Visitors', '訪問者'],
+    '국가별 보기': ['By country', '国別に見る'],
+    '오늘': ['Today', '今日'],
+    '전체': ['All', '全体'],
+    '건너뛰기 링크': ['Skip links', 'スキップリンク'],
+    '메뉴로 건너뛰기': ['Skip to navigation', 'メニューへ移動'],
+    '본문으로 건너뛰기': ['Skip to content', '本文へ移動'],
+    '맨 아래로 건너뛰기': ['Skip to footer', 'ページ下部へ移動'],
+    '팔로우:': ['Follow:', 'フォロー:'],
+    '피드': ['Feed', 'フィード'],
+    // 카테고리, 시리즈
+    '카테고리': ['Categories', 'カテゴリー'],
+    '확률과 통계': ['Probability & Statistics', '確率と統計'],
+    '딥러닝': ['Deep Learning', 'ディープラーニング'],
+    '논문 리뷰': ['Paper Reviews', '論文レビュー'],
+    '컴퓨터 지식': ['Computer Science', 'コンピューター知識'],
+    '알고리즘': ['Algorithms', 'アルゴリズム'],
+    '미적분': ['Calculus', '微分積分'],
+    '선형대수학': ['Linear Algebra', '線形代数'],
+    'AI 보안': ['AI Security', 'AIセキュリティ'],
+    'LLM 보안': ['LLM Security', 'LLMセキュリティ'],
+    '딥러닝 기초': ['Deep Learning Basics', 'ディープラーニング基礎'],
+    '미적분 기초': ['Calculus Basics', '微分積分の基礎'],
+    'AI 보안 공격': ['AI Security Attacks', 'AIセキュリティ攻撃'],
+    // 글 목록, 검색
+    '많이 본 글': ['Popular posts', '人気の記事'],
+    '전체 글': ['All posts', 'すべての記事'],
+    '최근 글': ['Recent posts', '最近の記事'],
+    '최신순': ['Newest', '新しい順'],
+    '최근 수정순': ['Recently updated', '更新順'],
+    '더보기': ['Show more', 'もっと見る'],
+    '검색': ['Search', '検索'],
+    '글 검색': ['Search posts', '記事を検索'],
+    '제목, 본문, 태그로 검색하세요': ['Search titles, text and tags', 'タイトル・本文・タグで検索'],
+    '검색 결과가 없어요.': ['No results.', '検索結果がありません。'],
+    '본문을 검색하고 있어요…': ['Searching post text…', '本文を検索しています…'],
+    '맨 위로 ↑': ['Back to top ↑', 'トップへ ↑'],
+    // 태그 페이지
+    '태그 목록': ['Tag list', 'タグ一覧'],
+    '태그를 고르면 글이 나와요.': ['Pick a tag to see its posts.', 'タグを選ぶと記事が表示されます。'],
+    '없는 태그예요. 위에서 다시 골라 주세요.': ['No such tag. Please pick another one above.', 'このタグはありません。上から選び直してください。'],
+    // 글 페이지
+    '목차': ['Contents', '目次'],
+    '태그:': ['Tags:', 'タグ:'],
+    '카테고리:': ['Categories:', 'カテゴリー:'],
+    '업데이트:': ['Updated:', '更新日:'],
+    '관련 글': ['Related posts', '関連記事'],
+    '이전 편': ['Previous part', '前の回'],
+    '다음 편': ['Next part', '次の回'],
+    '이전': ['Previous', '前へ'],
+    '다음': ['Next', '次へ'],
+    '공유하기': ['Share', '共有'],
+    '댓글 남기기': ['Leave a comment', 'コメントする'],
+    '복사': ['Copy', 'コピー'],
+    '복사됨': ['Copied', 'コピーしました'],
+    '복사 실패': ['Copy failed', 'コピー失敗'],
+    // 방문 통계
+    '방문자 통계': ['Visitor stats', '訪問者統計'],
+    '통계를 불러오는 중이에요.': ['Loading stats…', '統計を読み込んでいます。'],
+    '아직 통계를 불러올 수 없어요. 잠시 후 다시 확인해 주세요.': ['Stats are not available right now. Please try again later.', '統計を読み込めません。しばらくしてからもう一度お試しください。'],
+    '최근 28일': ['Last 28 days', '過去28日間'],
+    '국가별 방문자': ['Visitors by country', '国別の訪問者'],
+    '국가': ['Country', '国'],
+    '방문자 수': ['Visitors', '訪問者数'],
+    '알 수 없음': ['Unknown', '不明'],
+    '이 기간에는 방문 기록이 없어요.': ['No visits in this period.', 'この期間の訪問記録はありません。'],
+    'Google Analytics 기준 활성 사용자 수이며': ['Active users from Google Analytics, counted since', 'Google Analytics のアクティブユーザー数です。集計開始日:'],
+    '부터 집계했어요.': ['.', ''],
+    '마지막 갱신:': ['Last updated:', '最終更新:'],
+    // 404
+    '페이지를 찾을 수 없어요': ['Page not found', 'ページが見つかりません'],
+    '주소가 바뀌었거나 삭제된 글이에요. 찾는 내용을 검색해 보세요.': ['This post was moved or deleted. Try searching for it.', '記事のアドレスが変わったか、削除されました。検索してみてください。'],
+    '홈으로 가기': ['Go to home', 'ホームへ戻る']
+  };
+
+  // 숫자가 들어가는 문구
+  var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var patterns = [
+    [/^(\d+)년 (\d+)월 (\d+)일$/, function(m) { return [months[m[2] - 1] + ' ' + m[3] + ', ' + m[1], m[1] + '年' + m[2] + '月' + m[3] + '日']; }],
+    [/^· 약 (\d+)분$/, function(m) { return ['· ' + m[1] + ' min read', '· 約' + m[1] + '分']; }],
+    [/^(\d+)\/(\d+)편$/, function(m) { return ['Part ' + m[1] + ' of ' + m[2], m[1] + '/' + m[2] + '回']; }],
+    [/^시리즈: (.+)$/, function(m) { var name = words[m[1]] || [m[1], m[1]]; return ['Series: ' + name[0], 'シリーズ: ' + name[1]]; }],
+    [/^([\d,]+)명$/, function(m) { return [m[1], m[1] + '人']; }],
+    [/^검색 결과 (\d+)개$/, function(m) { return ['Results: ' + m[1], '検索結果 ' + m[1] + '件']; }],
+    [/^본문을 불러오지 못해 제목에서만 찾았어요\. (\d+)개$/, function(m) { return ['Could not load post text, so only titles were searched. Results: ' + m[1], '本文を読み込めず、タイトルのみ検索しました。' + m[1] + '件']; }],
+    [/^글이 하나인 태그 (\d+)개$/, function(m) { return ['Tags with one post: ' + m[1], '記事が1件のタグ ' + m[1] + '個']; }],
+    [/^(#.+) 글 (\d+)개$/, function(m) { return [m[1] + ' · Posts: ' + m[2], m[1] + ' 記事 ' + m[2] + '件']; }]
+  ];
+
+  // 원문으로 두는 곳과, 그 안에서도 바꾸는 곳
+  var original = 'script, style, .page__content, .archive__item-title, .archive__item-excerpt, #popular-posts li, .tag-index .chip, .page__taxonomy-item[href*="/tags/"], .lang-switch select';
+  var interfaceInside = '[data-ui], #visitor-stats, .toc .nav__title, .code-copy';
+  var attributes = ['aria-label', 'placeholder', 'title'];
+
+  var root = document.documentElement;
+  var language = null;
+  try { language = localStorage.getItem('language'); } catch (e) {}
+  if (language !== 'en' && language !== 'ja') language = 'ko';
+  root.setAttribute('data-language', language);
+
+  document.addEventListener('DOMContentLoaded', function() {
+    var select = document.querySelector('.lang-switch select');
+    if (!select) return;
+    select.value = language;
+    select.addEventListener('change', function() {
+      try { localStorage.setItem('language', select.value); } catch (e) { return; }
+      location.reload();
+    });
+  });
+
+  if (language === 'ko' || !window.MutationObserver) return;
+  var index = language === 'en' ? 0 : 1;
+
+  function translate(text) {
+    var key = text.replace(/\s+/g, ' ').trim();
+    if (!/[가-힣]/.test(key)) return null;
+    if (words.hasOwnProperty(key)) return words[key][index];
+    for (var i = 0; i < patterns.length; i++) {
+      var match = key.match(patterns[i][0]);
+      if (match) return patterns[i][1](match)[index];
+    }
+    return null;
+  }
+
+  function isInterface(element) {
+    return !element.closest(original) || (!!element.closest(interfaceInside) && !element.closest('script, style'));
+  }
+
+  // 아직 내려받는 중이라 뒤가 잘렸을 수 있는 글자
+  function isUnfinished(node) {
+    if (document.readyState !== 'loading') return false;
+    for (; node && node !== root; node = node.parentNode) if (node.nextSibling) return false;
+    return true;
+  }
+
+  var waiting = [];
+  function translateText(node) {
+    var parent = node.parentElement;
+    if (!parent) return;
+    if (isUnfinished(node)) { waiting.push(node); return; }
+    var result = translate(node.nodeValue);
+    if (result === null || !isInterface(parent)) return;
+    node.nodeValue = node.nodeValue.match(/^\s*/)[0] + result + node.nodeValue.match(/\s*$/)[0];
+    parent.lang = language;
+  }
+
+  function translateAttributes(element) {
+    attributes.forEach(function(name) {
+      if (!element.hasAttribute(name)) return;
+      var result = translate(element.getAttribute(name));
+      if (result !== null && isInterface(element)) element.setAttribute(name, result);
+    });
+  }
+
+  function translateTree(node) {
+    if (node.nodeType === 3) { translateText(node); return; }
+    if (node.nodeType !== 1) return;
+    translateAttributes(node);
+    var walker = document.createTreeWalker(node, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      if (walker.currentNode.nodeType === 3) translateText(walker.currentNode);
+      else translateAttributes(walker.currentNode);
+    }
+  }
+
+  function flush() {
+    var nodes = waiting;
+    waiting = [];
+    nodes.forEach(translateText);
+  }
+
+  // 화면에 그려지기 전에 바꿔 깜빡임을 막고, 나중에 스크립트가 넣는 문구도 바꾼다
+  new MutationObserver(function(records) {
+    flush();
+    records.forEach(function(record) {
+      if (record.type === 'characterData') translateText(record.target);
+      else Array.prototype.forEach.call(record.addedNodes, translateTree);
+    });
+  }).observe(root, { childList: true, characterData: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', flush);
+})();
