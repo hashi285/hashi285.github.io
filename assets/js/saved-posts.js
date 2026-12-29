@@ -58,8 +58,37 @@
     renderRecent();
   });
 
+  // 분야별로 다 읽은 글 수. 기록(readPosts)은 글 주소만 담은 배열이다
+  var progress = document.getElementById('read-progress');
+  function path(url) {
+    try { return decodeURI(url).normalize('NFC'); } catch (e) { return url; }
+  }
+  function renderProgress() {
+    var done = {};
+    var any = false;
+    try {
+      JSON.parse(localStorage.getItem('readPosts')).forEach(function(url) {
+        if (typeof url === 'string') done[path(url)] = true;
+      });
+    } catch (e) {}
+    Array.prototype.forEach.call(progress.querySelectorAll('[data-posts]'), function(item) {
+      var urls = item.getAttribute('data-posts').split('|');
+      var count = urls.filter(function(url) { return done[path(url)]; }).length;
+      if (count) any = true;
+      item.querySelector('.read-progress__count').textContent = urls.length + '편 중 ' + count + '편';
+      item.querySelector('.read-progress__bar span').style.width = count / urls.length * 100 + '%';
+    });
+    progress.hidden = !any;
+  }
+  document.getElementById('read-clear').addEventListener('click', function() {
+    if (!window.confirm(document.documentElement.dataset.language === 'en' ? 'Clear your reading history in this browser?' :
+      document.documentElement.dataset.language === 'ja' ? 'このブラウザの読書記録を消去しますか?' : '이 브라우저에 있는 읽은 기록을 지울까요?')) return;
+    write('readPosts', []);
+    renderProgress();
+  });
+
   // 다른 탭에서 저장하거나 뒤로가기로 돌아와도 최신 목록을 보여 준다
-  function render() { renderSaved(); renderRecent(); }
+  function render() { renderSaved(); renderRecent(); renderProgress(); }
   window.addEventListener('storage', render);
   window.addEventListener('pageshow', render);
   render();

@@ -326,6 +326,66 @@
   }
 }
 
+/* Finished posts per category */
+
+.read-progress {
+  margin: 0;
+  padding: 0;
+
+  li {
+    flex-wrap: wrap;
+  }
+
+  a {
+    color: $text-color;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      color: $primary-color;
+    }
+  }
+
+  html[data-theme="dark"] & a {
+    color: $dark-text;
+
+    &:hover {
+      color: $dark-blue;
+    }
+  }
+}
+
+.read-progress__count {
+  margin-left: auto;
+  color: $grey-600;
+  font-size: 14px;
+
+  html[data-theme="dark"] & {
+    color: $dark-muted;
+  }
+}
+
+.read-progress__bar {
+  flex: 0 0 100%;
+  height: 6px;
+  margin-top: 8px;
+  overflow: hidden;
+  background-color: $grey-100;
+  border-radius: 3px;
+
+  span {
+    display: block;
+    height: 100%;
+    background-color: $primary-color;
+    border-radius: 3px;
+  }
+
+  html[data-theme="dark"] & {
+    background-color: $dark-raised;
+  }
+}
+
 /* Paragraph being read aloud */
 
 .page__content .is-reading {

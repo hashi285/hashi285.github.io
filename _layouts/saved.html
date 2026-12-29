@@ -17,4 +17,22 @@ layout: archive
   <button type="button" class="post-more" id="recent-clear">최근 본 글 지우기</button>
 </section>
 
+<section class="timeline" id="read-progress" hidden>
+  <h2 class="section-title">읽은 글</h2>
+  <ul class="read-progress">
+    {% assign category_pages = site.pages | where: "layout", "category" | sort: "title" %}
+    {% for category_page in category_pages %}
+    {% assign category_posts = site.categories[category_page.taxonomy] | where_exp: "post", "post.hidden != true" %}
+    {% if category_posts.size == 0 %}{% continue %}{% endif %}
+    {% capture category_urls %}{% for post in category_posts %}{{ post.url | relative_url }}{% unless forloop.last %}|{% endunless %}{% endfor %}{% endcapture %}
+    <li data-posts="{{ category_urls | escape }}">
+      <a href="{{ category_page.url | relative_url }}">{{ category_page.title | escape }}</a>
+      <span class="read-progress__count"></span>
+      <span class="read-progress__bar" aria-hidden="true"><span></span></span>
+    </li>
+    {% endfor %}
+  </ul>
+  <button type="button" class="post-more" id="read-clear">읽은 기록 지우기</button>
+</section>
+
 <script src="{{ '/assets/js/saved-posts.js' | relative_url }}" defer></script>
