@@ -47,7 +47,6 @@ last_modified_at: 2026-02-19
 각 동물마다 다른 방식으로 소리를 낸다.
 
 ```java
-java
 class Dog {
     public void makeSound() {
         System.out.println("멍멍");
@@ -88,7 +87,6 @@ public class NoInterfaceExample {
 **동물이 소리를 내는 규칙**을 인터페이스로 정의해 봅시다.
 
 ```java
-java
 // 인터페이스 정의
 interface Animal {
     void makeSound(); // 동물이 소리를 내야 한다는 규칙 정의
