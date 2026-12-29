@@ -15,6 +15,9 @@
       {% include nav_list nav=page.sidebar.nav %}
     {% endif %}
   {% endif %}
-  {% unless page.layout == "single" %}{% include visitor-summary.html %}{% endunless %}
+  {% unless page.layout == "single" %}
+    <a class="saved-link" href="{{ '/saved/' | relative_url }}"><i class="fas fa-bookmark" aria-hidden="true"></i><span>저장한 글</span></a>
+    {% include visitor-summary.html %}
+  {% endunless %}
   </div>
 {% endif %}

@@ -28,6 +28,40 @@
     return button;
   }
 
+  // 저장한 글, 최근 본 글: 이 브라우저에만 남고 /saved/ 에서 볼 수 있다
+  var post = { url: location.pathname, title: document.querySelector('.page__title').textContent.trim() };
+  function readList(key) {
+    try {
+      var list = JSON.parse(localStorage.getItem(key));
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+  function writeList(key, list) {
+    try { localStorage.setItem(key, JSON.stringify(list)); return true; } catch (e) { return false; }
+  }
+  function without(list) {
+    return list.filter(function(item) { return item && item.url !== post.url; });
+  }
+  function isSaved() {
+    return readList('savedPosts').some(function(item) { return item && item.url === post.url; });
+  }
+  writeList('recentPosts', [post].concat(without(readList('recentPosts'))).slice(0, 10));
+
+  var saveButton = addAction('far fa-bookmark', '저장', function() {
+    var saving = !isSaved();
+    var list = without(readList('savedPosts'));
+    if (!writeList('savedPosts', saving ? [post].concat(list) : list)) { showToast('이 브라우저에는 저장할 수 없어요.'); return; }
+    updateSave();
+    showToast(saving ? '저장했어요. 사이드바의 저장한 글에서 볼 수 있어요.' : '저장을 취소했어요.');
+  });
+  function updateSave() {
+    var saved = isSaved();
+    saveButton.setAttribute('aria-pressed', String(saved));
+    saveButton.querySelector('i').className = (saved ? 'fas' : 'far') + ' fa-bookmark';
+  }
+  window.addEventListener('pageshow', updateSave);
+  updateSave();
+
   // 링크 복사, 공유
   function copyLink(url) {
     var copied = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(url) : Promise.reject();

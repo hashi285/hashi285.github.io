@@ -1,0 +1,20 @@
+---
+layout: archive
+---
+
+{{ content }}
+
+<p class="saved-note">이 브라우저에만 저장되고, 다른 기기에서는 보이지 않아요.</p>
+
+<section class="timeline" id="saved-posts">
+  <ol></ol>
+  <p class="saved-empty" hidden>아직 저장한 글이 없어요. 글 제목 아래의 저장 버튼을 눌러 보세요.</p>
+</section>
+
+<section class="timeline" id="recent-posts" hidden>
+  <h2 class="section-title">최근 본 글</h2>
+  <ol></ol>
+  <button type="button" class="post-more" id="recent-clear">최근 본 글 지우기</button>
+</section>
+
+<script src="{{ '/assets/js/saved-posts.js' | relative_url }}" defer></script>
