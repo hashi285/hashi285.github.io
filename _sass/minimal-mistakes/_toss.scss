@@ -825,6 +825,52 @@ figure.highlight {
   font-size: 13px;
 }
 
+/* Code copy button and reading progress */
+
+.code-copy-wrap {
+  position: relative;
+}
+
+.code-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  color: $grey-700;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  background-color: #fff;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:hover {
+    color: $primary-color;
+  }
+}
+
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000; /* above the sticky masthead */
+  width: 100%;
+  height: 3px;
+  background-color: $primary-color;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+@media print {
+  .code-copy,
+  .reading-progress {
+    display: none;
+  }
+}
+
 /* Series box above the post body */
 
 .series-box {

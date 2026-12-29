@@ -55,7 +55,7 @@ reCaptcha:
   secret:
 atom_feed:
   path: # blank (default) uses feed.xml
-  hide: true # jekyll-feed 플러그인을 켜면 false로 변경 (현재 /feed.xml 없음)
+  hide: false # 루트의 feed.xml 파일이 만든다 (jekyll-feed 플러그인은 쓰지 않음)
 search: # true, false (default)
 search_full_content: # true, false (default)
 search_provider: # google

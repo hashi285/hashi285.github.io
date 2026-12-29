@@ -244,6 +244,16 @@ html[data-theme="dark"] {
     }
   }
 
+  .code-copy {
+    color: $dark-text;
+    background-color: $dark-raised;
+    border-color: $dark-border;
+
+    &:hover {
+      color: $dark-blue;
+    }
+  }
+
   .popular-posts a,
   .popular-posts a:visited {
     color: $dark-title;
