@@ -56,7 +56,7 @@ three
 
 ### ✅ 정답 코드 (BufferedReader + EOF 처리)
 
-```
+```java
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.IOException;
@@ -85,7 +85,7 @@ readLine()은 입력이 끝나면 null을 반환한다.
 
 ### ❌ 잘못된 코드 예시 (NullPointerException 발생 가능)
 
-```
+```java
 import java.io.*;
 import java.util.Objects;
 
@@ -116,7 +116,7 @@ readLine()이 EOF에서 null을 반환하므로 Objects.equals(null, "")에서 N
 
 ### ✅ 올바른 수정 방법
 
-```
+```java
 String line;
 while ((line = br.readLine()) != null) {
     n++;

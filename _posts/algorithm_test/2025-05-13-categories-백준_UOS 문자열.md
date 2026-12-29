@@ -55,7 +55,7 @@ UOS가 무한히 반복되어 나타나는 문자열이 있으으며, 이를 $y$
 이 문제를 풀기 위해서는, 
 
 
-```
+```java
 import java.io.*;
 
 public class Main {

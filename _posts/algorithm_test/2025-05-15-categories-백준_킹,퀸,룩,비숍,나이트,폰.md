@@ -44,7 +44,7 @@ last_modified_at: 2025-05-15
 
 ---
 
-```
+```java
 import java.io.*;
 import java.util.StringTokenizer;
 
