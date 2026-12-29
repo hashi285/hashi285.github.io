@@ -37,9 +37,23 @@
     }
   };
 </script>
-<!-- CHTML 대신 SVG 버전의 스크립트 로드 -->
-<script type="text/javascript" id="MathJax-script" async
-  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+<!-- 수식이 있는 페이지에서만 MathJax(SVG 버전)를 내려받는다. 구분 기호와 건너뛸 태그는 위 설정과 같다 -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var math = /\$[^$]+\$|\\\(|\\\[|\\begin\{/;
+    var text = '';
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      if (!walker.currentNode.parentElement.closest('script, noscript, style, textarea, pre')) text += walker.currentNode.nodeValue;
+    }
+    if (!math.test(text) && !document.querySelector('script[type^="math/tex"]')) return;
+
+    var script = document.createElement('script');
+    script.id = 'MathJax-script';
+    script.async = true;
+    script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js';
+    document.head.appendChild(script);
+  });
 </script>
 
 <!-- end custom head snippets -->
