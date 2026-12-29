@@ -57,10 +57,21 @@
     {% include head/custom.html %}
 
     <link rel="icon" href="{{ site.url }}{{ site.baseurl }}/assets/images/meee.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="{{ site.url }}{{ site.baseurl }}/assets/images/meee.svg">
+    <link rel="apple-touch-icon" href="{{ '/assets/images/app/apple-touch-icon.png' | relative_url }}">
+    <link rel="manifest" href="{{ '/assets/images/app/site.webmanifest' | relative_url }}">
     <link rel="mask-icon" href="{{ site.url }}{{ site.baseurl }}/assets/images/meee.svg" color="#5bbad5">
     <meta name="msapplication-TileColor" content="#ffc40d">
     <meta name="theme-color" content="#ffffff">
+    <script>
+      // 휴대폰 주소창 색을 화면 테마와 맞춘다
+      (function() {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        function update() { meta.setAttribute('content', root.getAttribute('data-theme') === 'dark' ? '#17171c' : '#ffffff'); }
+        update();
+        if (window.MutationObserver) new MutationObserver(update).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+      })();
+    </script>
   </head>
 
   <body class="layout--{{ page.layout | default: layout.layout }}{% if page.classes or layout.classes %}{{ page.classes | default: layout.classes | join: ' ' | prepend: ' ' }}{% endif %}">

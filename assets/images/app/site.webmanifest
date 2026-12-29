@@ -1,0 +1,21 @@
+{
+  "name": "나도 AI 공부하고 싶어",
+  "short_name": "AI 공부",
+  "description": "AI 개발자가 되고픈 학생입니다",
+  "lang": "ko",
+  "start_url": "/",
+  "scope": "/",
+  "display": "minimal-ui",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "/assets/images/app/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/images/app/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/images/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "글 모음", "url": "/archive/" },
+    { "name": "개념 카드", "url": "/cards/" },
+    { "name": "저장한 글", "url": "/saved/" }
+  ]
+}
