@@ -354,6 +354,32 @@ body {
   }
 }
 
+.post-search-status {
+  margin: 0 0 12px;
+  color: $grey-600;
+  font-size: 14px;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.archive__item-excerpt[hidden] {
+  display: none;
+}
+
+.search-snippet {
+  overflow-wrap: anywhere;
+
+  mark {
+    padding: 0 2px;
+    color: inherit;
+    font-weight: 600;
+    background-color: #fff3bf;
+    border-radius: 3px;
+  }
+}
+
 .filter-chips button {
   border: 0;
   padding: 7px 14px;

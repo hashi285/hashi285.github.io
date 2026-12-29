@@ -26,7 +26,8 @@ layout: archive
 
 <h2 class="section-title">전체 글</h2>
 
-<input type="search" id="post-search-input" class="post-search" placeholder="검색할 포스트 제목을 입력하세요" aria-label="포스트 제목 검색">
+<input type="search" id="post-search-input" class="post-search" placeholder="제목, 본문, 태그로 검색하세요" aria-label="글 검색" data-index="{{ '/search.json' | relative_url }}">
+<p class="post-search-status" id="post-search-status" role="status"></p>
 
 <div class="chip-row filter-chips" id="category-filter">
   <button type="button" class="chip" data-category="" aria-pressed="true">전체</button>
@@ -59,29 +60,130 @@ layout: archive
     var btnModified = document.getElementById("btn-sort-modified");
     var btnMore = document.getElementById("post-more");
     var emptyMessage = document.getElementById("post-empty");
+    var searchStatus = document.getElementById("post-search-status");
     var category = "";
+    var sortType = "date";
+    var searchIndex = null; // 글 주소 → 태그, 요약, 본문. 처음 검색할 때 내려받는다
+    var indexState = "none"; // none, loading, ready, failed
     var limit = PAGE_SIZE;
 
+    function clean(text) {
+      return (text || "").normalize("NFC").replace(/\s+/g, " ").trim();
+    }
+
+    function loadIndex() {
+      if (indexState === "loading" || indexState === "ready" || !window.fetch) return;
+      indexState = "loading";
+      fetch(searchInput.getAttribute("data-index")).then(function(response) {
+        if (!response.ok) throw new Error(response.status);
+        return response.json();
+      }).then(function(posts) {
+        var decoder = document.createElement("textarea");
+        searchIndex = {};
+        posts.forEach(function(post) {
+          var entry = {};
+          ["tags", "excerpt", "text"].forEach(function(key) {
+            decoder.innerHTML = post[key] || "";
+            entry[key] = clean(decoder.value);
+          });
+          entry.all = (entry.tags + " " + entry.excerpt + " " + entry.text).toLowerCase();
+          searchIndex[post.url] = entry;
+        });
+        indexState = "ready";
+        render();
+      }).catch(function() {
+        indexState = "failed";
+        render();
+      });
+    }
+
+    // 0: 제목이나 카테고리에 모두 있음, 1: 본문까지 봐야 있음, -1: 없음
+    function rank(item, words) {
+      var title = clean(item.getAttribute("data-title") + " " + item.getAttribute("data-categories").replace(/[|_]/g, " ")).toLowerCase();
+      var entry = searchIndex && searchIndex[item.getAttribute("data-url")];
+      var result = 0;
+      for (var i = 0; i < words.length; i++) {
+        if (title.indexOf(words[i]) !== -1) continue;
+        if (!entry || entry.all.indexOf(words[i]) === -1) return -1;
+        result = 1;
+      }
+      return result;
+    }
+
+    // 검색어 주변 문장을 요약 자리에 보여 주고, 검색어가 없으면 원래 요약으로 되돌린다
+    function showSnippet(item, words) {
+      var body = item.querySelector(".archive__item-body");
+      var excerpt = item.querySelector(".archive__item-excerpt");
+      var old = item.querySelector(".search-snippet");
+      if (old) body.removeChild(old);
+      if (excerpt) excerpt.hidden = false;
+      var entry = searchIndex && searchIndex[item.getAttribute("data-url")];
+      if (!words.length || !entry) return;
+
+      var source = "";
+      var at = -1;
+      [entry.text, entry.excerpt].some(function(text) {
+        return words.some(function(word) {
+          source = text;
+          at = text.toLowerCase().indexOf(word);
+          return at !== -1;
+        });
+      });
+      if (at === -1) return;
+
+      var start = Math.max(0, at - 40);
+      var end = Math.min(source.length, at + 100);
+      var part = (start > 0 ? "…" : "") + source.slice(start, end) + (end < source.length ? "…" : "");
+      var pattern = words.slice().sort(function(a, b) { return b.length - a.length; }).map(function(word) {
+        return word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }).join("|");
+      var snippet = document.createElement("p");
+      snippet.className = "archive__item-excerpt search-snippet";
+      part.split(new RegExp("(" + pattern + ")", "i")).forEach(function(piece, i) {
+        if (i % 2) {
+          var mark = document.createElement("mark");
+          mark.textContent = piece;
+          snippet.appendChild(mark);
+        } else {
+          snippet.appendChild(document.createTextNode(piece));
+        }
+      });
+      if (excerpt) excerpt.hidden = true;
+      body.appendChild(snippet);
+    }
+
     function render() {
-      var query = searchInput.value.toLowerCase().trim();
+      var query = clean(searchInput.value).toLowerCase();
+      var words = query ? query.split(" ") : [];
+      if (words.length && indexState === "none") loadIndex();
+      var attr = sortType === "modified" ? "data-modified" : "data-date";
+      var ranks = new Map();
+      items.forEach(function(item) {
+        var categories = item.getAttribute("data-categories").split("|");
+        ranks.set(item, !category || categories.indexOf(category) !== -1 ? rank(item, words) : -1);
+      });
+      items.sort(function(a, b) {
+        return ranks.get(a) - ranks.get(b) || (parseInt(b.getAttribute(attr), 10) || 0) - (parseInt(a.getAttribute(attr), 10) || 0);
+      });
       var matched = 0;
       items.forEach(function(item) {
-        var title = (item.getAttribute("data-title") || "").toLowerCase();
-        var categories = (item.getAttribute("data-categories") || "").split("|");
-        var match = title.indexOf(query) !== -1 && (!category || categories.indexOf(category) !== -1);
+        var match = ranks.get(item) !== -1;
         if (match) matched++;
-        item.style.display = match && matched <= limit ? "" : "none";
+        var visible = match && matched <= limit;
+        item.style.display = visible ? "" : "none";
+        showSnippet(item, visible ? words : []);
+        list.appendChild(item);
       });
       btnMore.hidden = matched <= limit;
-      emptyMessage.hidden = matched > 0;
+      emptyMessage.hidden = matched > 0 || (words.length > 0 && indexState === "loading");
+      if (!words.length) searchStatus.textContent = "";
+      else if (indexState === "loading") searchStatus.textContent = "본문을 검색하고 있어요…";
+      else if (indexState === "failed") searchStatus.textContent = "본문을 불러오지 못해 제목에서만 찾았어요. " + matched + "개";
+      else searchStatus.textContent = "검색 결과 " + matched + "개";
     }
 
     function sortBy(type) {
-      var attr = type === "modified" ? "data-modified" : "data-date";
-      items.sort(function(a, b) {
-        return (parseInt(b.getAttribute(attr), 10) || 0) - (parseInt(a.getAttribute(attr), 10) || 0);
-      });
-      items.forEach(function(item) { list.appendChild(item); });
+      sortType = type;
       btnDate.className = "btn " + (type === "modified" ? "btn--inverse" : "btn--primary");
       btnModified.className = "btn " + (type === "modified" ? "btn--primary" : "btn--inverse");
       try { sessionStorage.setItem("homeSort", type); } catch (e) {}
@@ -101,6 +203,7 @@ layout: archive
       });
     });
     searchInput.addEventListener("input", resetAndRender);
+    searchInput.addEventListener("focus", loadIndex);
     btnDate.addEventListener("click", function() { sortBy("date"); });
     btnModified.addEventListener("click", function() { sortBy("modified"); });
     btnMore.addEventListener("click", function() {

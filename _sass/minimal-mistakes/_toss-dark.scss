@@ -192,6 +192,15 @@ html[data-theme="dark"] {
     }
   }
 
+  .post-search-status {
+    color: $dark-muted;
+  }
+
+  .search-snippet mark {
+    color: $dark-title;
+    background-color: #5c4a10;
+  }
+
   .archive-sort-buttons .btn {
     color: $dark-muted;
   }
