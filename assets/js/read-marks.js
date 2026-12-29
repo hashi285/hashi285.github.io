@@ -2,13 +2,26 @@
 (function() {
   var read;
   try { read = JSON.parse(localStorage.getItem('readPosts')); } catch (e) {}
-  if (!Array.isArray(read) || !read.length) return;
+  if (!Array.isArray(read)) read = [];
 
   function path(url) {
     try { return decodeURI(url).normalize('NFC'); } catch (e) { return url; }
   }
   var done = {};
   read.forEach(function(url) { if (typeof url === 'string') done[path(url)] = true; });
+
+  // 아무 글이나 읽기: 아직 다 읽지 않은 글을 먼저 고른다
+  var random = document.getElementById('random-post');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.timeline .archive__item-title'));
+  if (random && links.length) {
+    random.hidden = false;
+    random.addEventListener('click', function() {
+      var fresh = links.filter(function(link) { return !done[path(link.pathname)]; });
+      var pool = fresh.length ? fresh : links;
+      location.href = pool[Math.floor(Math.random() * pool.length)].href;
+    });
+  }
+  if (!read.length) return;
 
   Array.prototype.forEach.call(document.querySelectorAll('.series-box ol, .layout--timeline .timeline ol'), function(list) {
     var count = 0;

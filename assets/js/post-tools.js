@@ -8,6 +8,13 @@
     return Promise.reject(new Error('clipboard unavailable'));
   }
 
+  var languageNames = {
+    java: 'Java', python: 'Python', py: 'Python', c: 'C', cpp: 'C++', 'c++': 'C++', csharp: 'C#', cs: 'C#',
+    javascript: 'JavaScript', js: 'JavaScript', typescript: 'TypeScript', ts: 'TypeScript', kotlin: 'Kotlin',
+    go: 'Go', rust: 'Rust', sql: 'SQL', html: 'HTML', css: 'CSS', json: 'JSON', yaml: 'YAML', yml: 'YAML',
+    bash: 'Bash', shell: 'Shell', sh: 'Shell', r: 'R'
+  };
+
   Array.prototype.forEach.call(content.querySelectorAll('pre'), function(pre) {
     if (pre.parentNode.closest('pre, .code-copy-wrap')) return;
     var block = pre.closest('div.highlighter-rouge, figure.highlight') || pre;
@@ -34,7 +41,19 @@
         timer = setTimeout(function() { button.textContent = '복사'; }, 2000);
       });
     });
-    wrap.appendChild(button);
+    // 코드 언어 이름은 복사 버튼 왼쪽에 보여 준다. 언어를 적지 않은 코드에는 붙지 않는다
+    var tools = document.createElement('div');
+    tools.className = 'code-tools';
+    var marked = /language-([\w+#-]+)/.exec(block.className + ' ' + (pre.querySelector('code') || pre).className);
+    var name = marked && languageNames[marked[1].toLowerCase()];
+    if (name) {
+      var label = document.createElement('span');
+      label.className = 'code-language';
+      label.textContent = name;
+      tools.appendChild(label);
+    }
+    tools.appendChild(button);
+    wrap.appendChild(tools);
   });
 
   // 그림을 누르면 화면에 크게 보여 준다. 링크가 걸린 그림과 아주 작은 그림은 그대로 둔다

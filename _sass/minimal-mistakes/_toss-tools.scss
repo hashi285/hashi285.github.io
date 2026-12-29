@@ -963,6 +963,68 @@ $map-colors: #3182f6, #8b5cf6, #109595, #d6336c, #f2801b, #0ca866, #c99400, #6b7
   }
 }
 
+/* Language name beside the copy button */
+
+.code-tools {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+
+  .code-copy {
+    position: static;
+  }
+}
+
+.code-language {
+  margin-right: 8px;
+  color: $grey-600;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  pointer-events: none;
+
+  html[data-theme="dark"] & {
+    color: $dark-muted;
+  }
+}
+
+/* Random post button on the all-posts page */
+
+.random-post {
+  padding: 10px 16px;
+  color: $text-color;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  background-color: $grey-100;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+
+  &[hidden] {
+    display: none;
+  }
+
+  i {
+    margin-right: 6px;
+  }
+
+  &:hover {
+    color: $primary-color;
+  }
+
+  html[data-theme="dark"] & {
+    color: $dark-text;
+    background-color: $dark-raised;
+
+    &:hover {
+      color: $dark-blue;
+    }
+  }
+}
+
 @media print {
   .masthead,
   .to-top,
