@@ -1,5 +1,6 @@
 ---
 title: "Hi! I'm 문수혁"
+description: "AI 개발자가 되고 싶은 학생 문수혁의 블로그 소개입니다. 다루는 주제와 처음 읽기 좋은 시리즈를 안내합니다."
 permalink: /about/
 layout: single
 comments: false
