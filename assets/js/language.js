@@ -102,7 +102,7 @@
   ];
 
   // 원문으로 두는 곳과, 그 안에서도 바꾸는 곳
-  var original = 'script, style, .page__content, .archive__item-title, .archive__item-excerpt, #popular-posts li, .tag-index .chip, .page__taxonomy-item[href*="/tags/"], .lang-switch select';
+  var original = 'script, style, .page__content, .archive__item-title, .archive__item-excerpt, #popular-posts li, .tag-index .chip, .page__taxonomy-item[href*="/tags/"], .lang-menu button';
   var interfaceInside = '[data-ui], #visitor-stats, .toc .nav__title, .code-copy';
   var attributes = ['aria-label', 'placeholder', 'title'];
 
@@ -113,12 +113,52 @@
   root.setAttribute('data-language', language);
 
   document.addEventListener('DOMContentLoaded', function() {
-    var select = document.querySelector('.lang-switch select');
-    if (!select) return;
-    select.value = language;
-    select.addEventListener('change', function() {
-      try { localStorage.setItem('language', select.value); } catch (e) { return; }
-      location.reload();
+    var box = document.querySelector('.lang-switch');
+    if (!box) return;
+    var button = box.querySelector('.lang-switch__button');
+    var menu = box.querySelector('.lang-menu');
+    var items = Array.prototype.slice.call(menu.querySelectorAll('[data-value]'));
+
+    function toggle(open) {
+      menu.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+    }
+
+    items.forEach(function(item) {
+      var value = item.getAttribute('data-value');
+      item.setAttribute('aria-checked', String(value === language));
+      item.addEventListener('click', function() {
+        toggle(false);
+        button.focus();
+        if (value === language) return;
+        try { localStorage.setItem('language', value); } catch (e) { return; }
+        location.reload();
+      });
+    });
+
+    button.addEventListener('click', function(event) {
+      toggle(menu.hidden);
+      // 키보드로 열면 지금 언어로 초점을 옮긴다
+      if (!menu.hidden && event.detail === 0) menu.querySelector('[aria-checked="true"]').focus();
+    });
+
+    box.addEventListener('keydown', function(event) {
+      if (menu.hidden) return;
+      if (event.key === 'Escape') {
+        toggle(false);
+        button.focus();
+      } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        var at = items.indexOf(document.activeElement);
+        var step = event.key === 'ArrowDown' ? 1 : -1;
+        items[at === -1 ? (step === 1 ? 0 : items.length - 1) : (at + step + items.length) % items.length].focus();
+      }
+    });
+    document.addEventListener('click', function(event) {
+      if (!box.contains(event.target)) toggle(false);
+    });
+    box.addEventListener('focusout', function(event) {
+      if (event.relatedTarget && !box.contains(event.relatedTarget)) toggle(false);
     });
   });
 

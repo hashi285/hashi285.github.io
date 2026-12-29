@@ -34,14 +34,16 @@
         </button>
         <ul class="hidden-links hidden"></ul>
       </nav>
-      <label class="lang-switch" title="언어 선택">
-        <span class="lang-switch__ko" aria-hidden="true">KO</span><span class="lang-switch__en" aria-hidden="true">EN</span><span class="lang-switch__ja" aria-hidden="true">JA</span>
-        <select aria-label="언어 선택" autocomplete="off">
-          <option value="ko" lang="ko">한국어</option>
-          <option value="en" lang="en">English</option>
-          <option value="ja" lang="ja">日本語</option>
-        </select>
-      </label>
+      <div class="lang-switch">
+        <button class="lang-switch__button" type="button" aria-label="언어 선택" title="언어 선택" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">
+          <span class="lang-switch__ko" aria-hidden="true">KO</span><span class="lang-switch__en" aria-hidden="true">EN</span><span class="lang-switch__ja" aria-hidden="true">JA</span>
+        </button>
+        <div class="lang-menu" id="lang-menu" role="menu" aria-label="언어 선택" hidden>
+          <button type="button" role="menuitemradio" aria-checked="false" data-value="ko" lang="ko"><span>한국어</span><i class="fas fa-check" aria-hidden="true"></i></button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-value="en" lang="en"><span>English</span><i class="fas fa-check" aria-hidden="true"></i></button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-value="ja" lang="ja"><span>日本語</span><i class="fas fa-check" aria-hidden="true"></i></button>
+        </div>
+      </div>
       <button class="theme-toggle" type="button" aria-label="다크 모드" aria-pressed="false" title="다크/라이트 모드 전환">
         <i class="fas fa-moon" aria-hidden="true"></i><i class="fas fa-sun" aria-hidden="true"></i>
       </button>
