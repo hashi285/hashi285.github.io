@@ -1,0 +1,29 @@
+# 시리즈 목록. posts 에 글 제목(title)을 읽을 순서대로 적으면 각 글 위에 목차와 이전/다음 편이 나온다.
+# 새 글을 추가하거나 순서를 바꿀 때는 이 파일만 고치면 된다. 없는 제목은 건너뛴다.
+- name: "미적분 기초"
+  posts:
+    - "신경망에서의 함수 표현"
+    - "$y = x^2$ 그래프의 형태와 아래로 볼록한 성질"
+    - "미분"
+    - "자연상수"
+    - "자연로그"
+
+- name: "딥러닝 기초"
+  posts:
+    - "ANN"
+    - "DNN"
+    - "Chain Rule"
+    - "MLP"
+    - "Overfitting"
+    - "Softmax"
+    - "Cross-Entropy"
+    - "Activation function"
+    - "Residual Connection"
+
+- name: "AI 보안 공격"
+  posts:
+    - "Jailbreaking"
+    - "Prompt Injection Attack"
+    - "Evasion Attack"
+    - "Model Extraction Attack"
+    - "Membership Inference Attack"

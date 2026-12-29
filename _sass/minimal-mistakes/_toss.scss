@@ -784,6 +784,74 @@ figure.highlight {
   font-size: 13px;
 }
 
+/* Series box above the post body */
+
+.series-box {
+  margin: 0 0 40px;
+  padding: 20px;
+  font-size: 15px;
+  background-color: $code-background-color;
+  border-radius: 16px;
+
+  summary {
+    color: $grey-900;
+    cursor: pointer;
+  }
+
+  ol {
+    margin: 16px 0 0;
+    padding-left: 28px;
+  }
+
+  li {
+    margin-bottom: 6px;
+    list-style: decimal;
+  }
+
+  a,
+  a:visited {
+    color: $grey-700;
+    text-decoration: none;
+  }
+
+  a:hover,
+  li strong {
+    color: $primary-color;
+  }
+}
+
+.series-box__name {
+  font-weight: 700;
+}
+
+.series-box__count {
+  margin-left: 6px;
+  color: $grey-600;
+}
+
+.series-box__pager {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+
+  a {
+    max-width: 48%;
+    font-weight: 600;
+  }
+
+  span {
+    display: block;
+    color: $grey-600;
+    font-size: 13px;
+    font-weight: 400;
+  }
+}
+
+.series-box__next {
+  margin-left: auto;
+  text-align: right;
+}
+
 /* Thumbnails next to list items */
 
 .post-thumb {

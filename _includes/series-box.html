@@ -1,0 +1,38 @@
+{%- comment -%} _data/series.yml 에 등록된 글이면 시리즈 목차와 이전/다음 편을 보여 준다. {%- endcomment -%}
+{%- for series in site.data.series -%}
+  {%- unless series.posts contains page.title -%}{%- continue -%}{%- endunless -%}
+  {%- assign series_total = 0 -%}
+  {%- assign series_number = 0 -%}
+  {%- assign series_prev = nil -%}
+  {%- assign series_next = nil -%}
+  {%- assign series_last = nil -%}
+  {%- capture series_list -%}
+    {%- for series_title in series.posts -%}
+      {%- assign series_post = site.posts | where: "title", series_title | first -%}
+      {%- unless series_post -%}{%- continue -%}{%- endunless -%}
+      {%- assign series_total = series_total | plus: 1 -%}
+      {%- assign series_label = series_post.title | markdownify | remove: "<p>" | remove: "</p>" | strip -%}
+      {%- if series_post.url == page.url -%}
+        {%- assign series_number = series_total -%}
+        {%- assign series_prev = series_last -%}
+        <li><strong aria-current="page">{{ series_label }}</strong></li>
+      {%- else -%}
+        {%- if series_number > 0 and series_next == nil -%}{%- assign series_next = series_post -%}{%- endif -%}
+        <li><a href="{{ series_post.url | relative_url }}">{{ series_label }}</a></li>
+      {%- endif -%}
+      {%- assign series_last = series_post -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if series_number > 0 and series_total > 1 -%}
+  <nav class="series-box" aria-label="시리즈: {{ series.name | escape }}">
+    <details>
+      <summary><span class="series-box__name">{{ series.name }}</span> <span class="series-box__count">{{ series_number }}/{{ series_total }}편</span></summary>
+      <ol>{{ series_list }}</ol>
+    </details>
+    <div class="series-box__pager">
+      {%- if series_prev -%}<a href="{{ series_prev.url | relative_url }}" rel="prev"><span>이전 편</span>{{ series_prev.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</a>{%- endif -%}
+      {%- if series_next -%}<a class="series-box__next" href="{{ series_next.url | relative_url }}" rel="next"><span>다음 편</span>{{ series_next.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</a>{%- endif -%}
+    </div>
+  </nav>
+  {%- endif -%}
+{%- endfor -%}
