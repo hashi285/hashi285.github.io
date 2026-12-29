@@ -24,6 +24,12 @@ layout: archive
   <img src="https://ghchart.rshah.org/3182f6/hashi285" alt="hashi285's GitHub chart">
 </a>
 
+<!-- 방문자 통계가 있을 때만 assets/js/visitor-stats.js 가 채워서 보여 준다 -->
+<section class="popular-posts" id="popular-posts" hidden>
+  <h2 class="section-title">많이 본 글</h2>
+  <ol></ol>
+</section>
+
 <h2 class="section-title">전체 글</h2>
 
 <input type="search" id="post-search-input" class="post-search" placeholder="제목, 본문, 태그로 검색하세요" aria-label="글 검색" data-index="{{ '/search.json' | relative_url }}">

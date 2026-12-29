@@ -337,6 +337,47 @@ body {
   }
 }
 
+.popular-posts {
+  margin-bottom: 56px;
+
+  &[hidden] {
+    display: none;
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    counter-reset: popular;
+  }
+
+  li {
+    display: flex;
+    margin: 0;
+    padding: 10px 0;
+    list-style: none;
+    counter-increment: popular;
+
+    &::before {
+      flex: none;
+      width: 32px;
+      color: $primary-color;
+      font-weight: 700;
+      content: counter(popular);
+    }
+  }
+
+  a,
+  a:visited {
+    color: $grey-900;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: $primary-color;
+  }
+}
+
 .post-search {
   width: 100%;
   margin: 0 0 16px;

@@ -244,6 +244,19 @@ html[data-theme="dark"] {
     }
   }
 
+  .popular-posts a,
+  .popular-posts a:visited {
+    color: $dark-title;
+
+    &:hover {
+      color: $dark-blue;
+    }
+  }
+
+  .popular-posts li::before {
+    color: $dark-blue;
+  }
+
   .series-box {
     background-color: $dark-card;
 

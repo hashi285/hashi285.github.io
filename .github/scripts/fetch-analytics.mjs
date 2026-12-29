@@ -1,4 +1,4 @@
-// GA4 Data API 에서 접속자 수와 국가별 접속자 수를 가져와 JSON 으로 저장한다. 외부 패키지 없음.
+// GA4 Data API 에서 접속자 수, 국가별 접속자 수, 많이 본 페이지를 가져와 JSON 으로 저장한다. 외부 패키지 없음.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
@@ -68,13 +68,24 @@ const byCountry = (startDate) => ({
 });
 
 const token = await getAccessToken();
-const { reports } = await request("애널리틱스 조회", `https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:batchRunReports`, {
-  method: "POST",
-  headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-  body: JSON.stringify({
+const query = (step, method, body) =>
+  request(step, `https://analyticsdata.googleapis.com/v1beta/properties/${propertyId}:${method}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+// batchRunReports 는 한 번에 5개까지만 받으므로 페이지별 조회는 따로 보낸다.
+const [{ reports }, pages] = await Promise.all([
+  query("애널리틱스 조회", "batchRunReports", {
     requests: [total("today"), total("27daysAgo"), total(START_DATE), byCountry("27daysAgo"), byCountry(START_DATE)],
   }),
-});
+  query("페이지별 조회", "runReport", {
+    ...total(START_DATE),
+    dimensions: [{ name: "pagePath" }],
+    orderBys: [{ metric: { metricName: "activeUsers" }, desc: true }, { dimension: { dimensionName: "pagePath" } }],
+    limit: "100",
+  }),
+]);
 
 const readTotal = (report) => Number(report.rows?.[0]?.metricValues[0].value || 0);
 const readCountries = (report) =>
@@ -86,8 +97,9 @@ const stats = {
   today: readTotal(reports[0]),
   recent: { users: readTotal(reports[1]), countries: readCountries(reports[3]) },
   all: { users: readTotal(reports[2]), countries: readCountries(reports[4]) },
+  pages: (pages.rows || []).map((row) => ({ path: row.dimensionValues[0].value, users: Number(row.metricValues[0].value) })),
 };
 
 mkdirSync(dirname(output), { recursive: true });
 writeFileSync(output, JSON.stringify(stats));
-console.log(`저장 완료: 오늘 ${stats.today}, 최근 28일 ${stats.recent.users}, 전체 ${stats.all.users}, 국가 ${stats.all.countries.length}곳`);
+console.log(`저장 완료: 오늘 ${stats.today}, 최근 28일 ${stats.recent.users}, 전체 ${stats.all.users}, 국가 ${stats.all.countries.length}곳, 페이지 ${stats.pages.length}개`);

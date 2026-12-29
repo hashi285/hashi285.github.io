@@ -1,7 +1,8 @@
-/* 사이드바 요약(.visitor-summary)과 방문자 통계 페이지(#visitor-stats)를 채운다. */
+/* 사이드바 요약(.visitor-summary), 방문자 통계 페이지(#visitor-stats), 홈의 많이 본 글(#popular-posts)을 채운다. */
 (function() {
   var summary = document.querySelector('.visitor-summary');
   var page = document.getElementById('visitor-stats');
+  var popular = document.getElementById('popular-posts');
   var source = (summary || page || document.body).getAttribute('data-source');
   if (!source || !window.fetch) return;
 
@@ -52,6 +53,34 @@
     page.querySelector('.country-empty').hidden = countries.length > 0;
   }
 
+  function normalizePath(path) {
+    try { path = decodeURIComponent(path); } catch (e) {}
+    return path.normalize('NFC').replace(/\.html$/, '').replace(/\/$/, '');
+  }
+
+  // 통계의 주소 중 실제로 있는 글만 골라 많이 본 순서로 5개까지 보여 준다
+  function renderPopular(pages) {
+    var posts = {};
+    Array.prototype.forEach.call(document.querySelectorAll('#post-list > [data-url]'), function(item) {
+      posts[normalizePath(item.getAttribute('data-url'))] = item;
+    });
+    var users = {};
+    pages.forEach(function(entry) {
+      var path = normalizePath(entry.path);
+      if (posts.hasOwnProperty(path)) users[path] = (users[path] || 0) + entry.users;
+    });
+    var top = Object.keys(users).sort(function(a, b) { return users[b] - users[a]; }).slice(0, 5);
+    if (top.length < 3) return;
+    var list = popular.querySelector('ol');
+    top.forEach(function(path) {
+      var link = posts[path].querySelector('.archive__item-title a').cloneNode(true); // 제목의 수식까지 그대로 복사
+      var row = document.createElement('li');
+      row.appendChild(link);
+      list.appendChild(row);
+    });
+    popular.hidden = false;
+  }
+
   fetch(source).then(function(response) {
     if (!response.ok) throw new Error(response.status);
     return response.json();
@@ -60,6 +89,7 @@
       fillTotals(summary, stats);
       summary.hidden = false;
     }
+    if (popular) renderPopular(stats.pages || []);
     if (page) {
       fillTotals(page, stats);
       setText(page, 'updated', new Date(stats.updatedAt).toLocaleString('ko-KR', { dateStyle: 'long', timeStyle: 'short' }));
