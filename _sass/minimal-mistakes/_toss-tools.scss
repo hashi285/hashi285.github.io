@@ -339,6 +339,152 @@
   }
 }
 
+/* Keep the masthead on one line on phones */
+
+@media (max-width: 480px) {
+  .masthead__menu .search-open,
+  .masthead__menu .theme-toggle,
+  .masthead__menu .lang-switch__button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .masthead__menu .search-open,
+  .masthead__menu .theme-toggle,
+  .masthead__menu .lang-switch {
+    margin-left: 6px;
+  }
+
+  .greedy-nav a.site-title {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 400px) {
+  .greedy-nav a.site-logo {
+    display: none;
+  }
+}
+
+/* Search window */
+
+.search-dialog {
+  position: fixed;
+  top: 72px;
+  right: 0;
+  bottom: auto;
+  left: 0;
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: 640px;
+  max-height: calc(100vh - 120px);
+  margin: 0 auto;
+  padding: 16px;
+  color: $text-color;
+  background-color: #fff;
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.24);
+  overflow: hidden;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &::backdrop {
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+
+  .post-search {
+    flex: none;
+    margin: 0;
+  }
+
+  html[data-theme="dark"] & {
+    color: $dark-text;
+    background-color: $dark-card;
+  }
+}
+
+.search-dialog__status {
+  flex: none;
+  margin: 12px 4px 0;
+  color: $grey-600;
+  font-size: 14px;
+
+  &:empty {
+    display: none;
+  }
+
+  html[data-theme="dark"] & {
+    color: $dark-muted;
+  }
+}
+
+.search-dialog__results {
+  min-height: 0;
+  margin: 8px 0 0;
+  padding: 0;
+  overflow-y: auto;
+
+  &:empty {
+    display: none;
+  }
+
+  a {
+    display: block;
+    padding: 12px;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 12px;
+  }
+
+  [aria-selected="true"] {
+    background-color: $grey-100;
+  }
+
+  strong {
+    display: block;
+    color: $grey-900;
+    font-size: 16px;
+  }
+
+  span {
+    display: block;
+    color: $grey-600;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  mark {
+    color: inherit;
+    font-weight: 700;
+    background-color: #fff3bf;
+    border-radius: 3px;
+  }
+
+  html[data-theme="dark"] & {
+    [aria-selected="true"] {
+      background-color: $dark-raised;
+    }
+
+    strong {
+      color: $dark-title;
+    }
+
+    span {
+      color: $dark-muted;
+    }
+
+    mark {
+      color: $dark-title;
+      background-color: #5c4a10;
+    }
+  }
+}
+
 @media print {
   .to-top,
   .post-actions,

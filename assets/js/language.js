@@ -45,6 +45,8 @@
     '최근 수정순': ['Recently updated', '更新順'],
     '더보기': ['Show more', 'もっと見る'],
     '검색': ['Search', '検索'],
+    '글 검색 ( / )': ['Search posts ( / )', '記事を検索 ( / )'],
+    '검색 자료를 불러오지 못했어요. 잠시 후 다시 해 주세요.': ['Could not load the search data. Please try again later.', '検索データを読み込めませんでした。しばらくしてからお試しください。'],
     '글 검색': ['Search posts', '記事を検索'],
     '제목, 본문, 태그로 검색하세요': ['Search titles, text and tags', 'タイトル・本文・タグで検索'],
     '검색 결과가 없어요.': ['No results.', '検索結果がありません。'],
@@ -125,8 +127,8 @@
   ];
 
   // 원문으로 두는 곳과, 그 안에서도 바꾸는 곳
-  var original = 'script, style, .page__content, .archive__item-title, .archive__item-excerpt, #popular-posts li, .tag-index .chip, .page__taxonomy-item[href*="/tags/"], .lang-menu button';
-  var interfaceInside = '[data-ui], #visitor-stats, .toc .nav__title, .code-copy, .header-link';
+  var original = 'script, style, .page__content, .archive__item-title, .archive__item-excerpt, #popular-posts li, .search-dialog__results, .tag-index .chip, .page__taxonomy-item[href*="/tags/"], .lang-menu button';
+  var interfaceInside = '[data-ui], #visitor-stats, .toc .nav__title, .code-copy, .header-link, .search-dialog__status';
   var attributes = ['aria-label', 'placeholder', 'title'];
 
   var root = document.documentElement;

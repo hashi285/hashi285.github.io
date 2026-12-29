@@ -8,6 +8,6 @@ layout: null
   {%- capture search_tags -%}{%- for tag in post.tags -%}{%- unless tag == "tag1" or tag == "tag2" -%}{{ tag }} {% endunless -%}{%- endfor -%}{%- endcapture -%}
   {%- unless search_first -%},{%- endunless -%}
   {%- assign search_first = false -%}
-  {"url":{{ post.url | relative_url | jsonify }},"tags":{{ search_tags | strip | jsonify }},"excerpt":{{ post.excerpt | markdownify | strip_html | strip | jsonify }},"text":{{ post.content | strip_html | split: " " | join: " " | jsonify }}}
+  {"url":{{ post.url | relative_url | jsonify }},"title":{{ post.title | markdownify | strip_html | strip | jsonify }},"tags":{{ search_tags | strip | jsonify }},"excerpt":{{ post.excerpt | markdownify | strip_html | strip | jsonify }},"text":{{ post.content | strip_html | split: " " | join: " " | jsonify }}}
 {%- endfor -%}
 ]
