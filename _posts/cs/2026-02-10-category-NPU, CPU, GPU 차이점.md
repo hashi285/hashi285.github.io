@@ -6,7 +6,7 @@ excerpt: "순차 작업의 CPU, 병렬 작업의 GPU, 행렬 연산의 NPU가 �
 categories:
   - CS
 tags:
-  - [tag1, tag2]
+  - [하드웨어, cpu, gpu, 병렬 처리]
 
 permalink: /cs/NPU, CPU, GPU 차이점
 

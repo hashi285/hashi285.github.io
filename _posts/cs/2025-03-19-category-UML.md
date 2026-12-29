@@ -6,7 +6,7 @@ excerpt: "소프트웨어를 그림으로 표현하는 UML의 개념과 특징, 
 categories:
   - CS
 tags:
-  - [tag1, tag2]
+  - [객체지향, 소프트웨어 설계]
 
 permalink: /cs/UML
 

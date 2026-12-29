@@ -6,7 +6,7 @@ excerpt: "캐시 히트와 미스, TTL, 캐시 무효화, 장단점, 쿠키와 �
 categories:
   - CS
 tags:
-  - [tag1, tag2]
+  - [캐시, 쿠키, 세션]
 
 permalink: /cs/Caching
 

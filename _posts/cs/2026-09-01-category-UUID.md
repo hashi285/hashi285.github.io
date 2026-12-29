@@ -6,7 +6,7 @@ excerpt: "36자 고유 식별자 UUID의 개념, 버전, 활용처, 장점과 �
 categories:
   - CS
 tags:
-  - [tag1, tag2]
+  - [식별자, 데이터베이스, 분산 시스템, 파이썬]
 
 permalink: /cs/UUID
 

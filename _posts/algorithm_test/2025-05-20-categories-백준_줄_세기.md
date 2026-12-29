@@ -6,7 +6,7 @@ excerpt: "입력이 끝날 때까지(EOF) 줄 수를 세는 자바 풀이와 Nul
 categories:
   - Algorithm
 tags:
-  - [tag1, tag2]
+  - [백준, java, 입출력, eof]
 
 permalink: /Algorithm/4806
 

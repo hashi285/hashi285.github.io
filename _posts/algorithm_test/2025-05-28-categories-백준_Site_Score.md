@@ -6,7 +6,7 @@ excerpt: "네 숫자에 56, 24, 14, 6을 곱해 더하는 Site Score 문제의 �
 categories:
   - Algorithm
 tags:
-  - [tag1, tag2]
+  - [백준, java, 사칙연산]
 
 permalink: /Algorithm/20254
 

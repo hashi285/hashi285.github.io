@@ -6,7 +6,7 @@ excerpt: "세 가지 경사 하강법의 장단점을 비교하고 PyTorch 예�
 categories:
   - Deep_Learning
 tags:
-  - [tag1, tag2]
+  - [경사 하강법, 배치, pytorch]
 
 permalink: /deep_learning/케라스 라이브러리
 

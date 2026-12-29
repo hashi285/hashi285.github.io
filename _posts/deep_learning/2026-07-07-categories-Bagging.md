@@ -6,7 +6,7 @@ excerpt: "과적합을 줄이는 앙상블 기법 배깅의 원리와 대표 모
 categories:
   - Deep_Learning
 tags:
-  - [tag1, tag2]
+  - [머신러닝, 앙상블, 과적합, 랜덤 포레스트]
 
 permalink: /deep_learning/Bagging
 

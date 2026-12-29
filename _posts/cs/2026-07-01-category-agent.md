@@ -6,7 +6,7 @@ excerpt: "LLM, 계획, 기억, 도구로 이루어진 AI 에이전트의 구성�
 categories:
   - CS
 tags:
-  - [tag1, tag2]
+  - [ai 에이전트, llm, mcp]
 
 permalink: /cs/Ai Agent
 

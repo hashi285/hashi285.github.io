@@ -6,7 +6,7 @@ excerpt: "메모리 구조, 접근 속도, 삽입과 삭제, 메모리 사용량
 categories:
   - CS
 tags:
-  - [tag1, tag2]
+  - [자료구조, 배열, 연결 리스트, 시간 복잡도]
 
 permalink: /cs/ArrayList와LinkedList 차이
 

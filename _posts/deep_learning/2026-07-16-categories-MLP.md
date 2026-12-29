@@ -6,7 +6,7 @@ excerpt: "순방향, 완전연결 구조인 MLP의 개념과 DNN, ANN과의 차�
 categories:
   - Deep_Learning
 tags:
-  - [tag1, tag2]
+  - [신경망, cnn]
 
 permalink: /deep_learning/MLP
 

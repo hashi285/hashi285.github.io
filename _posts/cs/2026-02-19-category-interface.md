@@ -6,7 +6,7 @@ excerpt: "자바 인터페이스를 쓰는 이유를 사용 전과 후의 코드
 categories:
   - CS
 tags:
-  - [tag1, tag2]
+  - [java, 객체지향, 다형성]
 
 permalink: /cs/interface
 

@@ -6,7 +6,7 @@ excerpt: "UOS가 무한히 반복될 때 x번째 문자를 구하는 방법과 �
 categories:
   - Algorithm
 tags:
-  - [tag1, tag2]
+  - [백준, java, 문자열]
 
 permalink: /Algorithm/32929
 

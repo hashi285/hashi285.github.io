@@ -6,7 +6,7 @@ excerpt: "입력 문자열을 toUpperCase(Locale.ROOT)로 대문자로 바꾸는
 categories:
   - Algorithm
 tags:
-  - [tag1, tag2]
+  - [백준, java, 문자열]
 
 permalink: /Algorithm/15000
 

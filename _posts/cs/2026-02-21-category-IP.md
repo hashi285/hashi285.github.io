@@ -6,7 +6,7 @@ excerpt: "IP 주소의 구조와 IPv4, IPv6의 차이, 공인 IP와 사설 IP의
 categories:
   - CS
 tags:
-  - [tag1, tag2]
+  - [네트워크, ip 주소]
 
 permalink: /cs/IP
 

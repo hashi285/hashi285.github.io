@@ -6,7 +6,7 @@ excerpt: "CPU를 요리사, RAM을 조리대에 비유해 둘의 관계와 속�
 categories:
   - CS
 tags:
-  - [tag1, tag2]
+  - [하드웨어, 메모리, cpu]
 
 permalink: /cs/RAM 과 CPU 관계
 

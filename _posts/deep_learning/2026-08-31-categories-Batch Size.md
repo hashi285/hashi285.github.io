@@ -6,7 +6,7 @@ excerpt: "배치 사이즈의 뜻과 크기에 따른 장단점, Epoch, Iteratio
 categories:
   - Deep_Learning
 tags:
-  - [tag1, tag2]
+  - [배치, 에포크]
 
 permalink: /deep_learning/Batch Size
 

@@ -6,7 +6,7 @@ excerpt: "과적합의 원인과 조기 종료, 드롭아웃, 데이터 증강, 
 categories:
   - Deep_Learning
 tags:
-  - [tag1, tag2]
+  - [과적합, 드롭아웃, 데이터 증강]
 
 permalink: /deep_learning/Overfitting
 

@@ -6,7 +6,7 @@ excerpt: "허프만 코딩의 한계를 보완하는 산술 코딩의 원리를 
 categories:
   - 확률과 통계
 tags:
-  - [tag1, tag2]
+  - [데이터 압축, 확률]
 
 permalink: /확률과 통계/Arithmetic Coding
 

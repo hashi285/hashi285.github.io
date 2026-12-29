@@ -6,7 +6,7 @@ excerpt: "신경망에 활성화 함수가 필요한 이유와 Sigmoid, Tanh, Re
 categories:
   - Deep_Learning
 tags:
-  - [tag1, tag2]
+  - [신경망, 활성화 함수, 기울기 소실]
 
 permalink: /deep_learning/Activation function
 

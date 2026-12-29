@@ -6,7 +6,7 @@ excerpt: "y = F(x) + x 수식으로 잔차 연결이 기울기 소실을 줄이�
 categories:
   - Deep_Learning
 tags:
-  - [tag1, tag2]
+  - [신경망, 기울기 소실]
 
 permalink: /deep_learning/Residual Connection
 

@@ -6,7 +6,7 @@ excerpt: "섀넌이 제안한 정보 엔트로피의 뜻과 수식, 0일 때와 
 categories:
   - 확률과 통계
 tags:
-  - [tag1, tag2]
+  - [정보이론, 엔트로피, 확률]
 
 permalink: /확률과 통계/Entropy
 

@@ -6,7 +6,7 @@ excerpt: "두 줄로 입력된 두 정수의 합을 BufferedReader와 BufferedWr
 categories:
   - Algorithm
 tags:
-  - [tag1, tag2]
+  - [백준, java, 사칙연산, 입출력]
 
 permalink: /Algorithm/2558
 

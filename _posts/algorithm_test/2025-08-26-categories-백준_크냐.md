@@ -6,7 +6,7 @@ excerpt: "0 0이 나올 때까지 두 수를 비교해 Yes 또는 No를 출력�
 categories:
   - Algorithm
 tags:
-  - [tag1, tag2]
+  - [백준, java, 조건문]
 
 permalink: /Algorithm/4101
 

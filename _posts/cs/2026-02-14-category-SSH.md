@@ -6,7 +6,7 @@ excerpt: "원격 컴퓨터에 안전하게 접속하는 SSH의 개념, 동작 �
 categories:
   - CS
 tags:
-  - [tag1, tag2]
+  - [네트워크, 암호화, 원격 접속]
 
 permalink: /cs/SSH
 

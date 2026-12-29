@@ -6,7 +6,7 @@ excerpt: "두 확률분포의 차이를 재는 KL 발산의 수식을 동전 던
 categories:
   - 확률과 통계
 tags:
-  - [tag1, tag2]
+  - [확률분포, 정보이론]
 
 permalink: /확률과 통계/KL Divergence
 

@@ -6,7 +6,7 @@ excerpt: "은닉층이 여러 개인 DNN의 구조와 학습 과정, ANN과의 �
 categories:
   - Deep_Learning
 tags:
-  - [tag1, tag2]
+  - [신경망, 역전파]
 
 permalink: /deep_learning/DNN
 

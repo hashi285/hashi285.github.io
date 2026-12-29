@@ -6,7 +6,7 @@ excerpt: "NVIDIA의 병렬 컴퓨팅 플랫폼 CUDA의 개념과 하드웨어, �
 categories:
   - CS
 tags:
-  - [tag1, tag2]
+  - [gpu, 병렬 처리, nvidia]
 
 permalink: /cs/CUDA
 

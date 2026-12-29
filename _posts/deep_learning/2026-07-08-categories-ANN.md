@@ -6,7 +6,7 @@ excerpt: "입력층, 은닉층, 출력층 구조와 뉴런 하나의 선형 결�
 categories:
   - Deep_Learning
 tags:
-  - [tag1, tag2]
+  - [신경망, 활성화 함수]
 
 permalink: /deep_learning/ANN
 

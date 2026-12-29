@@ -6,7 +6,7 @@ excerpt: "여러 평가자의 일치도를 재는 Fleiss’ Kappa의 공식과 �
 categories:
   - 확률과 통계
 tags:
-  - [tag1, tag2]
+  - [통계, 평가자 일치도]
 
 permalink: /확률과 통계/Fleiss’ Kappa
 

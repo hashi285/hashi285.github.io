@@ -6,7 +6,7 @@ excerpt: "조건부 확률 공식과 각 항의 의미를 표본 공간의 축�
 categories:
   - 확률과 통계
 tags:
-  - [tag1, tag2]
+  - [확률, 표본 공간]
 
 permalink: /확률과 통계/Conditional Probability
 

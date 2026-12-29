@@ -6,7 +6,7 @@ excerpt: "두 변수의 관계를 나타내는 공분산과 상관계수의 수�
 categories:
   - 확률과 통계
 tags:
-  - [tag1, tag2]
+  - [통계, 공분산, 상관계수]
 
 permalink: /확률과 통계/Covariance, Correlation Coefficient
 

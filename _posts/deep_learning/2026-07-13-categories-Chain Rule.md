@@ -6,7 +6,7 @@ excerpt: "맞물린 톱니바퀴 예시로 연쇄 법칙의 뜻과 수학적 정
 categories:
   - Deep_Learning
 tags:
-  - [tag1, tag2]
+  - [미분, 합성함수]
 
 permalink: /deep_learning/Chain Rule
 

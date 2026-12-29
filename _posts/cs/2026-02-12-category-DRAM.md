@@ -6,7 +6,7 @@ excerpt: "휘발성 메모리 DRAM의 특징, SSD와 HDD보다 빠른 이유, �
 categories:
   - CS
 tags:
-  - [tag1, tag2]
+  - [하드웨어, 메모리]
 
 permalink: /cs/DRAM
 

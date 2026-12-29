@@ -6,7 +6,7 @@ excerpt: "48비트 고유 번호인 MAC 주소의 개념과 IP 주소와 역할�
 categories:
   - CS
 tags:
-  - [tag1, tag2]
+  - [네트워크, mac 주소, ip 주소]
 
 permalink: /cs/MAC 주소
 

@@ -6,7 +6,7 @@ excerpt: "체스 세트를 맞추려면 피스를 몇 개 더하거나 빼야 �
 categories:
   - Algorithm
 tags:
-  - [tag1, tag2]
+  - [백준, java, 사칙연산]
 
 permalink: /Algorithm/3003
 

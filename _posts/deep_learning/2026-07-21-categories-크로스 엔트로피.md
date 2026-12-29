@@ -6,7 +6,7 @@ excerpt: "고양이 사진 분류 예시로 크로스 엔트로피 손실이 학
 categories:
   - Deep_Learning
 tags:
-  - [tag1, tag2]
+  - [손실 함수, 엔트로피]
 
 permalink: /deep_learning/Cross-Entropy
 

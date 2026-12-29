@@ -6,7 +6,7 @@ excerpt: "p-value의 정의와 귀무가설, 대립가설, 0.05 기준으로 결
 categories:
   - 확률과 통계
 tags:
-  - [tag1, tag2]
+  - [통계, 가설 검정]
 
 permalink: /확률과 통계/p-value
 

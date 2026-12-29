@@ -6,7 +6,7 @@ excerpt: "소프트맥스의 수식과 예시, 자연상수 e를 쓰는 이유, 
 categories:
   - Deep_Learning
 tags:
-  - [tag1, tag2]
+  - [활성화 함수, 자연상수, 기울기 소실]
 
 permalink: /deep_learning/Softmax
 

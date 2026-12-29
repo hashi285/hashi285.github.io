@@ -6,7 +6,7 @@ excerpt: "대규모 데이터를 여러 서버에 나누어 처리하는 카산�
 categories:
   - CS
 tags:
-  - [tag1, tag2]
+  - [데이터베이스, nosql, 분산 시스템]
 
 permalink: /cs/Cassandra
 

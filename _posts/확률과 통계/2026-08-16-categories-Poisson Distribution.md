@@ -6,7 +6,7 @@ excerpt: "드물게 일어나는 사건의 횟수를 예측하는 푸아송 분�
 categories:
   - 확률과 통계
 tags:
-  - [tag1, tag2]
+  - [확률분포, 확률]
 
 permalink: /확률과 통계/Poisson Distribution
 

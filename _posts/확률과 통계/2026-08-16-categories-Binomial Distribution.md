@@ -6,7 +6,7 @@ excerpt: "성공과 실패만 있는 시행을 반복할 때 쓰는 이항분포
 categories:
   - 확률과 통계
 tags:
-  - [tag1, tag2]
+  - [확률분포, 확률]
 
 permalink: /확률과 통계/Binomial Distribution
 

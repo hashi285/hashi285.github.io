@@ -6,7 +6,7 @@ excerpt: "실수를 정해진 단계 값으로 바꾸는 양자화의 원리와 
 categories:
   - Deep_Learning
 tags:
-  - [tag1, tag2]
+  - [양자화, 모델 경량화, 추론]
 
 permalink: /deep_learning/Quantization
 

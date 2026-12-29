@@ -6,7 +6,7 @@ excerpt: "세 개념의 차이와 지도, 비지도, 강화, 준지도, 자기�
 categories:
   - Deep_Learning
 tags:
-  - [tag1, tag2]
+  - [머신러닝, 지도학습, 비지도학습, 강화학습]
 
 permalink: /deep_learning/인공지능과 머신러닝
 

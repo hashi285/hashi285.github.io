@@ -6,7 +6,7 @@ excerpt: "어디서나 같은 환경으로 앱을 실행하는 도커의 개념�
 categories:
   - CS
 tags:
-  - [tag1, tag2]
+  - [컨테이너, 개발 환경]
 
 permalink: /cs/Docker
 

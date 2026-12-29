@@ -6,7 +6,7 @@ excerpt: "OSI 7계층의 개념과 1계층(물리), 2계층(데이터 링크)의
 categories:
   - CS
 tags:
-  - [tag1, tag2]
+  - [네트워크, osi 7계층, mac 주소]
 
 permalink: /cs/osi 7계층(물리, 데이터 링크)
 

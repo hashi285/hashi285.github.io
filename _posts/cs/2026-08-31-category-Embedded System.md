@@ -6,7 +6,7 @@ excerpt: "가전, 자동차, 의료 기기에 쓰이는 임베디드 시스템�
 categories:
   - CS
 tags:
-  - [tag1, tag2]
+  - [하드웨어, 임베디드]
 
 permalink: /cs/Embedded System
 

@@ -6,7 +6,7 @@ excerpt: "테스트 케이스마다 두 정수의 합을 출력하는 문제를 
 categories:
   - Algorithm
 tags:
-  - [tag1, tag2]
+  - [백준, java, 사칙연산, 입출력]
 
 permalink: /Algorithm/7891
 

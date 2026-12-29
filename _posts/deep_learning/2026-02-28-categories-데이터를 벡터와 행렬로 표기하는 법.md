@@ -6,7 +6,7 @@ excerpt: "딥러닝 데이터를 벡터, 행렬, 텐서로 나타내는 방법�
 categories:
   - Deep_Learning
 tags:
-  - [tag1, tag2]
+  - [선형대수, 벡터, 행렬, 텐서]
 
 permalink: /deep_learning/데이터를 벡터와 행렬로 표기하는 법
 

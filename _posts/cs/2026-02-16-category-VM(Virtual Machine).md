@@ -6,7 +6,7 @@ excerpt: "호스트, 게스트, 하이퍼바이저로 이루어진 가상머신�
 categories:
   - CS
 tags:
-  - [tag1, tag2]
+  - [가상화, 하이퍼바이저, 운영체제]
 
 permalink: /cs/VM(Virtual Machine)
 

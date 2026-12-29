@@ -6,7 +6,7 @@ excerpt: "글자가 깨지는 문제를 해결한 유니코드의 개념과 코�
 categories:
   - CS
 tags:
-  - [tag1, tag2]
+  - [문자 인코딩, utf-8, 데이터 표현]
 
 permalink: /cs/Unicode
 
