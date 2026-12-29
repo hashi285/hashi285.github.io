@@ -1,0 +1,37 @@
+{%- comment -%} 검색엔진용 글 정보(BlogPosting)와 위치(홈 > 카테고리 > 글). 글에서만 seo.html 이 불러온다 {%- endcomment -%}
+{%- assign data_title = page.title | markdownify | strip_html | strip | replace: "&amp;", "&" | replace: "&#39;", "'" | replace: "&quot;", '"' -%}
+{%- assign data_text = page.excerpt | default: site.description | markdownify | strip_html | strip | replace: "&amp;", "&" | replace: "&#39;", "'" | replace: "&quot;", '"' -%}
+{%- assign data_category = page.categories | first -%}
+{%- assign data_category_page = site.pages | where: "taxonomy", data_category | first -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": {{ data_title | jsonify }},
+        "description": {{ data_text | jsonify }},
+        "url": {{ include.url | jsonify }},
+        "mainEntityOfPage": {{ include.url | jsonify }},
+        "image": {{ include.image | jsonify }},
+        "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+        "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+        "keywords": {{ page.tags | join: ", " | jsonify }},
+        "inLanguage": "ko",
+        "author": { "@type": "Person", "name": {{ site.name | jsonify }}, "url": {{ '/' | absolute_url | jsonify }} }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "홈", "item": {{ '/' | absolute_url | jsonify }} },
+          {%- if data_category_page %}
+          { "@type": "ListItem", "position": 2, "name": {{ data_category_page.title | jsonify }}, "item": {{ data_category_page.url | absolute_url | jsonify }} },
+          { "@type": "ListItem", "position": 3, "name": {{ data_title | jsonify }} }
+          {%- else %}
+          { "@type": "ListItem", "position": 2, "name": {{ data_title | jsonify }} }
+          {%- endif %}
+        ]
+      }
+    ]
+  }
+</script>

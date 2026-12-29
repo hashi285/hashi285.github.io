@@ -153,6 +153,8 @@
   }
 </script>
 
+{% if page.date and page.id %}{% include article-data.html url=canonical_url image=page_teaser_image %}{% endif %}
+
 {% if site.google_site_verification %}
   <meta name="google-site-verification" content="{{ site.google_site_verification }}" />
 {% endif %}
