@@ -3,9 +3,11 @@ name: Update visitor stats
 # 구글 애널리틱스 통계를 가져와 analytics-data 브랜치의 analytics.json 으로 저장한다.
 # 필요한 Secret: GA_PROPERTY_ID (숫자로 된 속성 ID). 구글 로그인은 키 없이 Workload Identity Federation 을 쓴다.
 on:
-  # 예약 실행은 GitHub 사정에 따라 늦어지거나 빠질 수 있어 한 시간마다 시도한다.
+  # 예약 실행은 GitHub 사정에 따라 늦어지거나 빠질 수 있어 한 시간마다 시도하고, main 에 푸시할 때도 갱신한다.
   schedule:
     - cron: "17 * * * *"
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
