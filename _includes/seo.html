@@ -35,7 +35,19 @@
 {%- assign page_large_image = page.header.og_image | default: page.header.overlay_image | default: page.header.image | absolute_url -%}
 {%- assign page_large_image = page_large_image | escape -%}
 
-{%- assign page_teaser_image = page.header.teaser | default: site.og_image | absolute_url -%}
+{%- comment -%} 공유 그림: header.teaser, image, 본문 첫 그림, 사이트 기본 그림 순서 {%- endcomment -%}
+{%- assign page_share_image = page.header.teaser | default: page.image -%}
+{%- if page.date and page.content contains "<img" -%}
+  {%- unless page_share_image -%}
+    {%- assign share_parts = page.content | split: "<img" -%}
+    {%- assign share_tag = share_parts[1] | split: ">" | first -%}
+    {%- if share_tag contains 'src="' -%}
+      {%- assign share_parts = share_tag | split: 'src="' -%}
+      {%- assign page_share_image = share_parts[1] | split: '"' | first -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endif -%}
+{%- assign page_teaser_image = page_share_image | default: site.og_image | absolute_url -%}
 {%- assign page_teaser_image = page_teaser_image | escape -%}
 
 {%- assign site_og_image = site.og_image | absolute_url -%}
@@ -72,6 +84,10 @@
 {% elsif page_teaser_image %}
   <meta property="og:image" content="{{ page_teaser_image }}">
 {% endif %}
+
+{% unless site.twitter.username %}
+  <meta name="twitter:card" content="summary_large_image">
+{% endunless %}
 
 {% if site.twitter.username %}
   <meta name="twitter:site" content="@{{ site.twitter.username | replace: "@", "" }}">

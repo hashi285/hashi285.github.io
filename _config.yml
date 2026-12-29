@@ -80,7 +80,7 @@ facebook:
   username:
   app_id:
   publisher:
-og_image: # Open Graph/Twitter default site image
+og_image: /assets/images/og-default.png # 공유할 때 보이는 기본 그림 (글에 그림이 있으면 첫 그림을 쓴다)
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
