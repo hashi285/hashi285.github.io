@@ -39,6 +39,7 @@ layout: default
 
       {% include series-box.html %}
 
+      {% if page.post_style %}<link rel="stylesheet" href="{{ page.post_style | relative_url }}">{% endif %}
       <section class="page__content" itemprop="text">
         {% if page.toc %}
           <aside class="sidebar__right {% if page.toc_sticky %}sticky{% endif %}">
@@ -96,6 +97,7 @@ layout: default
 </div>
 
 <script src="{{ '/assets/js/post-tools.js' | relative_url }}" defer></script>
+{% if page.post_script %}<script src="{{ page.post_script | relative_url }}" defer></script>{% endif %}
 {% if page.python_run %}<script src="{{ '/assets/js/python-run.js' | relative_url }}" defer></script>{% endif %}
 <script src="{{ '/assets/js/post-actions.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/link-preview.js' | relative_url }}" defer></script>
@@ -144,7 +146,7 @@ layout: default
           acceptNode: function(node) {
             var parent = node.parentNode;
             while (parent && parent !== contentContainer) {
-              if (ignoreTags[parent.tagName]) return NodeFilter.FILTER_REJECT;
+              if (ignoreTags[parent.tagName] || parent.classList.contains('post-figure')) return NodeFilter.FILTER_REJECT;
               parent = parent.parentNode;
             }
             regex.lastIndex = 0;

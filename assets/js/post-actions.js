@@ -114,7 +114,7 @@
   function collectParts() {
     var parts = [];
     Array.prototype.forEach.call(content.querySelectorAll('h1, h2, h3, h4, h5, h6, p, li'), function(element) {
-      if (element.closest('pre, table, .toc, .MathJax, mjx-container')) return;
+      if (element.closest('pre, table, .toc, .post-figure, .MathJax, mjx-container')) return;
       var copy = element.cloneNode(true);
       Array.prototype.forEach.call(copy.querySelectorAll('ul, ol, p, pre, table, script, .header-link, mjx-container'), function(child) { child.remove(); });
       var text = copy.textContent.replace(formula, readFormula).replace(/\s+/g, ' ').trim();
