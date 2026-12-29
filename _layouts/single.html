@@ -32,6 +32,7 @@ layout: default
               {% for category_name in page.categories %}{% include category-chip.html category=category_name %}{% endfor %}
             </div>
             <p class="post-byline"><strong>{{ site.name }}</strong><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time> · {% assign read_minutes = content | strip_html | number_of_words | divided_by: 200 | floor | plus: 1 %}약 {{ read_minutes }}분</p>
+            <div class="post-actions" hidden></div>
           {% endif %}
         </header>
       {% endunless %}
@@ -74,6 +75,7 @@ layout: default
 </div>
 
 <script src="{{ '/assets/js/post-tools.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/post-actions.js' | relative_url }}" defer></script>
 <script>
   document.addEventListener("DOMContentLoaded", function() {
     var posts = [

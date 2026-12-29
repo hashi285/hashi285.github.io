@@ -68,6 +68,11 @@
     '복사됨': ['Copied', 'コピーしました'],
     '복사 실패': ['Copy failed', 'コピー失敗'],
     '맨 위로': ['Back to top', 'トップへ'],
+    '링크 복사': ['Copy link', 'リンクをコピー'],
+    '공유': ['Share', '共有'],
+    '링크를 복사했어요.': ['Link copied.', 'リンクをコピーしました。'],
+    '링크를 복사하지 못했어요.': ['Could not copy the link.', 'リンクをコピーできませんでした。'],
+    '이 위치의 링크 복사': ['Copy link to this section', 'この位置のリンクをコピー'],
     // 방문 통계
     '방문자 통계': ['Visitor stats', '訪問者統計'],
     '통계를 불러오는 중이에요.': ['Loading stats…', '統計を読み込んでいます。'],
@@ -103,7 +108,7 @@
 
   // 원문으로 두는 곳과, 그 안에서도 바꾸는 곳
   var original = 'script, style, .page__content, .archive__item-title, .archive__item-excerpt, #popular-posts li, .tag-index .chip, .page__taxonomy-item[href*="/tags/"], .lang-menu button';
-  var interfaceInside = '[data-ui], #visitor-stats, .toc .nav__title, .code-copy';
+  var interfaceInside = '[data-ui], #visitor-stats, .toc .nav__title, .code-copy, .header-link';
   var attributes = ['aria-label', 'placeholder', 'title'];
 
   var root = document.documentElement;
