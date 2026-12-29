@@ -254,6 +254,19 @@ html[data-theme="dark"] {
     }
   }
 
+  .tag-index .chip:hover {
+    color: $dark-blue;
+  }
+
+  .tag-index .chip[aria-current="true"] {
+    color: #fff;
+    background-color: #2272eb;
+  }
+
+  .tag-index summary {
+    color: $dark-muted;
+  }
+
   .popular-posts a,
   .popular-posts a:visited {
     color: $dark-title;

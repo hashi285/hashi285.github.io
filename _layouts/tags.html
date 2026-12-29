@@ -5,39 +5,88 @@ layout: archive
 {{ content }}
 
 {% assign tags_max = 0 %}
+{% assign tags_single = 0 %}
 {% for tag in site.tags %}
-  {% if tag[1].size > tags_max %}
-    {% assign tags_max = tag[1].size %}
-  {% endif %}
+  {% if tag[1].size > tags_max %}{% assign tags_max = tag[1].size %}{% endif %}
+  {% if tag[1].size == 1 %}{% assign tags_single = tags_single | plus: 1 %}{% endif %}
 {% endfor %}
 
-<ul class="taxonomy__index">
-  {% for i in (1..tags_max) reversed %}
-    {% for tag in site.tags %}
-      {% if tag[1].size == i %}
-        <li>
-          <a href="#{{ tag[0] | slugify }}">
-            <strong>{{ tag[0] }}</strong> <span class="taxonomy__count">{{ i }}</span>
-          </a>
-        </li>
-      {% endif %}
+<nav class="tag-index" id="tag-index" aria-label="태그 목록">
+  <div class="chip-row">
+    {% if tags_max > 1 %}
+    {% for i in (2..tags_max) reversed %}
+      {% for tag in site.tags %}
+        {% if tag[1].size == i %}<a class="chip" href="#{{ tag[0] | slugify }}">{{ tag[0] }} <span class="tag-index__count">{{ i }}</span></a>{% endif %}
+      {% endfor %}
     {% endfor %}
-  {% endfor %}
-</ul>
-
-{% assign entries_layout = page.entries_layout | default: 'list' %}
-{% for i in (1..tags_max) reversed %}
-  {% for tag in site.tags %}
-    {% if tag[1].size == i %}
-      <section id="{{ tag[0] | slugify | downcase }}" class="taxonomy__section">
-        <h2 class="archive__subtitle">{{ tag[0] }}</h2>
-        <div class="entries-{{ entries_layout }}">
-          {% for post in tag.last %}
-            {% include archive-single.html type=entries_layout %}
-          {% endfor %}
-        </div>
-        <a href="#page-title" class="back-to-top">{{ site.data.ui-text[site.locale].back_to_top | default: 'Back to Top' }} &uarr;</a>
-      </section>
     {% endif %}
+  </div>
+  {% if tags_single > 0 %}
+  <details>
+    <summary>글이 하나인 태그 {{ tags_single }}개</summary>
+    <div class="chip-row">
+      {% for tag in site.tags %}
+        {% if tag[1].size == 1 %}<a class="chip" href="#{{ tag[0] | slugify }}">{{ tag[0] }}</a>{% endif %}
+      {% endfor %}
+    </div>
+  </details>
+  {% endif %}
+</nav>
+
+<h2 class="section-title tag-result" id="tag-result" tabindex="-1">전체 글</h2>
+
+<div class="entries-list" id="tag-posts">
+  {% for post in site.posts %}
+    {% unless post.hidden or post.tags.size == 0 %}
+    <div data-tags="{% for post_tag in post.tags %}|{{ post_tag | slugify }}{% endfor %}|">{% include archive-single.html %}</div>
+    {% endunless %}
   {% endfor %}
-{% endfor %}
+</div>
+
+<script>
+  /* 주소의 #태그 에 맞는 글만 보여 준다. 태그를 고르지 않으면 목록 대신 안내를 보여 준다. */
+  (function() {
+    var chips = Array.prototype.slice.call(document.querySelectorAll("#tag-index .chip"));
+    var posts = Array.prototype.slice.call(document.getElementById("tag-posts").children);
+    var heading = document.getElementById("tag-result");
+    var details = document.querySelector("#tag-index details");
+
+    function decode(hash) {
+      try { hash = decodeURIComponent(hash); } catch (e) {}
+      return hash.replace(/^#/, "").normalize("NFC");
+    }
+
+    function show() {
+      var slug = decode(window.location.hash);
+      var selected = null;
+      chips.forEach(function(chip) {
+        var match = slug !== "" && decode(chip.getAttribute("href")) === slug;
+        if (match) {
+          selected = chip;
+          chip.setAttribute("aria-current", "true");
+        } else {
+          chip.removeAttribute("aria-current");
+        }
+      });
+
+      var count = 0;
+      posts.forEach(function(post) {
+        var match = selected !== null && post.getAttribute("data-tags").normalize("NFC").indexOf("|" + slug + "|") !== -1;
+        post.style.display = match ? "" : "none";
+        if (match) count++;
+      });
+
+      if (!selected) {
+        heading.textContent = slug ? "없는 태그예요. 위에서 다시 골라 주세요." : "태그를 고르면 글이 나와요.";
+        return;
+      }
+      if (details && details.contains(selected)) details.open = true;
+      heading.textContent = "#" + selected.firstChild.nodeValue.trim() + " 글 " + count + "개";
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView();
+    }
+
+    window.addEventListener("hashchange", show);
+    show();
+  })();
+</script>
