@@ -1,15 +1,15 @@
 # main links
 main:
-  - title: "Home"
+  - title: "홈"
     url: https://hashi285.github.io/
 
-  - title: "About"
+  - title: "소개"
     url: /about/
 
-  - title: "Tags"
+  - title: "태그"
     url: /tags/
 
-  - title: "Stats"
+  - title: "방문 통계"
     url: /stats/
 
   - title: "GitHub"
