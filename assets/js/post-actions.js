@@ -194,4 +194,46 @@
       });
     });
   });
+
+  // 이어 읽기: 읽던 위치를 이 브라우저에 적어 두고, 다시 왔을 때 그 자리로 가는 버튼을 잠깐 보여 준다
+  function readRatio() {
+    var box = content.getBoundingClientRect();
+    return box.height ? Math.max(0, -box.top / box.height) : 0;
+  }
+  function remember() {
+    var ratio = readRatio();
+    var list = without(readList('readPositions'));
+    // 거의 안 읽었거나 거의 다 읽은 글은 적지 않는다
+    var end = content.getBoundingClientRect().bottom < window.innerHeight * 1.2;
+    if (ratio > 0.1 && !end) list.unshift({ url: post.url, ratio: Math.round(ratio * 1000) / 1000 });
+    writeList('readPositions', list.slice(0, 30));
+  }
+
+  var last = readList('readPositions').filter(function(item) { return item && item.url === post.url; })[0];
+  var entry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  // 새로고침과 뒤로가기는 브라우저가 위치를 되살리고, # 주소는 갈 곳이 정해져 있다
+  if (last && last.ratio > 0.1 && last.ratio < 1 && !location.hash && (!entry || entry.type === 'navigate')) {
+    var resume = document.createElement('button');
+    resume.type = 'button';
+    resume.className = 'resume-reading';
+    resume.innerHTML = '<i class="fas fa-book-open" aria-hidden="true"></i><span>이어서 읽기</span>';
+    resume.addEventListener('click', function() {
+      var box = content.getBoundingClientRect();
+      window.scrollTo({ top: window.pageYOffset + box.top + box.height * last.ratio });
+      resume.remove();
+    });
+    document.body.appendChild(resume);
+    // 다른 곳을 읽기 시작하면 치운다
+    window.addEventListener('scroll', function tidy() {
+      if (readRatio() < 0.1) return;
+      resume.remove();
+      window.removeEventListener('scroll', tidy);
+    }, { passive: true });
+  }
+
+  var rememberTimer;
+  window.addEventListener('scroll', function() {
+    clearTimeout(rememberTimer);
+    rememberTimer = setTimeout(remember, 400);
+  }, { passive: true });
 })();

@@ -99,6 +99,7 @@
     '글자 크기: 보통': ['Text size: normal', '文字サイズ: 標準'],
     '글자 크기: 크게': ['Text size: large', '文字サイズ: 大'],
     '글자 크기: 아주 크게': ['Text size: extra large', '文字サイズ: 特大'],
+    '이어서 읽기': ['Continue reading', '続きを読む'],
     '링크 복사': ['Copy link', 'リンクをコピー'],
     '공유': ['Share', '共有'],
     '링크를 복사했어요.': ['Link copied.', 'リンクをコピーしました。'],
