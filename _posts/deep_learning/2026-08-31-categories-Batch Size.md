@@ -23,7 +23,7 @@ last_modified_at: 2026-08-31
 
 !batch size_1.webp
 <div style="width: 100%;">
-  <img 
+  <img loading="lazy" width="850" height="278" 
     src="/assets/images/posts_img/deeplearning/batch size_1.webp" 
     style="width: 100%; height: auto; display: block;"
   >

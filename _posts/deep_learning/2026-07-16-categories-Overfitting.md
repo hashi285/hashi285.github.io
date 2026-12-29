@@ -22,7 +22,7 @@ last_modified_at: 2026-07-16
 Overfitting(과적합)은 모델이 훈련용 데이터에 너무 과하게 최적화되어 암기해 버린(훈련 데이터 안에 있는 예외적인 데이터까지 다 학습해버린)상태를 말한다.
 
 <div style="width: 100%;">
-  <img 
+  <img loading="lazy" width="2048" height="891" 
     src="/assets/images/posts_img/deeplearning/오버피팅.jpg" 
     style="width: 100%; height: auto; display: block;"
   >
@@ -66,7 +66,7 @@ Overfitting(과적합)은 모델이 훈련용 데이터에 너무 과하게 최�
 ### Early Stopping: 학습을 너무 오래 반복을 할 때 사용
 
 <div style="width: 100%;">
-  <img 
+  <img loading="lazy" width="404" height="247" 
     src="/assets/images/posts_img/deeplearning/오버피팅1.png" 
     style="width: 100%; height: auto; display: block;"
   >
@@ -81,7 +81,7 @@ Overfitting(과적합)은 모델이 훈련용 데이터에 너무 과하게 최�
 학습을 진행할 때 신경망의 노드들을 무작위로 꺼버린다. 이렇게 하면 모델이 특정한 노드에만 의존해서 정답을 맞히지 못하도록 할 수 있다. 살아남은 다른 노드들을 골고루 활용하여 전반적인 특징을 파악하게 되므로, 하나의 거대한 네트워크가 여러 개의 작은 네트워크로 쪼개져 학습하는 앙상블(Ensemble) 효과를 낸다.
 
 <div style="width: 100%;">
-  <img 
+  <img loading="lazy" width="2048" height="769" 
     src="/assets/images/posts_img/deeplearning/오버피팅2.jpg" 
     style="width: 100%; height: auto; display: block;"
   >

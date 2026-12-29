@@ -30,7 +30,7 @@ last_modified_at: 2026-07-29
 
 
 <div style="width: 100%;">
-  <img 
+  <img loading="lazy" width="2000" height="1321" 
     src="/assets/images/posts_img/확률과 통계/산술 코딩.jpg" 
     style="width: 100%; height: auto; display: block;"
   >
@@ -133,7 +133,7 @@ $$
 
 
 <div style="width: 100%;">
-  <img 
+  <img loading="lazy" width="4000" height="1746" 
     src="/assets/images/posts_img/확률과 통계/산술코딩.png" 
     style="width: 100%; height: auto; display: block;"
   >

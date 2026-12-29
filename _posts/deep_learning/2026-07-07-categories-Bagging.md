@@ -66,7 +66,7 @@ Random Forest는 일반적인 Bagging에 Feature의 무작위성이라는조건�
 
 
 <div style="width: 100%;">
-  <img 
+  <img loading="lazy" width="703" height="384" 
     src="/assets/images/posts_img/deeplearning/randomforest.png" 
     style="width: 100%; height: auto; display: block;"
   >

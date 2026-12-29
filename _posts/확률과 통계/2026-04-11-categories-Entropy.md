@@ -19,7 +19,7 @@ last_modified_at: 2026-04-11
 
 
 <div style="width: 100%;">
-  <img 
+  <img loading="lazy" width="4000" height="1929" 
     src="/assets/images/posts_img/확률과 통계/Entropy.jpg" 
     style="width: 100%; height: auto; display: block;"
   >

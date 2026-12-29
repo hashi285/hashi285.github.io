@@ -40,7 +40,7 @@ DNN은 입력층과 출력층 사이에 다수의 은닉층이 포함된 인공�
 >## DNN의 핵심 구조와 연산
 
 <div style="width: 100%;">
-  <img 
+  <img loading="lazy" width="2000" height="1440" 
     src="/assets/images/posts_img/deeplearning/DNN.png" 
     style="width: 100%; height: auto; display: block;"
   >

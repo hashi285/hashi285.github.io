@@ -58,7 +58,7 @@ last_modified_at: 2026-09-16
 
 예시:
 <div style="width: 100%;">
-  <img 
+  <img loading="lazy" width="1585" height="966" 
     src="/assets/images/posts_img/cs/학생 인터넷 UML 클래스 다이어그램.jpg" 
     style="width: 100%; height: auto; display: block;"
   >

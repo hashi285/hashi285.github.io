@@ -29,7 +29,7 @@ Cassandra는 대규모의 데이터를 빠르게 처리하기 위해 설계된 �
 - 여러 대의 서버가 원형으로 연결되어 함께 일하는 구조이다.
 
 <div style="width: 100%;">
-  <img 
+  <img loading="lazy" width="451" height="221" 
     src="/assets/images/posts_img/cs/cassandra.png" 
     style="width: 100%; height: auto; display: block;"
   >

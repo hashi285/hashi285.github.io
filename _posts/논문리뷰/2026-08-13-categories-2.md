@@ -47,7 +47,7 @@ Link: https://arxiv.org/abs/2501.15177
 이 이미지는 2022년부터 2026년까지 오디오-언어 모델(Audio-Language Models, ALMs) 분야의 주요 기술적 이정표를 시각화한 타임라인이다.
 
 <div style="width: 100%;">
-  <img 
+  <img loading="lazy" width="1150" height="467" 
     src="/assets/images/posts_img/논문리뷰/2_1.png" 
     style="width: 100%; height: auto; display: block;"
   >
@@ -67,7 +67,7 @@ Link: https://arxiv.org/abs/2501.15177
 
 
 <div style="width: 100%;">
-  <img 
+  <img loading="lazy" width="760" height="555" 
     src="/assets/images/posts_img/논문리뷰/2_2.png" 
     style="width: 100%; height: auto; display: block;"
   >
@@ -99,7 +99,7 @@ Link: https://arxiv.org/abs/2501.15177
  Encoder와 LLM/Decoder를 어떤 식으로 조립하여 전체 시스템(alm)을 구성할 것인지를 보여주는 그림
 
 <div style="width: 100%;">
-  <img 
+  <img loading="lazy" width="1079" height="243" 
     src="/assets/images/posts_img/논문리뷰/2_4.png" 
     style="width: 100%; height: auto; display: block;"
   >
@@ -129,7 +129,7 @@ Link: https://arxiv.org/abs/2501.15177
 **Audio-Language Models(ALMs)**의 학습 단계별 주요 목적과 데이터 흐름을 보여주는 다이어그램이다.     크게 사전 학습(Pre-training)과 전이 학습(Transfer)의 두 단계로 나뉜다.
 
 <div style="width: 100%;">
-  <img 
+  <img loading="lazy" width="1132" height="494" 
     src="/assets/images/posts_img/논문리뷰/2_3.png" 
     style="width: 100%; height: auto; display: block;"
   >
@@ -172,7 +172,7 @@ Link: https://arxiv.org/abs/2501.15177
 복잡하게 섞인 소리 중에서 사용자가 "자연어 지시(Text Query)"를 통해 원하는 소리만 골라내는 기술이다.
 
 <div style="width: 100%;">
-  <img 
+  <img loading="lazy" width="725" height="259" 
     src="/assets/images/posts_img/논문리뷰/2_5.png" 
     style="width: 100%; height: auto; display: block;"
   >

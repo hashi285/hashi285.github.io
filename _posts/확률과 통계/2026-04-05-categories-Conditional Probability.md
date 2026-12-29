@@ -53,7 +53,7 @@ $P(B \mid A) = \frac{P(A \cap B)}{P(A)}$
 
 
 <div style="width: 100%;">
-  <img 
+  <img loading="lazy" width="2000" height="1384" 
     src="/assets/images/posts_img/확률과 통계/조건부확률.jpg" 
     style="width: 100%; height: auto; display: block;"
   >

@@ -64,7 +64,7 @@ Link: https://arxiv.org/abs/2601.23255
 ### 텍스트 기반 공격의 한계
 
 <div style="width: 100%;">
-  <img 
+  <img loading="lazy" width="951" height="503" 
     src="/assets/images/posts_img/논문리뷰/1_1.png" 
     style="width: 100%; height: auto; display: block;"
   >
@@ -85,7 +85,7 @@ Link: https://arxiv.org/abs/2601.23255
 ### 음성 기반 탈옥 성능 비교
 
 <div style="width: 100%;">
-  <img 
+  <img loading="lazy" width="734" height="314" 
     src="/assets/images/posts_img/논문리뷰/1_2.png" 
     style="width: 100%; height: auto; display: block;"
   >
@@ -99,7 +99,7 @@ Link: https://arxiv.org/abs/2601.23255
 ### 음성 전달 스타일에 따른 공격 성공률 분석
 
 <div style="width: 100%;">
-  <img 
+  <img loading="lazy" width="1290" height="405" 
     src="/assets/images/posts_img/논문리뷰/1_3.png" 
     style="width: 100%; height: auto; display: block;"
   >

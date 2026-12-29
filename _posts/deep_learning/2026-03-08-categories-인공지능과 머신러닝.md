@@ -86,7 +86,7 @@ last_modified_at: 2026-07-09
 | **자기지도 학습** | 데이터 (No Label) | 본질적 표현(Representation) 학습 | 데이터 스스로 정답을 만들어 사전 학습 | 대조 학습(Contrastive Learning) |
 
 <div style="display: flex; justify-content: center; gap: 10px;">
-  <img src="/assets/images/posts_img/deeplearning/KakaoTalk_20260309_000644449.png" style="width: 32%;">
-  <img src="/assets/images/posts_img/deeplearning/KakaoTalk_20260309_000644449_01.png" style="width: 32%;">
-  <img src="/assets/images/posts_img/deeplearning/KakaoTalk_20260309_000644449_02.png" style="width: 32%;">
+  <img loading="lazy" width="2000" height="2667" src="/assets/images/posts_img/deeplearning/KakaoTalk_20260309_000644449.png" style="width: 32%;">
+  <img loading="lazy" width="2000" height="2667" src="/assets/images/posts_img/deeplearning/KakaoTalk_20260309_000644449_01.png" style="width: 32%;">
+  <img loading="lazy" width="2000" height="2667" src="/assets/images/posts_img/deeplearning/KakaoTalk_20260309_000644449_02.png" style="width: 32%;">
 </div>
