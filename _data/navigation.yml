@@ -3,9 +3,6 @@ main:
   - title: "홈"
     url: https://hashi285.github.io/
 
-  - title: "소개"
-    url: /about/
-
   - title: "태그"
     url: /tags/
 
