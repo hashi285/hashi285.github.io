@@ -62,7 +62,7 @@ for epoch in range(num_epochs):
 
 ### (3) 미니 배치 경사 하강법 (Mini-Batch Gradient Descent)
 
-- *데이터를 일정 크기의 배치(batch)**로 나누어 학습
+- **데이터를 일정 크기의 배치(batch)**로 나누어 학습
 - 일반적으로 가장 **실용적이고 널리 사용됨**
 - 장점:
     - 계산 효율성과 메모리 균형
