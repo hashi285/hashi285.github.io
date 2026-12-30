@@ -403,22 +403,6 @@
   }
 }
 
-/* Move saved records to another device */
-
-.record-move__buttons {
-  display: flex;
-  flex-wrap: wrap;
-  margin: 0;
-
-  input[hidden] {
-    display: none;
-  }
-
-  button {
-    margin: 0 8px 8px 0;
-  }
-}
-
 /* Finished posts per category */
 
 .read-progress {

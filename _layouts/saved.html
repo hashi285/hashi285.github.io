@@ -40,15 +40,4 @@ layout: archive
   <button type="button" class="post-more" id="read-clear">읽은 기록 지우기</button>
 </section>
 
-<section class="record-move" id="record-move">
-  <h2 class="section-title">기록 옮기기</h2>
-  <p class="saved-note">저장한 글, 메모, 읽은 기록을 파일로 받아 다른 기기에서 불러올 수 있어요.</p>
-  <p class="record-move__buttons">
-    <button type="button" class="random-post" id="record-export"><i class="fas fa-download" aria-hidden="true"></i> <span>파일로 내보내기</span></button>
-    <button type="button" class="random-post" id="record-import"><i class="fas fa-upload" aria-hidden="true"></i> <span>파일 불러오기</span></button>
-    <input type="file" accept="application/json,.json" hidden aria-label="파일 불러오기">
-  </p>
-  <p class="saved-note" id="record-status" role="status"></p>
-</section>
-
 <script src="{{ '/assets/js/saved-posts.js' | relative_url }}" defer></script>
