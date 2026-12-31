@@ -19,9 +19,8 @@ last_modified_at: 2026-08-31
 
 ## 개념
 
-인공신경망 모델이 가중치를 한 번 업데이트할 때 사용하는 데이터의 개수를 의미한다. 전체 데이이터를 한 번에 모두 처리하면 컴퓨터 메모리가 부족해지거나 연산이 매우 비효율이다. 따라서 전체 데이터를 여러 개의 작은 그룹으로 쪼개서 학습하는데, 이 작은 그룹 하나의 크기가 바로 Batch Size이다. 
+인공신경망 모델이 가중치를 한 번 업데이트할 때 사용하는 데이터의 개수를 의미한다. 전체 데이터를 한 번에 모두 처리하면 컴퓨터 메모리가 부족해지거나 연산이 매우 비효율이다. 따라서 전체 데이터를 여러 개의 작은 그룹으로 쪼개서 학습하는데, 이 작은 그룹 하나의 크기가 바로 Batch Size이다. 
 
-!batch size_1.webp
 <div style="width: 100%;">
   <img alt="학습 데이터를 배치로 나눈 Batch Size, Iteration, Epoch의 관계" loading="lazy" width="850" height="278" 
     src="/assets/images/posts_img/deeplearning/batch size_1.webp" 

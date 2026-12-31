@@ -43,7 +43,7 @@ $$
 z=\sum_{i=1}^{n}w_ix_i+b
 $$
 
-### 2. 활성화 함수(Activation Funtion)
+### 2. 활성화 함수(Activation Function)
 
 선형 결합으로 나온 결과값z를 그대로 다음 뉴런으로 넘기지 않고, 특정 함수(f)를 통과시켜 값을 변환한다. 대표적인 활성화함수(f)로는 ReLU, Sigmoid 등이 있다.
 

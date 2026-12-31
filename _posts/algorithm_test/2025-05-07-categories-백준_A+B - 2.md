@@ -45,7 +45,7 @@ last_modified_at: 2025-08-25
 
 ---
 ## 풀이
-BufferedReader과 BufferedWriter를 사용하여 풀었다. 
+BufferedReader와 BufferedWriter를 사용하여 풀었다. 
 
 두 수를 입력을 받고, 이의 합을 출력하는 문제이다. 
 
@@ -57,7 +57,7 @@ public class Main {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
 
-        int A = Integer.parseInt(br.readLine()); // 첫 번쨰 숫자 입력
+        int A = Integer.parseInt(br.readLine()); // 첫 번째 숫자 입력
         int B = Integer.parseInt(br.readLine()); // 두 번째 숫자 입력
 
         // 두 수의 합을 출력

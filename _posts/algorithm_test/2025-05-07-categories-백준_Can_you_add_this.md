@@ -69,7 +69,7 @@ public class Main {
         while (N-- > 0) { //테스트케이스 N만큼 반복
             StringTokenizer st = new StringTokenizer(br.readLine()); 
             int a = Integer.parseInt(st.nextToken()); //첫 번재 정수
-            int b = Integer.parseInt(st.nextToken()); //두 번쨰 정수
+            int b = Integer.parseInt(st.nextToken()); //두 번째 정수
 
             bw.write(a+b + "\n"); //두 정수의 합합
         }
