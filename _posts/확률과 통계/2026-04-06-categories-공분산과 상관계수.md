@@ -114,7 +114,7 @@ $\rho = \frac{Cov(X, Y)}{\sigma_X \sigma_Y}$
 공분산은 방향을 나타내고, 상관계수는 방향과 강도를 함께 나타낸다.
 
 <div style="width: 100%;">
-  <img alt="공분산과 상관계수의 수식과 예제를 정리한 손글씨 노트" loading="lazy" width="4000" height="1922" 
+  <img alt="공분산과 상관계수의 수식과 예제를 정리한 손글씨 노트" loading="lazy" width="3000" height="1442" 
     src="/assets/images/posts_img/확률과 통계/공분산과 상관계수.png" 
     style="width: 100%; height: auto; display: block;"
   >

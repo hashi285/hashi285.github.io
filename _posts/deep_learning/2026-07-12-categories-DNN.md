@@ -41,7 +41,7 @@ DNN은 입력층과 출력층 사이에 다수의 은닉층이 포함된 인공�
 
 <div style="width: 100%;">
   <img alt="입력층, 은닉층 3개, 출력층으로 이어지는 심층 신경망 구조" loading="lazy" width="2000" height="1440" 
-    src="/assets/images/posts_img/deeplearning/DNN.png" 
+    src="/assets/images/posts_img/deeplearning/DNN.jpg" 
     style="width: 100%; height: auto; display: block;"
   >
 </div>

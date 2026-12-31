@@ -82,7 +82,7 @@ AI모델이 Black-box상태라고 가정을 하자. 하지만 공격자는 다�
 
 <div style="width: 100%;">
   <img alt="빙과 구글에서 hiybbprqag를 검색했을 때 같은 극장 홈페이지가 나온 화면 비교" loading="lazy" width="1450" height="1238" 
-    src="/assets/images/posts_img/ai_security/추출 공격 통합.png" 
+    src="/assets/images/posts_img/ai_security/추출 공격 통합.jpg" 
     style="width: 100%; height: auto; display: block;"
   >
 </div>

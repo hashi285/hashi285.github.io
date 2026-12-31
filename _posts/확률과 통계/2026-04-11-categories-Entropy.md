@@ -19,7 +19,7 @@ last_modified_at: 2026-04-11
 
 
 <div style="width: 100%;">
-  <img alt="정보 엔트로피의 개념과 계산 예시를 정리한 손글씨 노트" loading="lazy" width="4000" height="1929" 
+  <img alt="정보 엔트로피의 개념과 계산 예시를 정리한 손글씨 노트" loading="lazy" width="3000" height="1447" 
     src="/assets/images/posts_img/확률과 통계/Entropy.jpg" 
     style="width: 100%; height: auto; display: block;"
   >
